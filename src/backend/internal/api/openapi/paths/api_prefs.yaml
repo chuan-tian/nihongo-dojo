@@ -1,0 +1,49 @@
+get:
+  tags:
+    - prefs
+  summary: Get persistent UI preferences
+  operationId: get-prefs
+  responses:
+    "200":
+      description: Key-value map of user UI preferences
+      content:
+        application/json:
+          schema:
+            $ref: ../components/dojo.yaml#/PrefsMap
+    "500":
+      description: Database read error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+
+post:
+  tags:
+    - prefs
+  summary: Update one or more persistent UI preferences
+  operationId: set-prefs
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/dojo.yaml#/PrefsMap
+  responses:
+    "200":
+      description: Full updated key-value map of user UI preferences
+      content:
+        application/json:
+          schema:
+            $ref: ../components/dojo.yaml#/PrefsMap
+    "400":
+      description: Invalid preferences map
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+    "500":
+      description: Database write error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse

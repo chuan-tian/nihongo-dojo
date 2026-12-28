@@ -1,0 +1,51 @@
+get:
+  tags:
+    - custom
+  summary: List user-authored custom vocabulary words and notes
+  operationId: list-custom-items
+  responses:
+    "200":
+      description: Array of custom items ordered newest first
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: ../components/dojo.yaml#/CustomItem
+    "500":
+      description: Database read error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+
+post:
+  tags:
+    - custom
+  summary: Create or update a custom vocabulary word or note
+  operationId: upsert-custom-item
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/dojo.yaml#/UpsertCustomItemRequest
+  responses:
+    "200":
+      description: Saved custom item
+      content:
+        application/json:
+          schema:
+            $ref: ../components/dojo.yaml#/CustomItem
+    "400":
+      description: Missing required Japanese text
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+    "500":
+      description: Database write error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse

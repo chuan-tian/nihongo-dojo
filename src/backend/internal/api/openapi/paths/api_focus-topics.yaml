@@ -1,0 +1,51 @@
+get:
+  tags:
+    - focus
+  summary: List dynamic focus topics ordered by pinned status and priority
+  operationId: list-focus-topics
+  responses:
+    "200":
+      description: Array of focus topics
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: ../components/dojo.yaml#/FocusTopic
+    "500":
+      description: Database read error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+
+post:
+  tags:
+    - focus
+  summary: Create or update a focus topic
+  operationId: upsert-focus-topic
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/dojo.yaml#/UpsertFocusTopicRequest
+  responses:
+    "200":
+      description: Saved focus topic
+      content:
+        application/json:
+          schema:
+            $ref: ../components/dojo.yaml#/FocusTopic
+    "400":
+      description: Invalid focus topic payload
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+    "500":
+      description: Database write error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse

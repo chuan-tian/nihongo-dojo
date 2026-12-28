@@ -1,0 +1,12 @@
+get:
+  tags:
+    - system
+  summary: Service health and indexed syllabus count
+  operationId: get-health
+  responses:
+    "200":
+      description: Server is healthy and syllabus datasets are loaded
+      content:
+        application/json:
+          schema:
+            $ref: ../components/dojo.yaml#/HealthResponse

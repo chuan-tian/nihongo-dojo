@@ -1,0 +1,44 @@
+ErrorResponse:
+  type: object
+  description: Standard error payload returned for non-2xx JSON responses.
+  required:
+    - http_status_code
+    - messages
+  properties:
+    http_status_code:
+      $ref: "#/HTTPStatusEnum"
+    messages:
+      type: array
+      items:
+        $ref: "#/ErrorMessage"
+
+ErrorMessage:
+  type: object
+  required:
+    - code
+    - message
+    - timestamp
+  properties:
+    code:
+      type: string
+      description: Machine-readable error code.
+    message:
+      type: string
+      description: Human-readable error details.
+    timestamp:
+      type: string
+      format: date-time
+      description: UTC timestamp when the error occurred.
+
+HTTPStatusEnum:
+  type: integer
+  enum:
+    - 200
+    - 400
+    - 401
+    - 403
+    - 404
+    - 429
+    - 500
+    - 502
+    - 503

@@ -1,0 +1,28 @@
+post:
+  tags:
+    - chat
+  summary: Ask the Syllabus-Aware L1–L50 AI Sensei chatbot
+  description: |
+    Searches L1–L50 class slides and vocabulary via local RAG first, and enriches
+    the explanation via Gemini Free Tier when GEMINI_API_KEY is configured (falling back
+    deterministically to $0 offline Syllabus RAG otherwise).
+  operationId: ask-sensei-chat
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/dojo.yaml#/ChatRequest
+  responses:
+    "200":
+      description: Syllabus RAG matches and tutor explanation
+      content:
+        application/json:
+          schema:
+            $ref: ../components/dojo.yaml#/ChatResponse
+    "400":
+      description: Empty question
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse

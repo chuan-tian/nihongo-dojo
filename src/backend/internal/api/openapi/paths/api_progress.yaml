@@ -1,0 +1,58 @@
+get:
+  tags:
+    - progress
+  summary: List learner mastery progress items
+  operationId: list-progress
+  parameters:
+    - name: type
+      in: query
+      required: false
+      description: Optional item_type filter (vocab, grammar, listening, reading, casual).
+      schema:
+        type: string
+  responses:
+    "200":
+      description: Array of mastery progress records
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: ../components/dojo.yaml#/ProgressItem
+    "500":
+      description: Database read error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+
+post:
+  tags:
+    - progress
+  summary: Record a quiz attempt or toggle item bookmark star
+  operationId: record-progress
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/dojo.yaml#/RecordProgressRequest
+  responses:
+    "200":
+      description: Updated mastery progress record
+      content:
+        application/json:
+          schema:
+            $ref: ../components/dojo.yaml#/ProgressItem
+    "400":
+      description: Invalid request payload
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+    "500":
+      description: Database write error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse

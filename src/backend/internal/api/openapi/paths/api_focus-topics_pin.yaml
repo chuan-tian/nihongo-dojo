@@ -1,0 +1,32 @@
+post:
+  tags:
+    - focus
+  summary: Pin or unpin a focus topic
+  operationId: pin-focus-topic
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/dojo.yaml#/PinFocusTopicRequest
+  responses:
+    "200":
+      description: Updated ordered list of focus topics
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: ../components/dojo.yaml#/FocusTopic
+    "400":
+      description: Missing focus topic tag
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+    "500":
+      description: Database write error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse

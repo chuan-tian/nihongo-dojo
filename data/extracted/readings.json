@@ -1,0 +1,3119 @@
+[
+  {
+    "id": "rd-01",
+    "lesson_min": 20,
+    "lesson_max": 22,
+    "level": "upper_beginner",
+    "title_jp": "東京[とうきょう]の電車[でんしゃ]とクアラルンプールの車[くるま]",
+    "title_en": "Tokyo Trains vs. Driving in Kuala Lumpur",
+    "title_zh": "东京电车与吉隆坡开车",
+    "grammar_focus": [
+      "普通形 (Plain form)",
+      "～と思います",
+      "名詞修飾 (Noun-modifying clauses)"
+    ],
+    "sentences": [
+      {
+        "jp": "私は以前クアラルンプールに住んでいましたが、去年仕事で東京に引っ越しました。",
+        "furigana": "私[わたし]は以前[いぜん]クアラルンプールに住[す]んでいましたが、去年[きょねん]仕事[しごと]で東京[とうきょう]に引[ひ]っ越[こ]しました。",
+        "en": "I used to live in Kuala Lumpur, but I moved to Tokyo last year for work.",
+        "zh": "我以前住在吉隆坡，去年因为工作搬到了东京。",
+        "audio_path": "audio/readings/rd-01_s01.mp3"
+      },
+      {
+        "jp": "クアラルンプールではどこへ行くにも車が必要で、毎日自分で運転していました。",
+        "furigana": "クアラルンプールではどこへ行[い]くにも車[くるま]が必要[ひつよう]で、毎日[まいにち]自分[じぶん]で運転[うんてん]していました。",
+        "en": "In Kuala Lumpur, a car was necessary no matter where I went, so I drove myself every day.",
+        "zh": "在吉隆坡无论去哪里都需要车，所以我每天都自己开车。",
+        "audio_path": "audio/readings/rd-01_s02.mp3"
+      },
+      {
+        "jp": "雨が降る夕方は道がとても混むので、会社から家まで1時間以上かかることもありました。",
+        "furigana": "雨[あめ]が降[ふ]る夕方[ゆうがた]は道[みち]がとても混[こ]むので、会社[かいしゃ]から家[いえ]まで1[いち]時間[じかん]以上[いじょう]かかることもありました。",
+        "en": "On rainy evenings, the roads get very congested, so it sometimes took over an hour to get home from work.",
+        "zh": "下雨的傍晚路上非常堵，从公司回家有时甚至要花一个多小时。",
+        "audio_path": "audio/readings/rd-01_s03.mp3"
+      },
+      {
+        "jp": "一方、東京で毎日乗っている電車は時間どおりに来るので、本当に便利だと思います。",
+        "furigana": "一方[いっぽう]、東京[とうきょう]で毎日[まいにち]乗[の]っている電車[でんしゃ]は時間[じかん]どおりに来[く]るので、本当[ほんとう]に便利[べんり]だと思[おも]います。",
+        "en": "On the other hand, the trains I ride every day in Tokyo arrive right on time, so I think they are really convenient.",
+        "zh": "另一方面，我在东京每天坐的电车都很准时，我觉得真的很方便。",
+        "audio_path": "audio/readings/rd-01_s04.mp3"
+      },
+      {
+        "jp": "駐車場を探す心配もないし、電車の中で本を読んだりニュースを見たりできるのもいいところです。",
+        "furigana": "駐車場[ちゅうしゃじょう]を探[さが]す心配[しんぱい]もないし、電車[でんしゃ]の中[なか]で本[ほん]を読[よ]んだりニュースを見[み]たりできるのもいいところです。",
+        "en": "There is no need to worry about finding a parking lot, and being able to read books or check the news on the train is another great point.",
+        "zh": "既不用担心找停车场，又能在电车里看书或看新闻，这也是很好的地方。",
+        "audio_path": "audio/readings/rd-01_s05.mp3"
+      },
+      {
+        "jp": "ただ、朝のラッシュの時間は人が多すぎて、少し疲れると感じることがあります。",
+        "furigana": "ただ、朝[あさ]のラッシュの時間[じかん]は人[ひと]が多[おお]すぎて、少[すこ]し疲[つか]れると感[かん]じることがあります。",
+        "en": "However, during the morning rush hour there are too many people, so I sometimes feel a bit tired.",
+        "zh": "不过，早高峰的时候人实在太多了，有时候会觉得有点累。",
+        "audio_path": "audio/readings/rd-01_s06.mp3"
+      },
+      {
+        "jp": "重い買い物をした日や、家族と遠くへ出かけるときは、やっぱり車のほうが楽だと思います。",
+        "furigana": "重[おも]い買[か]い物[もの]をした日[ひ]や、家族[かぞく]と遠[とお]くへ出[で]かけるときは、やっぱり車[くるま]のほうが楽[らく]だと思[おも]います。",
+        "en": "On days when I buy heavy groceries or go on a long trip with my family, I still think a car is much easier.",
+        "zh": "在买了很重的东西的日子，或者和家人去远方游玩的时候，果然还是开车更轻松。",
+        "audio_path": "audio/readings/rd-01_s07.mp3"
+      },
+      {
+        "jp": "それぞれの生活に合った移動のしかたがあるのだと、東京に来てから気づきました。",
+        "furigana": "それぞれの生活[せいかつ]に合[あ]った移動[いどう]のしかたがあるのだと、東京[とうきょう]に来[き]てから気[き]づきました。",
+        "en": "After coming to Tokyo, I realized that each lifestyle has a way of getting around that suits it best.",
+        "zh": "来到东京之后我才意识到，每种生活都有各自适合的出行方式。",
+        "audio_path": "audio/readings/rd-01_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "引っ越す",
+        "furigana": "引[ひ]っ越[こ]す",
+        "en": "to move (house)",
+        "zh": "搬家"
+      },
+      {
+        "word": "混む",
+        "furigana": "混[こ]む",
+        "en": "to be crowded / congested",
+        "zh": "拥挤；堵车"
+      },
+      {
+        "word": "時間どおり",
+        "furigana": "時間[じかん]どおり",
+        "en": "on time / as scheduled",
+        "zh": "准时"
+      },
+      {
+        "word": "駐車場",
+        "furigana": "駐車場[ちゅうしゃじょう]",
+        "en": "parking lot",
+        "zh": "停车场"
+      },
+      {
+        "word": "ラッシュ",
+        "furigana": "ラッシュ",
+        "en": "rush hour",
+        "zh": "高峰期"
+      },
+      {
+        "word": "気づく",
+        "furigana": "気[き]づく",
+        "en": "to notice / to realize",
+        "zh": "注意到；意识到"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "筆者[ひっしゃ]はなぜ東京[とうきょう]に引[ひ]っ越[こ]しましたか。",
+        "question_en": "Why did the writer move to Tokyo?",
+        "question_zh": "作者为什么搬到东京？",
+        "options": [
+          "大学[だいがく]で勉強[べんきょう]するためです。",
+          "仕事[しごと]のためです。",
+          "電車[でんしゃ]に乗[の]りたかったからです。",
+          "家族[かぞく]と住[す]むためです。"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Sentence 1 states that the writer moved to Tokyo last year for work (去年仕事で東京に引っ越しました).",
+        "explanation_zh": "第1句明确提到作者去年因为工作搬到了东京（去年仕事で東京に引っ越しました）。"
+      },
+      {
+        "question_jp": "東京[とうきょう]の電車[でんしゃ]について、筆者[ひっしゃ]がよいと思[おも]っていることはどれですか。",
+        "question_en": "What does the writer think is a good point about Tokyo trains?",
+        "question_zh": "关于东京的电车，作者认为好的地方是哪一项？",
+        "options": [
+          "朝[あさ]のラッシュの時間[じかん]でも人[ひと]が少[すく]ないことです。",
+          "重[おも]い荷物[にもつ]を運[はこ]ぶときに一番[いちばん]楽[らく]なことです。",
+          "時間[じかん]どおりに来[き]て、中[なか]で本[ほん]を読[よ]んだりできることです。",
+          "クアラルンプールの車[くるま]より料金[りょうきん]が高[たか]いことです。"
+        ],
+        "correct_index": 2,
+        "explanation_en": "Sentences 4 and 5 explain that Tokyo trains arrive on time, need no parking, and let passengers read books or check the news.",
+        "explanation_zh": "第4、5句说明东京电车准时到达，而且可以在车里看书或看新闻。"
+      },
+      {
+        "question_jp": "筆者[ひっしゃ]はどんなとき車[くるま]のほうが楽[らく]だと思[おも]っていますか。",
+        "question_en": "When does the writer think a car is easier?",
+        "question_zh": "作者认为什么时候开车更轻松？",
+        "options": [
+          "雨[あめ]が降[ふ]る夕方[ゆうがた]に会社[かいしゃ]から帰[かえ]るときです。",
+          "電車[でんしゃ]の中[なか]でニュースを見[み]たいときです。",
+          "一人[ひとり]で毎日[まいにち]会社[かいしゃ]へ行[い]くときです。",
+          "重[おも]い買[か]い物[もの]をした日[ひ]や家族[かぞく]と遠[とお]くへ行[い]くときです。"
+        ],
+        "correct_index": 3,
+        "explanation_en": "Sentence 7 states that a car is easier on days with heavy shopping or when traveling far with family.",
+        "explanation_zh": "第7句提到在买了很重的东西的日子或和家人去远方游玩时，开车更轻松。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-01_full.mp3"
+  },
+  {
+    "id": "rd-02",
+    "lesson_min": 23,
+    "lesson_max": 25,
+    "level": "upper_beginner",
+    "title_jp": "京都[きょうと]で道[みち]に迷[まよ]ったら",
+    "title_en": "What to Do If You Get Lost in Kyoto",
+    "title_zh": "在京都迷路了怎么办",
+    "grammar_focus": [
+      "～とき",
+      "～と (Conditional)",
+      "～たら",
+      "～ても"
+    ],
+    "sentences": [
+      {
+        "jp": "京都の古い町を歩いていると、似たような細い道が多くて、ときどき迷ってしまいます。",
+        "furigana": "京都[きょうと]の古[ふる]い町[まち]を歩[ある]いていると、似[に]たような細[ほそ]い道[みち]が多[おお]くて、ときどき迷[まよ]ってしまいます。",
+        "en": "When you walk through Kyoto's old neighborhoods, there are many similar narrow streets, so you occasionally end up getting lost.",
+        "zh": "走在京都的老街区时，相似的小路很多，有时一不小心就会迷路。",
+        "audio_path": "audio/readings/rd-02_s01.mp3"
+      },
+      {
+        "jp": "特に初めて旅行するときは、地図を見ても自分の場所が分からないことがよくあります。",
+        "furigana": "特[とく]に初[はじ]めて旅行[りょこう]するときは、地図[ちず]を見[み]ても自分[じぶん]の場所[ばしょ]が分[わ]からないことがよくあります。",
+        "en": "Especially when traveling there for the first time, it often happens that you cannot tell where you are even if you look at a map.",
+        "zh": "尤其是第一次去旅游的时候，就算看了地图也常常搞不清自己在哪里。",
+        "audio_path": "audio/readings/rd-02_s02.mp3"
+      },
+      {
+        "jp": "もし道に迷ったら、まず近くの大きな通りまで出てみるのがおすすめです。",
+        "furigana": "もし道[みち]に迷[まよ]ったら、まず近[ちか]くの大[おお]きな通[とお]りまで出[で]てみるのがおすすめです。",
+        "en": "If you get lost, I recommend first trying to head out to a nearby main street.",
+        "zh": "如果迷路了，建议先试着走到附近的大街上。",
+        "audio_path": "audio/readings/rd-02_s03.mp3"
+      },
+      {
+        "jp": "京都の中心部は道がまっすぐ並んでいるので、大きな通りに出ると、通りの名前が書いてある看板が見つかります。",
+        "furigana": "京都[きょうと]の中心部[ちゅうしんぶ]は道[みち]がまっすぐ並[なら]んでいるので、大[おお]きな通[とお]りに出[で]ると、通[とお]りの名前[なまえ]が書[か]いてある看板[かんばん]が見[み]つかります。",
+        "en": "Because the streets in central Kyoto are laid out in straight lines, once you reach a main street, you will find signs with the street names written on them.",
+        "zh": "京都中心区域的街道排列得笔直整齐，所以一走到大街上，就能找到写着街道名称的路牌。",
+        "audio_path": "audio/readings/rd-02_s04.mp3"
+      },
+      {
+        "jp": "それでも目的地が分からないときは、遠慮しないで近くの店の人や交番の警察官に聞いてみましょう。",
+        "furigana": "それでも目的地[もくてきち]が分[わ]からないときは、遠慮[えんりょ]しないで近[ちか]くの店[みせ]の人[ひと]や交番[こうばん]の警察官[けいさつかん]に聞[き]いてみましょう。",
+        "en": "When you still do not know how to reach your destination, don't hesitate to ask a nearby shopkeeper or a police officer at a koban.",
+        "zh": "如果那样还是找不到目的地，就不要客气，去问问附近店里的工作人员或派出所的警察吧。",
+        "audio_path": "audio/readings/rd-02_s05.mp3"
+      },
+      {
+        "jp": "日本語があまり上手じゃなくても、行きたい場所の名前を見せたら、親切に教えてくれます。",
+        "furigana": "日本語[にほんご]があまり上手[じょうず]じゃなくても、行[い]きたい場所[ばしょ]の名前[なまえ]を見[み]せたら、親切[しんせつ]に教[おし]えてくれます。",
+        "en": "Even if your Japanese is not very good, if you show them the name of the place you want to go, they will kindly give you directions.",
+        "zh": "即使日语不太好，只要把想去的地方的名字给他们看，他们也会热心地告诉你怎么走。",
+        "audio_path": "audio/readings/rd-02_s06.mp3"
+      },
+      {
+        "jp": "時間に余裕があったら、あえて少し回り道をして、静かなお寺やカフェをのぞくのも楽しいです。",
+        "furigana": "時間[じかん]に余裕[よゆう]があったら、あえて少[すこ]し回[まわ]り道[みち]をして、静[しず]かなお寺[てら]やカフェをのぞくのも楽[たの]しいです。",
+        "en": "If you have spare time, it is also fun to intentionally take a slight detour and peek into a quiet temple or cafe.",
+        "zh": "如果时间充裕，刻意稍微绕点路，顺便逛逛安静的寺庙或咖啡馆也很有意思。",
+        "audio_path": "audio/readings/rd-02_s07.mp3"
+      },
+      {
+        "jp": "道に迷っても慌てなければ、思いがけないすてきな景色に出会えるかもしれません。",
+        "furigana": "道[みち]に迷[まよ]っても慌[あわ]てなければ、思[おも]いがけないすてきな景色[けしき]に出会[であ]えるかもしれません。",
+        "en": "Even if you get lost, as long as you don't panic, you might stumble upon an unexpectedly wonderful view.",
+        "zh": "就算迷了路，只要不慌张，说不定还能邂逅意想不到的美丽风景。",
+        "audio_path": "audio/readings/rd-02_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "道に迷う",
+        "furigana": "道[みち]に迷[まよ]う",
+        "en": "to lose one's way / get lost",
+        "zh": "迷路"
+      },
+      {
+        "word": "看板",
+        "furigana": "看板[かんばん]",
+        "en": "sign / signboard",
+        "zh": "招牌；路牌"
+      },
+      {
+        "word": "目的地",
+        "furigana": "目的地[もくてきち]",
+        "en": "destination",
+        "zh": "目的地"
+      },
+      {
+        "word": "遠慮する",
+        "furigana": "遠慮[えんりょ]する",
+        "en": "to hesitate / hold back",
+        "zh": "客气；顾虑"
+      },
+      {
+        "word": "余裕",
+        "furigana": "余裕[よゆう]",
+        "en": "margin / room / spare time",
+        "zh": "余地；充裕"
+      },
+      {
+        "word": "回り道",
+        "furigana": "回[まわ]り道[みち]",
+        "en": "detour",
+        "zh": "绕路"
+      },
+      {
+        "word": "慌てる",
+        "furigana": "慌[あわ]てる",
+        "en": "to panic / be flustered",
+        "zh": "慌张"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "道[みち]に迷[まよ]ったとき、最初[さいしょ]に何[なに]をするのがおすすめですか。",
+        "question_en": "What is recommended to do first when you get lost?",
+        "question_zh": "迷路时建议首先做什么？",
+        "options": [
+          "近[ちか]くの大[おお]きな通[とお]りまで出[で]てみることです。",
+          "すぐにタクシーを呼[よ]ぶことです。",
+          "ホテルまで走[はし]って戻[もど]ることです。",
+          "新[あたら]しい地図[ちず]を買[か]うことです。"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sentence 3 advises heading out to a nearby main street first (まず近くの大きな通りまで出てみるのがおすすめです).",
+        "explanation_zh": "第3句建议迷路时先试着走到附近的大街上（まず近くの大きな通りまで出てみるのがおすすめです）。"
+      },
+      {
+        "question_jp": "日本語[にほんご]があまり上手[じょうず]じゃない人[ひと]は、どうやって道[みち]を聞[き]けばいいですか。",
+        "question_en": "How should someone whose Japanese is not very good ask for directions?",
+        "question_zh": "日语不太好的人应该怎么问路？",
+        "options": [
+          "英語[えいご]だけで長[なが]く説明[せつめい]します。",
+          "行[い]きたい場所[ばしょ]の名前[なまえ]を見[み]せます。",
+          "だれにも聞[き]かないで自分[じぶん]で探[さが]します。",
+          "看板[かんばん]の写真[しゃしん]を撮[と]って帰[かえ]ります。"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Sentence 6 says that even if your Japanese isn't great, showing the name of the place you want to go will get you helpful directions.",
+        "explanation_zh": "第6句说明即使日语不太好，只要出示想去的地点的名字，对方就会热心指路。"
+      },
+      {
+        "question_jp": "時間[じかん]に余裕[よゆう]があるとき、筆者[ひっしゃ]はどんなことを勧[すす]めていますか。",
+        "question_en": "What does the writer recommend when you have spare time?",
+        "question_zh": "时间充裕时，作者推荐做什么？",
+        "options": [
+          "大[おお]きな通[とお]りだけを急[いそ]いで歩[ある]くことです。",
+          "交番[こうばん]で地図[ちず]をもらうことです。",
+          "少[すこ]し回[まわ]り道[みち]をして、静[しず]かなお寺[てら]やカフェを見[み]ることです。",
+          "駅[えき]の近[ちか]くでずっと休[やす]むことです。"
+        ],
+        "correct_index": 2,
+        "explanation_en": "Sentence 7 suggests intentionally taking a slight detour to check out quiet temples and cafes when you have spare time.",
+        "explanation_zh": "第7句建议时间充裕时可以稍微绕点路，逛逛安静的寺庙和咖啡馆。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-02_full.mp3"
+  },
+  {
+    "id": "rd-03",
+    "lesson_min": 26,
+    "lesson_max": 26,
+    "level": "intermediate",
+    "title_jp": "旅館[りょかん]で起[お]きた旅[たび]のトラブル",
+    "title_en": "A Travel Hiccup at a Ryokan",
+    "title_zh": "在旅馆遇到的旅行小插曲",
+    "grammar_focus": [
+      "～んです (Explanatory)",
+      "～んですが、どうしたらいいですか",
+      "～たほうがいい"
+    ],
+    "sentences": [
+      {
+        "jp": "先週末、箱根の温泉旅館に泊まったのですが、チェックインの直後に困ったことが起きました。",
+        "furigana": "先週末[せんしゅうまつ]、箱根[はこね]の温泉旅館[おんせんりょかん]に泊[と]まったのですが、チェックインの直後[ちょくご]に困[こま]ったことが起[お]きました。",
+        "en": "Last weekend I stayed at a hot spring ryokan in Hakone, and right after checking in, a troublesome thing happened.",
+        "zh": "上周末我住在箱根的一家温泉旅馆，刚办完入住就遇到了一件麻烦事。",
+        "audio_path": "audio/readings/rd-03_s01.mp3"
+      },
+      {
+        "jp": "部屋で荷物を整理していたら、カメラを入れた小さなバッグがないことに気づいたんです。",
+        "furigana": "部屋[へや]で荷物[にもつ]を整理[せいり]していたら、カメラを入[い]れた小[ちい]さなバッグがないことに気[き]づいたんです。",
+        "en": "While I was unpacking my luggage in the room, I noticed that the small bag holding my camera was missing.",
+        "zh": "我在房间整理行李时，发现装相机的那个小包不见了。",
+        "audio_path": "audio/readings/rd-03_s02.mp3"
+      },
+      {
+        "jp": "どうやら、駅からのバスを降りたとき、網棚の上に置き忘れてきたようでした。",
+        "furigana": "どうやら、駅[えき]からのバスを降[お]りたとき、網棚[あみだな]の上[うえ]に置[お]き忘[わす]れてきたようでした。",
+        "en": "Apparently, I had left it behind on the overhead luggage rack when I got off the bus from the station.",
+        "zh": "看来是从车站坐巴士下车的时候，不小心把它忘在行李架上了。",
+        "audio_path": "audio/readings/rd-03_s03.mp3"
+      },
+      {
+        "jp": "私はすぐにフロントへ行って、「バスにバッグを忘れたんですが、どうしたらいいですか」と相談しました。",
+        "furigana": "私[わたし]はすぐにフロントへ行[い]って、「バスにバッグを忘[わす]れたんですが、どうしたらいいですか」と相談[そうだん]しました。",
+        "en": "I immediately went to the front desk and asked for advice: 'I left my bag on the bus—what should I do?'",
+        "zh": "我立刻跑到前台求助：“我把包忘在巴士上了，该怎么办呢？”",
+        "audio_path": "audio/readings/rd-03_s04.mp3"
+      },
+      {
+        "jp": "すると、旅館のスタッフは「ご心配ですね。バス会社に連絡して確認してみますよ」と優しく言ってくれたんです。",
+        "furigana": "すると、旅館[りょかん]のスタッフは「ご心配[しんぱい]ですね。バス会社[がいしゃ]に連絡[れんらく]して確認[かくにん]してみますよ」と優[やさ]しく言[い]ってくれたんです。",
+        "en": "Then the ryokan staff member kindly told me, 'That must be worrying. I'll contact the bus company and check for you.'",
+        "zh": "于是旅馆的工作人员温柔地对我说：“您一定很担心吧，我帮您联系巴士公司确认一下。”",
+        "audio_path": "audio/readings/rd-03_s05.mp3"
+      },
+      {
+        "jp": "30分ほど待っていたら、スタッフから「忘れ物が見つかりましたよ」と部屋に電話がかかってきました。",
+        "furigana": "30[さんじゅっ]分[ぷん]ほど待[ま]っていたら、スタッフから「忘[わす]れ物[もの]が見[み]つかりましたよ」と部屋[へや]に電話[でんわ]がかかってきました。",
+        "en": "After I waited about 30 minutes, the staff called my room to say, 'Your lost item has been found!'",
+        "zh": "等了大约30分钟后，工作人员往房间打来电话说：“您遗失的物品找到了！”",
+        "audio_path": "audio/readings/rd-03_s06.mp3"
+      },
+      {
+        "jp": "翌朝、駅前の案内所で無事にバッグを受け取ることができて、本当にほっとしました。",
+        "furigana": "翌朝[よくあさ]、駅前[えきまえ]の案内所[あんないじょ]で無事[ぶじ]にバッグを受[う]け取[と]ることができて、本当[ほんとう]にほっとしました。",
+        "en": "The next morning, I was able to safely pick up my bag at the information center in front of the station, and I felt truly relieved.",
+        "zh": "第二天早上，我在车站前的咨询处顺利领回了包，真是松了一口气。",
+        "audio_path": "audio/readings/rd-03_s07.mp3"
+      },
+      {
+        "jp": "旅先でトラブルがあったときは、一人で悩まずにすぐ相談したほうがいいんだと分かりました。",
+        "furigana": "旅先[たびさき]でトラブルがあったときは、一人[ひとり]で悩[なや]まずにすぐ相談[そうだん]したほうがいいんだと分[わ]かりました。",
+        "en": "I realized that when you run into trouble while traveling, it is much better to ask for help right away instead of worrying alone.",
+        "zh": "我明白了，在旅途中遇到麻烦时，不要一个人发愁，最好立刻找人商量求助。",
+        "audio_path": "audio/readings/rd-03_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "直後",
+        "furigana": "直後[ちょくご]",
+        "en": "immediately after",
+        "zh": "紧接着；刚……之后"
+      },
+      {
+        "word": "網棚",
+        "furigana": "網棚[あみだな]",
+        "en": "overhead luggage rack",
+        "zh": "行李架"
+      },
+      {
+        "word": "相談する",
+        "furigana": "相談[そうだん]する",
+        "en": "to consult / ask for advice",
+        "zh": "商量；咨询"
+      },
+      {
+        "word": "確認する",
+        "furigana": "確認[かくにん]する",
+        "en": "to confirm / check",
+        "zh": "确认"
+      },
+      {
+        "word": "案内所",
+        "furigana": "案内所[あんないじょ]",
+        "en": "information center",
+        "zh": "咨询处；问讯处"
+      },
+      {
+        "word": "ほっとする",
+        "furigana": "ほっとする",
+        "en": "to feel relieved",
+        "zh": "松一口气"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "筆者[ひっしゃ]は部屋[へや]で何[なに]に気[き]づきましたか。",
+        "question_en": "What did the writer notice in the room?",
+        "question_zh": "作者在房间里发现了什么？",
+        "options": [
+          "財布[さいふ]を旅館[りょかん]のフロントに忘[わす]れたことです。",
+          "カメラを入[い]れた小[ちい]さなバッグがないことです。",
+          "部屋[へや]の鍵[かぎ]が開[あ]かないことです。",
+          "温泉[おんせん]の時間[じかん]が終[お]わっていたことです。"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Sentence 2 explains that while unpacking, the writer noticed the small bag with the camera was missing.",
+        "explanation_zh": "第2句提到作者在房间整理行李时发现装相机的那个小包不见了。"
+      },
+      {
+        "question_jp": "相談[そうだん]を受[う]けた旅館[りょかん]のスタッフは何[なに]をしてくれましたか。",
+        "question_en": "What did the ryokan staff member do after being asked for help?",
+        "question_zh": "接到求助后，旅馆工作人员帮作者做了什么？",
+        "options": [
+          "駅[えき]まで車[くるま]で送[おく]ってくれました。",
+          "新[あたら]しいカメラを貸[か]してくれました。",
+          "バス会社[がいしゃ]に連絡[れんらく]して確認[かくにん]してくれました。",
+          "次[つぎ]の朝[あさ]バッグを部屋[へや]まで届[とど]けてくれました。"
+        ],
+        "correct_index": 2,
+        "explanation_en": "Sentences 5 and 6 show that the staff contacted the bus company to check and called the room once it was found.",
+        "explanation_zh": "第5、6句说明工作人员联系了巴士公司进行确认，并在找到后打电话通知了房间。"
+      },
+      {
+        "question_jp": "筆者[ひっしゃ]はいつ、どこでバッグを受[う]け取[と]りましたか。",
+        "question_en": "When and where did the writer pick up the bag?",
+        "question_zh": "作者在什么时候、什么地方领回了包？",
+        "options": [
+          "翌朝[よくあさ]、駅前[えきまえ]の案内所[あんないじょ]で受[う]け取[と]りました。",
+          "30[さんじゅっ]分[ぷん]後[ご]にフロントで受[う]け取[と]りました。",
+          "その夜[よる]、バス停[てい]で受[う]け取[と]りました。",
+          "家[いえ]に帰[かえ]ってから郵便[ゆうびん]で受[う]け取[と]りました。"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sentence 7 states that the writer picked up the bag the next morning at the information center in front of the station.",
+        "explanation_zh": "第7句明确提到作者第二天早上在车站前的咨询处领回了包。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-03_full.mp3"
+  },
+  {
+    "id": "rd-04",
+    "lesson_min": 27,
+    "lesson_max": 27,
+    "level": "intermediate",
+    "title_jp": "日本[にほん]でできるようになったこと、まだ難[むずか]しいこと",
+    "title_en": "What I Can Do Now in Japan vs. What's Still Tricky",
+    "title_zh": "在日本现在能做到的事与依然觉得难的事",
+    "grammar_focus": [
+      "可能動詞 (Potential verbs)",
+      "見えます / 聞こえます",
+      "～しか～ない"
+    ],
+    "sentences": [
+      {
+        "jp": "日本に住み始めてからちょうど1年がたち、生活にもだいぶ慣れてきました。",
+        "furigana": "日本[にほん]に住[す]み始[はじ]めてからちょうど1[いち]年[ねん]がたち、生活[せいかつ]にもだいぶ慣[な]れてきました。",
+        "en": "Exactly one year has passed since I started living in Japan, and I have gotten quite used to daily life here.",
+        "zh": "开始在日本生活正好满一年了，我也已经相当习惯这里的生活了。",
+        "audio_path": "audio/readings/rd-04_s01.mp3"
+      },
+      {
+        "jp": "最初は簡単なあいさつしか言えませんでしたが、今はレストランの注文や病院の予約も自分でできます。",
+        "furigana": "最初[さいしょ]は簡単[かんたん]なあいさつしか言[い]えませんでしたが、今[いま]はレストランの注文[ちゅうもん]や病院[びょういん]の予約[よやく]も自分[じぶん]でできます。",
+        "en": "At first I could only say simple greetings, but now I can order at restaurants and even make hospital appointments by myself.",
+        "zh": "刚开始我只会说简单的寒暄语，但现在在餐厅点餐和预约医院也都能自己搞定了。",
+        "audio_path": "audio/readings/rd-04_s02.mp3"
+      },
+      {
+        "jp": "最近、近所のスーパーで手に入る材料を使って、簡単な和食も作れるようになりました。",
+        "furigana": "最近[さいきん]、近所[きんじょ]のスーパーで手[て]に入[はい]る材料[ざいりょう]を使[つか]って、簡単[かんたん]な和食[わしょく]も作[つく]れるようになりました。",
+        "en": "Recently, I also became able to cook simple Japanese dishes using ingredients available at the neighborhood supermarket.",
+        "zh": "最近，我也能用附近超市买得到的食材做简单的日式料理了。",
+        "audio_path": "audio/readings/rd-04_s03.mp3"
+      },
+      {
+        "jp": "私のアパートの窓からは、晴れた日に遠くの富士山が見えて、朝は公園の鳥の声も聞こえます。",
+        "furigana": "私[わたし]のアパートの窓[まど]からは、晴[は]れた日[ひ]に遠[とお]くの富士山[ふじさん]が見[み]えて、朝[あさ]は公園[こうえん]の鳥[とり]の声[こえ]も聞[き]こえます。",
+        "en": "From my apartment window, I can see Mount Fuji in the distance on clear days, and in the morning I can hear the birds in the park.",
+        "zh": "晴天时从我公寓的窗户可以看到远处的富士山，早上还能听到公园里鸟儿的叫声。",
+        "audio_path": "audio/readings/rd-04_s04.mp3"
+      },
+      {
+        "jp": "そんな静かな環境で暮らせるのは、とても幸せなことだと感じています。",
+        "furigana": "そんな静[しず]かな環境[かんきょう]で暮[く]らせるのは、とても幸[しあわ]せなことだと感[かん]じています。",
+        "en": "I feel that being able to live in such a peaceful environment is a truly happy thing.",
+        "zh": "我觉得能生活在这样安静的环境里，是一件非常幸福的事。",
+        "audio_path": "audio/readings/rd-04_s05.mp3"
+      },
+      {
+        "jp": "ただ、まだ難しいことも多く、特に漢字の多い書類は辞書なしでは半分しか理解できません。",
+        "furigana": "ただ、まだ難[むずか]しいことも多[おお]く、特[とく]に漢字[かんじ]の多[おお]い書類[しょるい]は辞書[じしょ]なしでは半分[はんぶん]しか理解[りかい]できません。",
+        "en": "However, there are still many tricky things—especially documents with lots of kanji, of which I can only understand half without a dictionary.",
+        "zh": "不过，依然有很多觉得难的事情，尤其是汉字很多的文件，不用词典的话我只能看懂一半。",
+        "audio_path": "audio/readings/rd-04_s06.mp3"
+      },
+      {
+        "jp": "また、駅のアナウンスや電話の日本語は速すぎて、大事な言葉がはっきり聞こえないことがあります。",
+        "furigana": "また、駅[えき]のアナウンスや電話[でんわ]の日本語[にほんご]は速[はや]すぎて、大事[だいじ]な言葉[ことば]がはっきり聞[き]こえないことがあります。",
+        "en": "Also, station announcements and Japanese over the phone are so fast that I sometimes cannot hear important words clearly.",
+        "zh": "此外，车站广播和电话里的日语语速太快，有时听不清重要的词句。",
+        "audio_path": "audio/readings/rd-04_s07.mp3"
+      },
+      {
+        "jp": "それでも、去年より話せる話題が増えたので、これからも焦らずに毎日少しずつ勉強を続けたいです。",
+        "furigana": "それでも、去年[きょねん]より話[はな]せる話題[わだい]が増[ふ]えたので、これからも焦[あせ]らずに毎日[まいにち]少[すこ]しずつ勉強[べんきょう]を続[つづ]けたいです。",
+        "en": "Even so, the number of topics I can talk about has grown compared to last year, so I want to keep studying a little every day without rushing.",
+        "zh": "尽管如此，能聊的话题比去年多了不少，所以今后我也想不急不躁地每天坚持学一点。",
+        "audio_path": "audio/readings/rd-04_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "慣れる",
+        "furigana": "慣[な]れる",
+        "en": "to get used to",
+        "zh": "习惯"
+      },
+      {
+        "word": "手に入る",
+        "furigana": "手[て]に入[はい]る",
+        "en": "to obtain / be available",
+        "zh": "买得到；入手"
+      },
+      {
+        "word": "環境",
+        "furigana": "環境[かんきょう]",
+        "en": "environment / surroundings",
+        "zh": "环境"
+      },
+      {
+        "word": "書類",
+        "furigana": "書類[しょるい]",
+        "en": "documents / paperwork",
+        "zh": "文件；资料"
+      },
+      {
+        "word": "理解する",
+        "furigana": "理解[りかい]する",
+        "en": "to understand / comprehend",
+        "zh": "理解"
+      },
+      {
+        "word": "焦る",
+        "furigana": "焦[あせ]る",
+        "en": "to rush / feel impatient",
+        "zh": "焦急；急躁"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "筆者[ひっしゃ]が日本[にほん]に来[き]た最初[さいしょ]のころはどうでしたか。",
+        "question_en": "What was it like when the writer first came to Japan?",
+        "question_zh": "作者刚来日本的时候是什么情况？",
+        "options": [
+          "病院[びょういん]の予約[よやく]を自分[じぶん]でできました。",
+          "簡単[かんたん]なあいさつしか言[い]えませんでした。",
+          "漢字[かんじ]の多[おお]い書類[しょるい]を全部[ぜんぶ]読[よ]めました。",
+          "毎日[まいにち]和食[わしょく]を作[つく]っていました。"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Sentence 2 states that at first the writer could only say simple greetings (最初は簡単なあいさつしか言えませんでしたが).",
+        "explanation_zh": "第2句提到作者刚开始只会说简单的寒暄语（最初は簡単なあいさつしか言えませんでしたが）。"
+      },
+      {
+        "question_jp": "筆者[ひっしゃ]のアパートについて正[ただ]しいものはどれですか。",
+        "question_en": "Which statement is true about the writer's apartment?",
+        "question_zh": "关于作者的公寓，哪一项是正确的？",
+        "options": [
+          "駅[えき]のすぐ横[よこ]にあって毎日[まいにち]うるさいです。",
+          "窓[まど]から海[うみ]と港[みなと]が見[み]えます。",
+          "晴[は]れた日[ひ]に富士山[ふじさん]が見[み]えて、朝[あさ]は鳥[とり]の声[こえ]が聞[き]こえます。",
+          "近所[きんじょ]にスーパーがありません。"
+        ],
+        "correct_index": 2,
+        "explanation_en": "Sentence 4 says Mount Fuji is visible on clear days and birds from the park can be heard in the morning.",
+        "explanation_zh": "第4句提到晴天从窗户能看到富士山，早上还能听到公园里鸟儿的叫声。"
+      },
+      {
+        "question_jp": "筆者[ひっしゃ]にとって今[いま]でも難[むずか]しいことは何[なに]ですか。",
+        "question_en": "What is still difficult for the writer now?",
+        "question_zh": "对作者来说现在依然觉得困难的是什么？",
+        "options": [
+          "レストランで料理[りょうり]を注文[ちゅうもん]することです。",
+          "簡単[かんたん]な和食[わしょく]を作[つく]ることです。",
+          "近所[きんじょ]のスーパーで材料[ざいりょう]を買[か]うことです。",
+          "漢字[かんじ]の多[おお]い書類[しょるい]や、速[はや]いアナウンス・電話[でんわ]の日本語[にほんご]です。"
+        ],
+        "correct_index": 3,
+        "explanation_en": "Sentences 6 and 7 mention kanji-heavy documents and fast station announcements or phone calls as things that are still difficult.",
+        "explanation_zh": "第6、7句指出汉字多的文件以及语速快的车站广播和电话日语依然很困难。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-04_full.mp3"
+  },
+  {
+    "id": "rd-05",
+    "lesson_min": 28,
+    "lesson_max": 28,
+    "level": "intermediate",
+    "title_jp": "渋谷[しぶや]の私[わたし]のお気[き]に入[い]りのカフェ",
+    "title_en": "My Favorite Local Cafe in Shibuya",
+    "title_zh": "我在涩谷最喜欢的本地咖啡馆",
+    "grammar_focus": [
+      "～ながら",
+      "～し、～し",
+      "それで"
+    ],
+    "sentences": [
+      {
+        "jp": "渋谷というと人が多くてにぎやかなイメージがありますが、大通りから少し入ると静かな路地があります。",
+        "furigana": "渋谷[しぶや]というと人[ひと]が多[おお]くてにぎやかなイメージがありますが、大通[おおどお]りから少[すこ]し入[はい]ると静[しず]かな路地[ろじ]があります。",
+        "en": "Shibuya gives the impression of being crowded and lively, but if you turn just a little off the main avenue, there are quiet backstreets.",
+        "zh": "说起涩谷，人们总觉得那里人多热闹，但从大街稍微拐进去一点，就有安静的小巷。",
+        "audio_path": "audio/readings/rd-05_s01.mp3"
+      },
+      {
+        "jp": "そこに、私が週末になるとよく通っている小さなカフェがあります。",
+        "furigana": "そこに、私[わたし]が週末[しゅうまつ]になるとよく通[かよ]っている小[ちい]さなカフェがあります。",
+        "en": "There, you will find a small cafe that I often visit on weekends.",
+        "zh": "那里有一家我每到周末就经常光顾的小咖啡馆。",
+        "audio_path": "audio/readings/rd-05_s02.mp3"
+      },
+      {
+        "jp": "この店はコーヒーの香りがいいし、手作りのチーズケーキもとてもおいしいんです。",
+        "furigana": "この店[みせ]はコーヒーの香[かお]りがいいし、手作[てづく]りのチーズケーキもとてもおいしいんです。",
+        "en": "The coffee at this shop has a wonderful aroma, and the homemade cheesecake is delicious too.",
+        "zh": "这家店的咖啡香气扑鼻，而且手工芝士蛋糕也非常好吃。",
+        "audio_path": "audio/readings/rd-05_s03.mp3"
+      },
+      {
+        "jp": "しかも、席のあいだが広くて落ち着けるし、Wi-Fiも自由に使えるので、とても居心地がいいです。",
+        "furigana": "しかも、席[せき]のあいだが広[ひろ]くて落[お]ち着[つ]けるし、Wi-Fiも自由[じゆう]に使[つか]えるので、とても居心地[いごこち]がいいです。",
+        "en": "Moreover, the space between seats is wide and relaxing, and you can use Wi-Fi freely, so it is very comfortable.",
+        "zh": "而且座位间距宽敞让人很放松，Wi-Fi也可以自由使用，待着非常舒服。",
+        "audio_path": "audio/readings/rd-05_s04.mp3"
+      },
+      {
+        "jp": "それで、私は毎週日曜日の午後にここで2時間ほど過ごすのが習慣になりました。",
+        "furigana": "それで、私[わたし]は毎週[まいしゅう]日曜日[にちようび]の午後[ごご]にここで2[に]時間[じかん]ほど過[す]ごすのが習慣[しゅうかん]になりました。",
+        "en": "Because of that, it has become my habit to spend about two hours here every Sunday afternoon.",
+        "zh": "因此，每周日下午在这里待上大约两个小时成了我的习惯。",
+        "audio_path": "audio/readings/rd-05_s05.mp3"
+      },
+      {
+        "jp": "いつも窓際の席に座って、ジャズを聴きながら日本語の本を読んだり日記を書いたりしています。",
+        "furigana": "いつも窓際[まどぎわ]の席[せき]に座[すわ]って、ジャズを聴[き]きながら日本語[にほんご]の本[ほん]を読[よ]んだり日記[にっき]を書[か]いたりしています。",
+        "en": "I always sit at a window seat and read Japanese books or write in my diary while listening to jazz.",
+        "zh": "我总是坐在靠窗的位子上，一边听着爵士乐，一边读日语书或写日记。",
+        "audio_path": "audio/readings/rd-05_s06.mp3"
+      },
+      {
+        "jp": "ときどきコーヒーを飲みながら、外を歩く人々をぼんやり眺めるだけでもいい気分転換になります。",
+        "furigana": "ときどきコーヒーを飲[の]みながら、外[そと]を歩[ある]く人々[ひとびと]をぼんやり眺[なが]めるだけでもいい気分転換[きぶんてんかん]になります。",
+        "en": "Sometimes just sipping coffee while absentmindedly watching people walk by outside is a great change of pace.",
+        "zh": "有时候仅仅是一边喝咖啡，一边发呆看着外面走过的行人，也能很好地放松心情。",
+        "audio_path": "audio/readings/rd-05_s07.mp3"
+      },
+      {
+        "jp": "マスターも気さくな人だし、値段も高すぎないので、これからもずっと通い続けたいと思っています。",
+        "furigana": "マスターも気[き]さくな人[ひと]だし、値段[ねだん]も高[たか]すぎないので、これからもずっと通[かよ]い続[つづ]けたいと思[おも]っています。",
+        "en": "The owner is friendly and the prices aren't too high either, so I hope to keep going there for a long time.",
+        "zh": "老板人很随和，价格也不算太贵，所以今后我也想一直光顾下去。",
+        "audio_path": "audio/readings/rd-05_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "路地",
+        "furigana": "路地[ろじ]",
+        "en": "alley / backstreet",
+        "zh": "小巷；胡同"
+      },
+      {
+        "word": "通う",
+        "furigana": "通[かよ]う",
+        "en": "to go regularly / frequent",
+        "zh": "经常去；往返"
+      },
+      {
+        "word": "居心地がいい",
+        "furigana": "居心地[いごこち]がいい",
+        "en": "comfortable / cozy (place)",
+        "zh": "待着舒服；惬意"
+      },
+      {
+        "word": "習慣",
+        "furigana": "習慣[しゅうかん]",
+        "en": "habit / routine",
+        "zh": "习惯"
+      },
+      {
+        "word": "窓際",
+        "furigana": "窓際[まどぎわ]",
+        "en": "by the window",
+        "zh": "靠窗"
+      },
+      {
+        "word": "気分転換",
+        "furigana": "気分転換[きぶんてんかん]",
+        "en": "change of pace / refreshing one's mood",
+        "zh": "转换心情；放松"
+      },
+      {
+        "word": "気さく",
+        "furigana": "気[き]さく",
+        "en": "friendly / easygoing",
+        "zh": "随和；爽朗"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "筆者[ひっしゃ]のお気[き]に入[い]りのカフェはどこにありますか。",
+        "question_en": "Where is the writer's favorite cafe located?",
+        "question_zh": "作者最喜欢的咖啡馆在哪里？",
+        "options": [
+          "渋谷[しぶや]の大通[おおどお]りから少[すこ]し入[はい]った静[しず]かな路地[ろじ]にあります。",
+          "渋谷[しぶや]の駅[えき]の中[なか]にあります。",
+          "にぎやかなデパートの屋上[おくじょう]にあります。",
+          "大[おお]きな公園[こうえん]の真[ま]ん中[なか]にあります。"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sentences 1 and 2 explain that the cafe is in a quiet backstreet just off the main avenue in Shibuya.",
+        "explanation_zh": "第1、2句说明这家咖啡馆位于从涩谷大街稍微拐进去的安静小巷里。"
+      },
+      {
+        "question_jp": "筆者[ひっしゃ]はいつもこのカフェで何[なに]をしていますか。",
+        "question_en": "What does the writer usually do at this cafe?",
+        "question_zh": "作者通常在这家咖啡馆做什么？",
+        "options": [
+          "友達[ともだち]と大[おお]きい声[こえ]でおしゃべりをしています。",
+          "ジャズを聴[き]きながら本[ほん]を読[よ]んだり日記[にっき]を書[か]いたりしています。",
+          "チーズケーキの作[つく]り方[かた]を習[なら]っています。",
+          "毎週[まいしゅう]月曜日[げつようび]の朝[あさ]にアルバイトをしています。"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Sentence 6 says the writer sits by the window and reads Japanese books or writes in a diary while listening to jazz.",
+        "explanation_zh": "第6句提到作者总是坐在窗边，一边听爵士乐，一边看日语书或写日记。"
+      },
+      {
+        "question_jp": "筆者[ひっしゃ]がこのカフェを好[す]きな理由[りゆう]として本文[ほんぶん]に書[か]かれていないものはどれですか。",
+        "question_en": "Which of the following is NOT mentioned in the passage as a reason the writer likes this cafe?",
+        "question_zh": "以下哪一项不是文中提到的作者喜欢这家咖啡馆的原因？",
+        "options": [
+          "コーヒーの香[かお]りがよくてチーズケーキがおいしいことです。",
+          "席[せき]のあいだが広[ひろ]くてWi-Fiが使[つか]えることです。",
+          "マスターが気[き]さくで値段[ねだん]も高[たか]すぎないことです。",
+          "24[にじゅうよ]時間[じかん]いつでも開[あ]いていることです。"
+        ],
+        "correct_index": 3,
+        "explanation_en": "The passage praises the coffee, cheesecake, wide seating, Wi-Fi, friendly owner, and reasonable prices, but never says it is open 24 hours.",
+        "explanation_zh": "文中提到了咖啡香、芝士蛋糕好吃、座位宽敞、有Wi-Fi、老板随和以及价格合理，但从未提到24小时营业。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-05_full.mp3"
+  },
+  {
+    "id": "rd-06",
+    "lesson_min": 29,
+    "lesson_max": 29,
+    "level": "intermediate",
+    "title_jp": "雨[あめ]の朝[あさ]の大失敗[だいしっぱい]",
+    "title_en": "A Disastrous Rainy Morning",
+    "title_zh": "雨天早晨的大失误",
+    "grammar_focus": [
+      "自動詞 vs 他動詞",
+      "～ています（状態）",
+      "～てしまいました"
+    ],
+    "sentences": [
+      {
+        "jp": "今朝、七時に起きたら、外はひどい雨でした。",
+        "furigana": "今朝[けさ]、七[しち]時[じ]に起[お]きたら、外[そと]はひどい雨[あめ]でした。",
+        "en": "When I woke up at seven this morning, it was pouring rain outside.",
+        "zh": "今天早上七点起床时，外面下着倾盆大雨。",
+        "audio_path": "audio/readings/rd-06_s01.mp3"
+      },
+      {
+        "jp": "リビングへ行くと、窓が少し開いていて、床がぬれていました。",
+        "furigana": "リビングへ行[い]くと、窓[まど]が少[すこ]し開[あ]いていて、床[ゆか]がぬれていました。",
+        "en": "When I went to the living room, the window was slightly open and the floor was wet.",
+        "zh": "我走到客厅一看，窗户开着一条缝，地板湿漉漉的。",
+        "audio_path": "audio/readings/rd-06_s02.mp3"
+      },
+      {
+        "jp": "急いで窓を閉めて、タオルで床をふきました。",
+        "furigana": "急[いそ]いで窓[まど]を閉[し]めて、タオルで床[ゆか]をふきました。",
+        "en": "I hurried to close the window and wiped the floor with a towel.",
+        "zh": "我赶紧关上窗户，用毛巾把地板擦干了。",
+        "audio_path": "audio/readings/rd-06_s03.mp3"
+      },
+      {
+        "jp": "朝ごはんを作ろうとしましたが、お皿が割れていて、コーヒーカップも見つかりませんでした。",
+        "furigana": "朝[あさ]ごはんを作[つく]ろうとしましたが、お皿[さら]が割[わ]れていて、コーヒーカップも見[み]つかりませんでした。",
+        "en": "I tried to make breakfast, but my plate was broken and I couldn't find my coffee cup either.",
+        "zh": "我本想做早饭，结果盘子裂了，咖啡杯也找不到了。",
+        "audio_path": "audio/readings/rd-06_s04.mp3"
+      },
+      {
+        "jp": "しかたがないので、パンだけ食べて、八時ごろに家を出ました。",
+        "furigana": "しかたがないので、パンだけ食[た]べて、八[はち]時[じ]ごろに家[いえ]を出[で]ました。",
+        "en": "Since I had no choice, I just ate some bread and left the house around eight.",
+        "zh": "没办法，我只吃了点面包，八点左右就出门了。",
+        "audio_path": "audio/readings/rd-06_s05.mp3"
+      },
+      {
+        "jp": "ところが、駅の近くまで歩いたとき、大切な傘を玄関に忘れてしまったことに気づきました。",
+        "furigana": "ところが、駅[えき]の近[ちか]くまで歩[ある]いたとき、大切[たいせつ]な傘[かさ]を玄関[げんかん]に忘[わす]れてしまったことに気[き]づきました。",
+        "en": "However, when I walked near the station, I realized I had left my favorite umbrella in the entryway.",
+        "zh": "可是，走到车站附近时，我才发现把心爱的雨伞忘在玄关了。",
+        "audio_path": "audio/readings/rd-06_s06.mp3"
+      },
+      {
+        "jp": "しかも、駅に着くと、強い雨のせいで電車が止まってしまいました。",
+        "furigana": "しかも、駅[えき]に着[つ]くと、強[つよ]い雨[あめ]のせいで電車[でんしゃ]が止[と]まってしまいました。",
+        "en": "On top of that, when I got to the station, the train had stopped because of the heavy rain.",
+        "zh": "而且到了车站后，电车因为暴雨停运了。",
+        "audio_path": "audio/readings/rd-06_s07.mp3"
+      },
+      {
+        "jp": "びしょぬれになって会社に着いたとき、もう九時半を過ぎていました。",
+        "furigana": "びしょぬれになって会社[かいしゃ]に着[つ]いたとき、もう九[く]時[じ]半[はん]を過[す]ぎていました。",
+        "en": "When I arrived at the office soaking wet, it was already past 9:30.",
+        "zh": "等我淋成落汤鸡赶到公司时，已经过了九点半。",
+        "audio_path": "audio/readings/rd-06_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "開く",
+        "furigana": "開[あ]く",
+        "en": "to open (intransitive)",
+        "zh": "开，打开（自动词）"
+      },
+      {
+        "word": "閉める",
+        "furigana": "閉[し]める",
+        "en": "to close (transitive)",
+        "zh": "关，关闭（他动词）"
+      },
+      {
+        "word": "割れる",
+        "furigana": "割[わ]れる",
+        "en": "to break, to crack (intransitive)",
+        "zh": "破，裂（自动词）"
+      },
+      {
+        "word": "見つかる",
+        "furigana": "見[み]つかる",
+        "en": "to be found (intransitive)",
+        "zh": "被找到（自动词）"
+      },
+      {
+        "word": "止まる",
+        "furigana": "止[と]まる",
+        "en": "to stop (intransitive)",
+        "zh": "停，停止（自动词）"
+      },
+      {
+        "word": "びしょぬれ",
+        "furigana": "びしょぬれ",
+        "en": "soaking wet, drenched",
+        "zh": "湿透，落汤鸡"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "リビングの床[ゆか]はなぜぬれていましたか。",
+        "question_en": "Why was the living room floor wet?",
+        "question_zh": "客厅的地板为什么湿了？",
+        "options": [
+          "コーヒーカップが割[わ]れてしまったからです。",
+          "ひどい雨[あめ]なのに、窓[まど]が少[すこ]し開[あ]いていたからです。",
+          "ぬれた傘[かさ]をリビングに置[お]いたからです。",
+          "朝[あさ]ごはんを作[つく]るときに水[みず]をこぼしたからです。"
+        ],
+        "correct_index": 1,
+        "explanation_en": "The passage states that it was pouring rain outside and the living room window was slightly open, causing the floor to get wet.",
+        "explanation_zh": "文中提到外面下着大雨，而客厅的窗户稍微开着，导致地板湿了。"
+      },
+      {
+        "question_jp": "話[はな]し手[て]は玄関[げんかん]に何[なに]を忘[わす]れてしまいましたか。",
+        "question_en": "What did the narrator forget in the entryway?",
+        "question_zh": "讲述者把什么忘在玄关了？",
+        "options": [
+          "タオル",
+          "朝[あさ]ごはんのパン",
+          "大切[たいせつ]な傘[かさ]",
+          "会社[かいしゃ]のかばん"
+        ],
+        "correct_index": 2,
+        "explanation_en": "Sentence 6 explicitly mentions realizing near the station that they had left their favorite umbrella (大切な傘) in the entryway.",
+        "explanation_zh": "第六句明确提到走到车站附近时才发现把心爱的雨伞（大切な傘）忘在玄关了。"
+      },
+      {
+        "question_jp": "駅[えき]に着[つ]いたとき、何[なに]が起[お]こりましたか。",
+        "question_en": "What happened when the narrator arrived at the station?",
+        "question_zh": "讲述者到达车站时发生了什么？",
+        "options": [
+          "強[つよ]い雨[あめ]のせいで電車[でんしゃ]が止[と]まってしまいました。",
+          "電車[でんしゃ]がちょうど出発[しゅっぱつ]してしまいました。",
+          "雨[あめ]がやんで、晴[は]れてきました。",
+          "駅[えき]のドアが閉[し]まっていました。"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sentence 7 says that when arriving at the station, the train had stopped due to the heavy rain.",
+        "explanation_zh": "第七句提到到达车站时，电车因为暴雨停运了。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-06_full.mp3"
+  },
+  {
+    "id": "rd-07",
+    "lesson_min": 30,
+    "lesson_max": 30,
+    "level": "intermediate",
+    "title_jp": "サプライズ誕生日[たんじょうび]パーティーの準備[じゅんび]",
+    "title_en": "Preparing a Surprise Birthday Party",
+    "title_zh": "准备惊喜生日派对",
+    "grammar_focus": [
+      "～てあります",
+      "～ておきます",
+      "自動詞 vs 他動詞"
+    ],
+    "sentences": [
+      {
+        "jp": "今日はルームメイトの美咲さんの二十歳の誕生日なので、サプライズパーティーを計画しました。",
+        "furigana": "今日[きょう]はルームメイトの美咲[みさき]さんの二十歳[はたち]の誕生日[たんじょうび]なので、サプライズパーティーを計画[けいかく]しました。",
+        "en": "Today is my roommate Misaki's 20th birthday, so I planned a surprise party.",
+        "zh": "今天是室友美咲的二十岁生日，所以我策划了一场惊喜派对。",
+        "audio_path": "audio/readings/rd-07_s01.mp3"
+      },
+      {
+        "jp": "美咲さんが大学から帰ってくる前に、友達と三人で部屋を飾っておきました。",
+        "furigana": "美咲[みさき]さんが大学[だいがく]から帰[かえ]ってくる前[まえ]に、友達[ともだち]と三[さん]人[にん]で部屋[へや]を飾[かざ]っておきました。",
+        "en": "Before Misaki came back from university, two friends and I decorated the room in advance.",
+        "zh": "在美咲从大学回来之前，我和两个朋友一共三个人提前把房间装饰好了。",
+        "audio_path": "audio/readings/rd-07_s02.mp3"
+      },
+      {
+        "jp": "壁にはカラフルな風船と「おめでとう」というカードが貼ってあります。",
+        "furigana": "壁[かべ]にはカラフルな風船[ふうせん]と「おめでとう」というカードが貼[は]ってあります。",
+        "en": "Colorful balloons and a card saying 'Congratulations' are stuck on the wall.",
+        "zh": "墙上贴着五颜六色的气球和写着“祝贺”的卡片。",
+        "audio_path": "audio/readings/rd-07_s03.mp3"
+      },
+      {
+        "jp": "テーブルの上には、きれいな花と飲み物が並べてあります。",
+        "furigana": "テーブルの上[うえ]には、きれいな花[はな]と飲[の]み物[もの]が並[なら]べてあります。",
+        "en": "Pretty flowers and drinks are arranged on the table.",
+        "zh": "桌子上摆放着漂亮的花和饮料。",
+        "audio_path": "audio/readings/rd-07_s04.mp3"
+      },
+      {
+        "jp": "ケーキは昨日予約しておいた店で、さっき買ってきました。",
+        "furigana": "ケーキは昨日[きのう]予約[よやく]しておいた店[みせ]で、さっき買[か]ってきました。",
+        "en": "I just picked up the cake from the shop where I had reserved it yesterday.",
+        "zh": "蛋糕是刚才从昨天提前预订好的店里买回来的。",
+        "audio_path": "audio/readings/rd-07_s05.mp3"
+      },
+      {
+        "jp": "食べるまでとけないように、今は冷蔵庫の中に入れてあります。",
+        "furigana": "食[た]べるまでとけないように、今[いま]は冷蔵庫[れいぞうこ]の中[なか]に入[い]れてあります。",
+        "en": "So that it doesn't melt before we eat it, it is kept inside the refrigerator right now.",
+        "zh": "为了在吃之前不融化，现在先放在冰箱里。",
+        "audio_path": "audio/readings/rd-07_s06.mp3"
+      },
+      {
+        "jp": "もうすぐ美咲さんが帰ってくる時間なので、部屋の電気を消しておきましょう。",
+        "furigana": "もうすぐ美咲[みさき]さんが帰[かえ]ってくる時間[じかん]なので、部屋[へや]の電気[でんき]を消[け]しておきましょう。",
+        "en": "It's almost time for Misaki to come home, so let's turn off the room lights in advance.",
+        "zh": "马上就到美咲回来的时间了，我们先把房间的灯关了吧。",
+        "audio_path": "audio/readings/rd-07_s07.mp3"
+      },
+      {
+        "jp": "ドアが開いたら、みんなでクラッカーを鳴らして、美咲さんを驚かせるつもりです。",
+        "furigana": "ドアが開[あ]いたら、みんなでクラッカーを鳴[な]らして、美咲[みさき]さんを驚[おどろ]かせるつもりです。",
+        "en": "When the door opens, we plan to pop party poppers together and surprise Misaki.",
+        "zh": "等门一开，我们打算大家一起拉响礼花筒，给美咲一个惊喜。",
+        "audio_path": "audio/readings/rd-07_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "飾る",
+        "furigana": "飾[かざ]る",
+        "en": "to decorate",
+        "zh": "装饰"
+      },
+      {
+        "word": "貼る",
+        "furigana": "貼[は]る",
+        "en": "to stick, to paste, to put up",
+        "zh": "贴，粘贴"
+      },
+      {
+        "word": "並べる",
+        "furigana": "並[なら]べる",
+        "en": "to line up, to arrange",
+        "zh": "摆放，排列"
+      },
+      {
+        "word": "予約する",
+        "furigana": "予約[よやく]する",
+        "en": "to reserve, to book",
+        "zh": "预订，预约"
+      },
+      {
+        "word": "冷蔵庫",
+        "furigana": "冷蔵庫[れいぞうこ]",
+        "en": "refrigerator",
+        "zh": "冰箱"
+      },
+      {
+        "word": "驚かせる",
+        "furigana": "驚[おどろ]かせる",
+        "en": "to surprise (someone)",
+        "zh": "使吃惊，给……惊喜"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "ケーキは今[いま]どこにありますか。",
+        "question_en": "Where is the cake right now?",
+        "question_zh": "蛋糕现在在哪里？",
+        "options": [
+          "テーブルの上[うえ]に並[なら]べてあります。",
+          "昨日[きのう]予約[よやく]した店[みせ]にまだ置[お]いてあります。",
+          "玄関[げんかん]の近[ちか]くに隠[かく]してあります。",
+          "とけないように冷蔵庫[れいぞうこ]の中[なか]に入[い]れてあります。"
+        ],
+        "correct_index": 3,
+        "explanation_en": "Sentence 6 states that the cake is placed inside the refrigerator (冷蔵庫の中に入れてあります) so it won't melt before eating.",
+        "explanation_zh": "第六句说明为了不融化，蛋糕现在放在冰箱里（冷蔵庫の中に入れてあります）。"
+      },
+      {
+        "question_jp": "壁[かべ]には何[なに]が貼[は]ってありますか。",
+        "question_en": "What is stuck on the wall?",
+        "question_zh": "墙上贴着什么？",
+        "options": [
+          "カラフルな風船[ふうせん]と「おめでとう」のカード",
+          "きれいな花[はな]と写真[しゃしん]",
+          "美咲[みさき]さんの二十歳[はたち]の予定表[よていひょう]",
+          "クラッカーとリボン"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sentence 3 states that colorful balloons and a 'Congratulations' card are stuck on the wall.",
+        "explanation_zh": "第三句提到墙上贴着五颜六色的气球和写着“祝贺”的卡片。"
+      },
+      {
+        "question_jp": "美咲[みさき]さんが帰[かえ]ってくる直前[ちょくぜん]に、何[なに]をしておきますか。",
+        "question_en": "What will they do right before Misaki comes home?",
+        "question_zh": "在美咲回来之前，他们打算先做什么？",
+        "options": [
+          "ドアに鍵[かぎ]をかけておきます。",
+          "ケーキをテーブルに出[だ]しておきます。",
+          "部屋[へや]の電気[でんき]を消[け]しておきます。",
+          "大学[だいがく]に電話[でんわ]しておきます。"
+        ],
+        "correct_index": 2,
+        "explanation_en": "Sentence 7 says it's almost time for Misaki to return, so they will turn off the room lights in advance (部屋の電気を消しておきましょう).",
+        "explanation_zh": "第七句说马上到美咲回来的时间了，所以先把房间的灯关掉。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-07_full.mp3"
+  },
+  {
+    "id": "rd-08",
+    "lesson_min": 31,
+    "lesson_max": 31,
+    "level": "intermediate",
+    "title_jp": "来年[らいねん]の冬[ふゆ]の北海道[ほっかいどう]一人旅[ひとりたび]",
+    "title_en": "A Solo Trip to Hokkaido Next Winter",
+    "title_zh": "明年冬天的北海道独自旅行",
+    "grammar_focus": [
+      "意向形（～よう）",
+      "～と思っています",
+      "～つもりです",
+      "～予定です"
+    ],
+    "sentences": [
+      {
+        "jp": "来年の二月に、初めて一人で北海道へ旅行に行こうと思っています。",
+        "furigana": "来年[らいねん]の二月[にがつ]に、初[はじ]めて一人[ひとり]で北海道[ほっかいどう]へ旅行[りょこう]に行[い]こうと思[おも]っています。",
+        "en": "Next February, I am thinking of going on a solo trip to Hokkaido for the first time.",
+        "zh": "明年二月，我想第一次一个人去北海道旅行。",
+        "audio_path": "audio/readings/rd-08_s01.mp3"
+      },
+      {
+        "jp": "まだ少し先ですが、冬の旅行は人気があるので、早めに計画を立てるつもりです。",
+        "furigana": "まだ少[すこ]し先[さき]ですが、冬[ふゆ]の旅行[りょこう]は人気[にんき]があるので、早[はや]めに計画[けいかく]を立[た]てるつもりです。",
+        "en": "It is still a little ways off, but winter trips are popular, so I intend to make plans early.",
+        "zh": "虽然还有一段时间，但冬季旅行很受欢迎，所以我打算尽早制定计划。",
+        "audio_path": "audio/readings/rd-08_s02.mp3"
+      },
+      {
+        "jp": "東京から札幌までは飛行機で行って、四日間滞在する予定です。",
+        "furigana": "東京[とうきょう]から札幌[さっぽろ]までは飛行機[ひこうき]で行[い]って、四[よっ]日[か]間[かん]滞在[たいざい]する予定[よてい]です。",
+        "en": "I plan to fly from Tokyo to Sapporo and stay for four days.",
+        "zh": "我预定从东京坐飞机到札幌，停留四天。",
+        "audio_path": "audio/readings/rd-08_s03.mp3"
+      },
+      {
+        "jp": "札幌では、有名な雪まつりを見て、温かいみそラーメンを食べようと思っています。",
+        "furigana": "札幌[さっぽろ]では、有名[ゆうめい]な雪[ゆき]まつりを見[み]て、温[あたた]かいみそラーメンを食[た]べようと思[おも]っています。",
+        "en": "In Sapporo, I'm thinking of seeing the famous Snow Festival and eating warm miso ramen.",
+        "zh": "在札幌，我想去看看著名的雪祭，再吃一碗热腾腾的味增拉面。",
+        "audio_path": "audio/readings/rd-08_s04.mp3"
+      },
+      {
+        "jp": "三日目は電車で小樽へ行って、きれいな運河の写真をたくさん撮るつもりです。",
+        "furigana": "三[みっ]日[か]目[め]は電車[でんしゃ]で小樽[おたる]へ行[い]って、きれいな運河[うんが]の写真[しゃしん]をたくさん撮[と]るつもりです。",
+        "en": "On the third day, I intend to go to Otaru by train and take lots of photos of the pretty canal.",
+        "zh": "第三天我打算坐电车去小樽，拍很多漂亮运河的照片。",
+        "audio_path": "audio/readings/rd-08_s05.mp3"
+      },
+      {
+        "jp": "雪道を歩くのは大変ですから、出発前にすべりにくいブーツを買っておこうと思います。",
+        "furigana": "雪道[ゆきみち]を歩[ある]くのは大変[たいへん]ですから、出発[しゅっぱつ]前[まえ]にすべりにくいブーツを買[か]っておこうと思[おも]います。",
+        "en": "Walking on snowy roads is tough, so I'm thinking of buying non-slip boots before departure.",
+        "zh": "在雪路上走路很不容易，所以我想在出发前先买一双防滑靴。",
+        "audio_path": "audio/readings/rd-08_s06.mp3"
+      },
+      {
+        "jp": "寒いのが少し心配ですが、有名な温泉に入ってゆっくり休む予定です。",
+        "furigana": "寒[さむ]いのが少[すこ]し心配[しんぱい]ですが、有名[ゆうめい]な温泉[おんせん]に入[はい]ってゆっくり休[やす]む予定[よてい]です。",
+        "en": "I'm a little worried about the cold, but I plan to soak in a famous hot spring and relax.",
+        "zh": "虽然有点担心天气太冷，但我预定去泡有名的温泉好好放松一下。",
+        "audio_path": "audio/readings/rd-08_s07.mp3"
+      },
+      {
+        "jp": "今から冬の北海道のことを考えると、とてもわくわくします。",
+        "furigana": "今[いま]から冬[ふゆ]の北海道[ほっかいどう]のことを考[かんが]えると、とてもわくわくします。",
+        "en": "Just thinking about Hokkaido in winter from now makes me really excited.",
+        "zh": "现在一想到冬天的北海道，我就兴奋不已。",
+        "audio_path": "audio/readings/rd-08_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "一人旅",
+        "furigana": "一人旅[ひとりたび]",
+        "en": "solo trip",
+        "zh": "独自旅行"
+      },
+      {
+        "word": "滞在する",
+        "furigana": "滞在[たいざい]する",
+        "en": "to stay (at a place)",
+        "zh": "停留，逗留"
+      },
+      {
+        "word": "雪まつり",
+        "furigana": "雪[ゆき]まつり",
+        "en": "snow festival",
+        "zh": "雪祭，冰雪节"
+      },
+      {
+        "word": "運河",
+        "furigana": "運河[うんが]",
+        "en": "canal",
+        "zh": "运河"
+      },
+      {
+        "word": "出発",
+        "furigana": "出発[しゅっぱつ]",
+        "en": "departure",
+        "zh": "出发"
+      },
+      {
+        "word": "温泉",
+        "furigana": "温泉[おんせん]",
+        "en": "hot spring",
+        "zh": "温泉"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "話[はな]し手[て]は北海道[ほっかいどう]にどのくらい滞在[たいざい]する予定[よてい]ですか。",
+        "question_en": "How long is the narrator planning to stay in Hokkaido?",
+        "question_zh": "讲述者预定在北海道停留多久？",
+        "options": [
+          "三[みっ]日[か]間[かん]",
+          "四[よっ]日[か]間[かん]",
+          "一[いっ]週間[しゅうかん]",
+          "二[ふつ]日[か]間[かん]"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Sentence 3 states that they plan to fly from Tokyo to Sapporo and stay for four days (四日間滞在する予定です).",
+        "explanation_zh": "第三句提到预定从东京坐飞机去札幌，停留四天（四日間滞在する予定です）。"
+      },
+      {
+        "question_jp": "三[みっ]日[か]目[め]に何[なに]をするつもりですか。",
+        "question_en": "What does the narrator intend to do on the third day?",
+        "question_zh": "讲述者第三天打算做什么？",
+        "options": [
+          "札幌[さっぽろ]で雪[ゆき]まつりを見[み]ます。",
+          "飛行機[ひこうき]で東京[とうきょう]へ帰[かえ]ります。",
+          "すべりにくいブーツを買[か]いに行[い]きます。",
+          "電車[でんしゃ]で小樽[おたる]へ行[い]って、運河[うんが]の写真[しゃしん]を撮[と]ります。"
+        ],
+        "correct_index": 3,
+        "explanation_en": "Sentence 5 says that on the third day they intend to go to Otaru by train and take lots of photos of the canal.",
+        "explanation_zh": "第五句提到第三天打算坐电车去小樽，拍很多运河的照片。"
+      },
+      {
+        "question_jp": "出発[しゅっぱつ]前[まえ]に何[なに]を買[か]っておこうと思[おも]っていますか。",
+        "question_en": "What is the narrator thinking of buying before departure?",
+        "question_zh": "讲述者想在出发前先买什么？",
+        "options": [
+          "すべりにくいブーツ",
+          "新[あたら]しいカメラ",
+          "温[あたた]かいマフラー",
+          "北海道[ほっかいどう]の地図[ちず]"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sentence 6 explains that walking on snowy roads is tough, so they plan to buy non-slip boots (すべりにくいブーツ) before departure.",
+        "explanation_zh": "第六句说明在雪路上走路很困难，因此想在出发前先买防滑靴（すべりにくいブーツ）。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-08_full.mp3"
+  },
+  {
+    "id": "rd-09",
+    "lesson_min": 32,
+    "lesson_max": 32,
+    "level": "intermediate",
+    "title_jp": "日本[にほん]の夏[なつ]と台風[たいふう]の過[す]ごし方[かた]",
+    "title_en": "How to Survive Japanese Summer and Typhoons",
+    "title_zh": "如何度过日本的夏天与台风",
+    "grammar_focus": [
+      "～ほうがいいです",
+      "～でしょう",
+      "～かもしれません"
+    ],
+    "sentences": [
+      {
+        "jp": "日本の夏はとても暑くて湿度が高いので、初めて来る人は驚くでしょう。",
+        "furigana": "日本[にほん]の夏[なつ]はとても暑[あつ]くて湿度[しつど]が高[たか]いので、初[はじ]めて来[く]る人[ひと]は驚[おどろ]くでしょう。",
+        "en": "Japan's summer is very hot and humid, so first-time visitors will probably be surprised.",
+        "zh": "日本的夏天非常炎热且湿度很高，第一次来的人可能会感到惊讶吧。",
+        "audio_path": "audio/readings/rd-09_s01.mp3"
+      },
+      {
+        "jp": "外を長く歩くと熱中症になるかもしれませんから、こまめに水を飲んだほうがいいです。",
+        "furigana": "外[そと]を長[なが]く歩[ある]くと熱中症[ねっちゅうしょう]になるかもしれませんから、こまめに水[みず]を飲[の]んだほうがいいです。",
+        "en": "If you walk outside for a long time you might get heatstroke, so you should drink water frequently.",
+        "zh": "在外面走太久可能会中暑，所以最好勤喝水。",
+        "audio_path": "audio/readings/rd-09_s02.mp3"
+      },
+      {
+        "jp": "また、帽子をかぶったり、日傘を使ったりしたほうがいいでしょう。",
+        "furigana": "また、帽子[ぼうし]をかぶったり、日傘[ひがさ]を使[つか]ったりしたほうがいいでしょう。",
+        "en": "Also, it would probably be good to wear a hat or use a parasol.",
+        "zh": "另外，戴帽子或者打遮阳伞也会比较好吧。",
+        "audio_path": "audio/readings/rd-09_s03.mp3"
+      },
+      {
+        "jp": "八月から九月にかけては、強い台風が近づくことがあります。",
+        "furigana": "八月[はちがつ]から九月[くがつ]にかけては、強[つよ]い台風[たいふう]が近[ちか]づくことがあります。",
+        "en": "From August through September, strong typhoons sometimes approach.",
+        "zh": "从八月到九月期间，有时会有强台风逼近。",
+        "audio_path": "audio/readings/rd-09_s04.mp3"
+      },
+      {
+        "jp": "台風の日は電車やバスが止まるかもしれませんから、無理に出かけないほうがいいです。",
+        "furigana": "台風[たいふう]の日[ひ]は電車[でんしゃ]やバスが止[と]まるかもしれませんから、無理[むり]に出[で]かけないほうがいいです。",
+        "en": "On typhoon days, trains and buses might stop, so it is better not to go out unnecessarily.",
+        "zh": "台风天电车和公交车可能会停运，所以最好不要勉强出门。",
+        "audio_path": "audio/readings/rd-09_s05.mp3"
+      },
+      {
+        "jp": "風が強くなる前に、水や食料、懐中電灯などを準備しておいたほうがいいです。",
+        "furigana": "風[かぜ]が強[つよ]くなる前[まえ]に、水[みず]や食料[しょくりょう]、懐中電灯[かいちゅうでんとう]などを準備[じゅんび]しておいたほうがいいです。",
+        "en": "Before the wind gets strong, you should prepare water, food, a flashlight, and similar items in advance.",
+        "zh": "在风变大之前，最好提前准备好水、食物和手电筒等物品。",
+        "audio_path": "audio/readings/rd-09_s06.mp3"
+      },
+      {
+        "jp": "雨戸やカーテンを閉めておけば、もし窓ガラスが割れても少し安心でしょう。",
+        "furigana": "雨戸[あまど]やカーテンを閉[し]めておけば、もし窓[まど]ガラスが割[わ]れても少[すこ]し安心[あんしん]でしょう。",
+        "en": "If you keep the shutters or curtains closed, even if the window glass breaks, you will be a bit safer.",
+        "zh": "如果把防风窗或窗帘关好，万一窗户玻璃碎了也会稍微安心一些吧。",
+        "audio_path": "audio/readings/rd-09_s07.mp3"
+      },
+      {
+        "jp": "毎日天気予報をよく確認すれば、夏の日本でも安全に楽しく過ごせるでしょう。",
+        "furigana": "毎日[まいにち]天気予報[てんきよほう]をよく確認[かくにん]すれば、夏[なつ]の日本[にほん]でも安全[あんぜん]に楽[たの]しく過[す]ごせるでしょう。",
+        "en": "If you check the weather forecast carefully every day, you will probably be able to enjoy summer in Japan safely.",
+        "zh": "只要每天仔细查看天气预报，夏天的日本也能过得既安全又开心吧。",
+        "audio_path": "audio/readings/rd-09_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "湿度",
+        "furigana": "湿度[しつど]",
+        "en": "humidity",
+        "zh": "湿度"
+      },
+      {
+        "word": "熱中症",
+        "furigana": "熱中症[ねっちゅうしょう]",
+        "en": "heatstroke",
+        "zh": "中暑"
+      },
+      {
+        "word": "日傘",
+        "furigana": "日傘[ひがさ]",
+        "en": "parasol, sun umbrella",
+        "zh": "遮阳伞"
+      },
+      {
+        "word": "台風",
+        "furigana": "台風[たいふう]",
+        "en": "typhoon",
+        "zh": "台风"
+      },
+      {
+        "word": "懐中電灯",
+        "furigana": "懐中電灯[かいちゅうでんとう]",
+        "en": "flashlight",
+        "zh": "手电筒"
+      },
+      {
+        "word": "天気予報",
+        "furigana": "天気予報[てんきよほう]",
+        "en": "weather forecast",
+        "zh": "天气预报"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "熱中症[ねっちゅうしょう]にならないために、どうしたほうがいいですか。",
+        "question_en": "What should you do to avoid getting heatstroke?",
+        "question_zh": "为了避免中暑，最好怎么做？",
+        "options": [
+          "雨戸[あまど]やカーテンを閉[し]めたほうがいいです。",
+          "毎日[まいにち]長[なが]く外[そと]を歩[ある]いたほうがいいです。",
+          "こまめに水[みず]を飲[の]んだほうがいいです。",
+          "懐中電灯[かいちゅうでんとう]を持[も]って歩[ある]いたほうがいいです。"
+        ],
+        "correct_index": 2,
+        "explanation_en": "Sentence 2 advises drinking water frequently (こまめに水を飲んだほうがいいです) to prevent heatstroke when walking outside.",
+        "explanation_zh": "第二句建议勤喝水（こまめに水を飲んだほうがいいです），以防外出长时间走路时中暑。"
+      },
+      {
+        "question_jp": "台風[たいふう]の日[ひ]に無理[むり]に出[で]かけないほうがいい理由[りゆう]は何[なん]ですか。",
+        "question_en": "Why is it better not to go out unnecessarily on typhoon days?",
+        "question_zh": "台风天最好不要勉强出门的原因是什么？",
+        "options": [
+          "湿度[しつど]がとても高[たか]いからです。",
+          "電車[でんしゃ]やバスが止[と]まるかもしれないからです。",
+          "日傘[ひがさ]が売[う]り切[き]れるかもしれないからです。",
+          "天気予報[てんきよほう]が見[み]られないからです。"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Sentence 5 says you shouldn't go out unnecessarily on typhoon days because trains and buses might stop.",
+        "explanation_zh": "第五句指出台风天电车和公交车可能会停运，所以最好不要勉强出门。"
+      },
+      {
+        "question_jp": "風[かぜ]が強[つよ]くなる前[まえ]に、何[なに]を準備[じゅんび]しておいたほうがいいですか。",
+        "question_en": "What should you prepare before the wind gets strong?",
+        "question_zh": "在风变大之前，最好提前准备好什么？",
+        "options": [
+          "帽子[ぼうし]と日傘[ひがさ]",
+          "電車[でんしゃ]の切符[きっぷ]と地図[ちず]",
+          "カーテンと窓[まど]ガラス",
+          "水[みず]や食料[しょくりょう]、懐中電灯[かいちゅうでんとう]など"
+        ],
+        "correct_index": 3,
+        "explanation_en": "Sentence 6 recommends preparing water, food, a flashlight, etc. (水や食料、懐中電灯など) before the wind grows strong.",
+        "explanation_zh": "第六句建议在风变大之前提前准备好水、食物和手电筒等（水や食料、懐中電灯など）。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-09_full.mp3"
+  },
+  {
+    "id": "rd-10",
+    "lesson_min": 33,
+    "lesson_max": 34,
+    "level": "intermediate",
+    "title_jp": "大阪[おおさか]の料理教室[りょうりきょうしつ]でラーメン作[づく]り",
+    "title_en": "Making Ramen at a Cooking Class in Osaka",
+    "title_zh": "在大阪料理教室学做拉面",
+    "grammar_focus": [
+      "～とおりに",
+      "～あとで",
+      "～ないで",
+      "禁止・標識の表現"
+    ],
+    "sentences": [
+      {
+        "jp": "先週の日曜日、大阪にある料理教室で本格的なラーメンの作り方を習いました。",
+        "furigana": "先週[せんしゅう]の日曜日[にちようび]、大阪[おおさか]にある料理教室[りょうりきょうしつ]で本格的[ほんかくてき]なラーメンの作[つく]り方[かた]を習[なら]いました。",
+        "en": "Last Sunday, I learned how to make authentic ramen at a cooking class in Osaka.",
+        "zh": "上周日，我在大阪的一家料理教室学习了正宗拉面的做法。",
+        "audio_path": "audio/readings/rd-10_s01.mp3"
+      },
+      {
+        "jp": "教室の入り口には「土足厳禁」と書いてあったので、靴を脱いでスリッパにはき替えました。",
+        "furigana": "教室[きょうしつ]の入[い]り口[ぐち]には「土足厳禁[どそくげんきん]」と書[か]いてあったので、靴[くつ]を脱[ぬ]いでスリッパにはき替[か]えました。",
+        "en": "The sign at the classroom entrance said 'No outdoor shoes,' so I took off my shoes and changed into slippers.",
+        "zh": "教室门口写着“禁止穿鞋入内”，所以我脱下鞋子换上了拖鞋。",
+        "audio_path": "audio/readings/rd-10_s02.mp3"
+      },
+      {
+        "jp": "料理を始める前に、先生から「熱い鍋には絶対に触るな」と注意されました。",
+        "furigana": "料理[りょうり]を始[はじ]める前[まえ]に、先生[せんせい]から「熱[あつ]い鍋[なべ]には絶対[ぜったい]に触[さわ]るな」と注意[ちゅうい]されました。",
+        "en": "Before starting to cook, the teacher warned us, 'Never touch the hot pot.'",
+        "zh": "开始做菜之前，老师提醒我们：“绝对不要碰热锅。”",
+        "audio_path": "audio/readings/rd-10_s03.mp3"
+      },
+      {
+        "jp": "まず、手をよく洗ったあとで、先生の言葉のとおりに小麦粉と水を混ぜて麺を作りました。",
+        "furigana": "まず、手[て]をよく洗[あら]ったあとで、先生[せんせい]の言葉[ことば]のとおりに小麦粉[こむぎこ]と水[みず]を混[ま]ぜて麺[めん]を作[つく]りました。",
+        "en": "First, after washing my hands thoroughly, I mixed flour and water just as the teacher instructed to make noodles.",
+        "zh": "首先，在仔细洗完手之后，我按照老师说的方法把面粉和水混合在一起做了面条。",
+        "audio_path": "audio/readings/rd-10_s04.mp3"
+      },
+      {
+        "jp": "麺を切るときは、急がないでゆっくり同じ太さに切るのが大切です。",
+        "furigana": "麺[めん]を切[き]るときは、急[いそ]がないでゆっくり同[おな]じ太[ふと]さに切[き]るのが大切[たいせつ]です。",
+        "en": "When cutting the noodles, it is important not to rush and to cut them slowly to the same thickness.",
+        "zh": "切面条的时候，不要着急，慢慢切成一样的粗细非常重要。",
+        "audio_path": "audio/readings/rd-10_s05.mp3"
+      },
+      {
+        "jp": "次に、レシピに書いてあるとおりに、しょうゆとだしを合わせてスープを作りました。",
+        "furigana": "次[つぎ]に、レシピに書[か]いてあるとおりに、しょうゆとだしを合[あ]わせてスープを作[つく]りました。",
+        "en": "Next, just as written in the recipe, I combined soy sauce and dashi broth to make the soup.",
+        "zh": "接着，我按照食谱上写的步骤，把酱油和高汤调和在一起做出了汤底。",
+        "audio_path": "audio/readings/rd-10_s06.mp3"
+      },
+      {
+        "jp": "ゆでた麺をどんぶりに入れたあとで、チャーシューとねぎをのせて完成しました。",
+        "furigana": "ゆでた麺[めん]をどんぶりに入[い]れたあとで、チャーシューとねぎをのせて完成[かんせい]しました。",
+        "en": "After putting the boiled noodles into a bowl, I topped them with chashu pork and green onions, and it was complete.",
+        "zh": "把煮好的面条放进碗里之后，再铺上叉烧和葱花就完成了。",
+        "audio_path": "audio/readings/rd-10_s07.mp3"
+      },
+      {
+        "jp": "自分で作ったラーメンはとてもおいしくて、残さないで全部食べてしまいました。",
+        "furigana": "自分[じぶん]で作[つく]ったラーメンはとてもおいしくて、残[のこ]さないで全部[ぜんぶ]食[た]べてしまいました。",
+        "en": "The ramen I made myself was so delicious that I ate all of it without leaving any behind.",
+        "zh": "自己亲手做的拉面非常美味，我一点没剩全都吃光了。",
+        "audio_path": "audio/readings/rd-10_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "料理教室",
+        "furigana": "料理教室[りょうりきょうしつ]",
+        "en": "cooking class",
+        "zh": "料理教室，烹饪班"
+      },
+      {
+        "word": "土足厳禁",
+        "furigana": "土足厳禁[どそくげんきん]",
+        "en": "no outdoor shoes allowed",
+        "zh": "禁止穿鞋入内"
+      },
+      {
+        "word": "小麦粉",
+        "furigana": "小麦粉[こむぎこ]",
+        "en": "wheat flour",
+        "zh": "小麦粉，面粉"
+      },
+      {
+        "word": "太さ",
+        "furigana": "太[ふと]さ",
+        "en": "thickness",
+        "zh": "粗细，厚度"
+      },
+      {
+        "word": "だし",
+        "furigana": "だし",
+        "en": "Japanese soup stock, dashi",
+        "zh": "高汤，日式汤底"
+      },
+      {
+        "word": "完成する",
+        "furigana": "完成[かんせい]する",
+        "en": "to be completed, to be finished",
+        "zh": "完成"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "教室[きょうしつ]の入[い]り口[ぐち]に「土足厳禁[どそくげんきん]」と書[か]いてあったので、何[なに]をしましたか。",
+        "question_en": "What did the narrator do because the entrance sign said 'No outdoor shoes'?",
+        "question_zh": "因为教室门口写着“禁止穿鞋入内”，讲述者做了什么？",
+        "options": [
+          "靴[くつ]を脱[ぬ]いでスリッパにはき替[か]えました。",
+          "手[て]を洗[あら]ってから入[はい]りました。",
+          "靴[くつ]のまま教室[きょうしつ]に入[はい]りました。",
+          "エプロンを借[か]りました。"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sentence 2 says that because the sign read 土足厳禁 (no outdoor shoes), they took off their shoes and changed into slippers.",
+        "explanation_zh": "第二句提到因为门口写着“土足厳禁”（禁止穿鞋入内），所以脱鞋换上了拖鞋。"
+      },
+      {
+        "question_jp": "料理[りょうり]を始[はじ]める前[まえ]に、先生[せんせい]は何[なに]と注意[ちゅうい]しましたか。",
+        "question_en": "What did the teacher warn the students about before cooking?",
+        "question_zh": "开始做菜之前，老师提醒了什么？",
+        "options": [
+          "レシピを見[み]てはいけないと注意[ちゅうい]しました。",
+          "写真[しゃしん]を撮[と]るなと注意[ちゅうい]しました。",
+          "熱[あつ]い鍋[なべ]には絶対[ぜったい]に触[さわ]るなと注意[ちゅうい]しました。",
+          "しょうゆを入[い]れすぎるなと注意[ちゅうい]しました。"
+        ],
+        "correct_index": 2,
+        "explanation_en": "Sentence 3 states that the teacher warned them: 'Never touch the hot pot' (熱い鍋には絶対に触るな).",
+        "explanation_zh": "第三句提到老师提醒大家“绝对不要碰热锅”（熱い鍋には絶対に触るな）。"
+      },
+      {
+        "question_jp": "麺[めん]を切[き]るとき、どんなことが大切[たいせつ]ですか。",
+        "question_en": "What is important when cutting the noodles?",
+        "question_zh": "切面条的时候，什么很重要？",
+        "options": [
+          "できるだけ速[はや]く細[ほそ]く切[き]ることです。",
+          "急[いそ]がないでゆっくり同[おな]じ太[ふと]さに切[き]ることです。",
+          "ゆでたあとで長[なが]く切[き]ることです。",
+          "だしを入[い]れながら切[き]ることです。"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Sentence 5 says that when cutting noodles, it is important not to rush and to cut them slowly to the same thickness.",
+        "explanation_zh": "第五句指出切面条时不要着急，慢慢切成一样的粗细非常重要。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-10_full.mp3"
+  },
+  {
+    "id": "rd-11",
+    "lesson_min": 35,
+    "lesson_max": 35,
+    "level": "intermediate",
+    "title_jp": "日本[にほん]へ旅行[りょこう]するなら、どの季節[きせつ]？",
+    "title_en": "If You Travel to Japan, Which Season Is Best?",
+    "title_zh": "如果要去日本旅游，哪个季节最好？",
+    "grammar_focus": [
+      "～ば (条件形)",
+      "～なら",
+      "～ば～ほど"
+    ],
+    "sentences": [
+      {
+        "jp": "友達から「日本へ旅行するなら、いつがいい？」とよく聞かれます。",
+        "furigana": "友達[ともだち]から「日本[にほん]へ旅行[りょこう]するなら、いつがいい？」とよく聞[き]かれます。",
+        "en": "Friends often ask me, 'If I travel to Japan, when is a good time?'",
+        "zh": "朋友们经常问我：“如果要去日本旅游，什么时候去比较好？”",
+        "audio_path": "audio/readings/rd-11_s01.mp3"
+      },
+      {
+        "jp": "日本には四つの季節があって、それぞれの季節に違う魅力があります。",
+        "furigana": "日本[にほん]には四[よっ]つの季節[きせつ]があって、それぞれの季節[きせつ]に違[ちが]う魅力[みりょく]があります。",
+        "en": "Japan has four seasons, and each season has its own distinct charm.",
+        "zh": "日本有四个季节，每个季节都有不同的魅力。",
+        "audio_path": "audio/readings/rd-11_s02.mp3"
+      },
+      {
+        "jp": "美しい桜を見たければ、三月の終わりから四月の初めごろに行くのが一番です。",
+        "furigana": "美[うつく]しい桜[さくら]を見[み]たければ、三月[さんがつ]の終[お]わりから四月[しがつ]の初[はじ]めごろに行[い]くのが一番[いちばん]です。",
+        "en": "If you want to see beautiful cherry blossoms, going from late March to early April is best.",
+        "zh": "如果想看美丽的樱花，三月底到四月初左右去是最好的。",
+        "audio_path": "audio/readings/rd-11_s03.mp3"
+      },
+      {
+        "jp": "ただし、春は観光客が多いので、早くホテルを予約しなければ、いい部屋が見つかりません。",
+        "furigana": "ただし、春[はる]は観光客[かんこうきゃく]が多[おお]いので、早[はや]くホテルを予約[よやく]しなければ、いい部屋[へや]が見[み]つかりません。",
+        "en": "However, because there are many tourists in spring, if you don't book a hotel early, you won't find a good room.",
+        "zh": "不过，春天游客很多，如果不早点预订酒店，就找不到好房间。",
+        "audio_path": "audio/readings/rd-11_s04.mp3"
+      },
+      {
+        "jp": "もし涼しい天気の中で紅葉を楽しみたいなら、秋をおすすめします。",
+        "furigana": "もし涼[すず]しい天気[てんき]の中[なか]で紅葉[こうよう]を楽[たの]しみたいなら、秋[あき]をおすすめします。",
+        "en": "If you want to enjoy autumn leaves in cool weather, I recommend autumn.",
+        "zh": "如果希望在凉爽的天气里欣赏红叶，我推荐秋天。",
+        "audio_path": "audio/readings/rd-11_s05.mp3"
+      },
+      {
+        "jp": "温泉やスキーが好きなら、雪が降る冬もとても人気があります。",
+        "furigana": "温泉[おんせん]やスキーが好[す]きなら、雪[ゆき]が降[ふ]る冬[ふゆ]もとても人気[にんき]があります。",
+        "en": "If you like hot springs or skiing, snowy winter is also very popular.",
+        "zh": "如果喜欢温泉或滑雪，下雪的冬天也非常受欢迎。",
+        "audio_path": "audio/readings/rd-11_s06.mp3"
+      },
+      {
+        "jp": "日本の季節について知れば知るほど、どの時期にも行きたくなります。",
+        "furigana": "日本[にほん]の季節[きせつ]について知[し]れば知[し]るほど、どの時期[じき]にも行[い]きたくなります。",
+        "en": "The more you learn about Japan's seasons, the more you want to visit in every time of year.",
+        "zh": "对日本的季节了解得越多，就越想在每个时期都去看看。",
+        "audio_path": "audio/readings/rd-11_s07.mp3"
+      },
+      {
+        "jp": "やりたいことが決まれば、自分にぴったりの季節がきっと選べるでしょう。",
+        "furigana": "やりたいことが決[き]まれば、自分[じぶん]にぴったりの季節[きせつ]がきっと選[えら]べるでしょう。",
+        "en": "Once you decide what you want to do, you will surely be able to choose the season that suits you best.",
+        "zh": "只要确定了想做的事情，就一定能选出最适合自己的季节吧。",
+        "audio_path": "audio/readings/rd-11_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "季節",
+        "furigana": "季節[きせつ]",
+        "en": "season",
+        "zh": "季节"
+      },
+      {
+        "word": "魅力",
+        "furigana": "魅力[みりょく]",
+        "en": "charm; appeal",
+        "zh": "魅力"
+      },
+      {
+        "word": "観光客",
+        "furigana": "観光客[かんこうきゃく]",
+        "en": "tourist; sightseer",
+        "zh": "游客；观光客"
+      },
+      {
+        "word": "予約",
+        "furigana": "予約[よやく]",
+        "en": "reservation; booking",
+        "zh": "预订；预约"
+      },
+      {
+        "word": "紅葉",
+        "furigana": "紅葉[こうよう]",
+        "en": "autumn leaves",
+        "zh": "红叶"
+      },
+      {
+        "word": "温泉",
+        "furigana": "温泉[おんせん]",
+        "en": "hot spring",
+        "zh": "温泉"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "美[うつく]しい桜[さくら]を見[み]たいなら、いつ日本[にほん]へ行[い]くのが一番[いちばん]いいですか。",
+        "question_en": "If you want to see beautiful cherry blossoms, when is the best time to go to Japan?",
+        "question_zh": "如果想看美丽的樱花，什么时候去日本最好？",
+        "options": [
+          "二月[にがつ]の初[はじ]めごろ",
+          "三月[さんがつ]の終[お]わりから四月[しがつ]の初[はじ]めごろ",
+          "五月[ごがつ]の終[お]わりごろ",
+          "十月[じゅうがつ]から十一月[じゅういちがつ]ごろ"
+        ],
+        "correct_index": 1,
+        "explanation_en": "The passage states that going from late March to early April (三月の終わりから四月の初めごろ) is best for seeing cherry blossoms.",
+        "explanation_zh": "文中提到，想看美丽的樱花，三月底到四月初左右（三月の終わりから四月の初めごろ）去是最好的。"
+      },
+      {
+        "question_jp": "春[はる]に早[はや]くホテルを予約[よやく]しなければならない理由[りゆう]は何[なん]ですか。",
+        "question_en": "Why must you book a hotel early in spring?",
+        "question_zh": "春天必须尽早预订酒店的原因是什么？",
+        "options": [
+          "春[はる]はホテルが少[すく]ないから",
+          "春[はる]は雪[ゆき]が多[おお]くて不便[ふべん]だから",
+          "春[はる]は観光客[かんこうきゃく]が多[おお]くて、いい部屋[へや]が見[み]つからないから",
+          "春[はる]は天気[てんき]が暑[あつ]すぎるから"
+        ],
+        "correct_index": 2,
+        "explanation_en": "The passage explains that spring has many tourists, so unless you book early, you cannot find a good room.",
+        "explanation_zh": "文中说明春天游客很多，如果不早点预订酒店，就找不到好房间。"
+      },
+      {
+        "question_jp": "涼[すず]しい天気[てんき]の中[なか]で紅葉[こうよう]を楽[たの]しみたい人[ひと]に、筆者[ひっしゃ]はどの季節[きせつ]をおすすめしていますか。",
+        "question_en": "Which season does the author recommend for people who want to enjoy autumn leaves in cool weather?",
+        "question_zh": "对于想在凉爽天气里欣赏红叶的人，作者推荐哪个季节？",
+        "options": [
+          "秋[あき]",
+          "春[はる]",
+          "夏[なつ]",
+          "冬[ふゆ]"
+        ],
+        "correct_index": 0,
+        "explanation_en": "The author explicitly recommends autumn (秋) for enjoying autumn leaves in cool weather.",
+        "explanation_zh": "作者明确表示，如果想在凉爽的天气里欣赏红叶，推荐秋天（秋）。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-11_full.mp3"
+  },
+  {
+    "id": "rd-12",
+    "lesson_min": 36,
+    "lesson_max": 36,
+    "level": "intermediate",
+    "title_jp": "日本語[にほんご]を勉強[べんきょう]して一年[いちねん]",
+    "title_en": "One Year of Studying Japanese",
+    "title_zh": "学习日语的一年",
+    "grammar_focus": [
+      "～ように (目的)",
+      "～ようになりました",
+      "～ようにしています"
+    ],
+    "sentences": [
+      {
+        "jp": "私が日本語の勉強を始めてから、ちょうど一年がたちました。",
+        "furigana": "私[わたし]が日本語[にほんご]の勉強[べんきょう]を始[はじ]めてから、ちょうど一年[いちねん]がたちました。",
+        "en": "Exactly one year has passed since I started studying Japanese.",
+        "zh": "从我开始学习日语到现在，正好过去了一年。",
+        "audio_path": "audio/readings/rd-12_s01.mp3"
+      },
+      {
+        "jp": "最初のころは、ひらがなを読むのにも時間がかかって、簡単なあいさつしかできませんでした。",
+        "furigana": "最初[さいしょ]のころは、ひらがなを読[よ]むのにも時間[じかん]がかかって、簡単[かんたん]なあいさつしかできませんでした。",
+        "en": "In the beginning, it took time even to read hiragana, and I could only do simple greetings.",
+        "zh": "刚开始的时候，连读平假名都很花时间，只会说简单的问候语。",
+        "audio_path": "audio/readings/rd-12_s02.mp3"
+      },
+      {
+        "jp": "そこで、毎日少しずつでも続けられるように、寝る前に二十分だけ勉強する習慣を作りました。",
+        "furigana": "そこで、毎日[まいにち]少[すこ]しずつでも続[つづ]けられるように、寝[ね]る前[まえ]に二十分[にじゅっぷん]だけ勉強[べんきょう]する習慣[しゅうかん]を作[つく]りました。",
+        "en": "So, in order to keep going even a little bit every day, I built a habit of studying for just twenty minutes before bed.",
+        "zh": "于是，为了每天哪怕一点点也能坚持下去，我养成了睡前只学习二十分钟的习惯。",
+        "audio_path": "audio/readings/rd-12_s03.mp3"
+      },
+      {
+        "jp": "また、自然な発音が身につくように、通勤のときに日本語のポッドキャストを聞くようにしています。",
+        "furigana": "また、自然[しぜん]な発音[はつおん]が身[み]につくように、通勤[つうきん]のときに日本語[にほんご]のポッドキャストを聞[き]くようにしています。",
+        "en": "Also, so that I can acquire natural pronunciation, I make a point of listening to Japanese podcasts during my commute.",
+        "zh": "另外，为了掌握自然的发音，我尽量在通勤时听日语播客。",
+        "audio_path": "audio/readings/rd-12_s04.mp3"
+      },
+      {
+        "jp": "わからない言葉があっても、すぐあきらめないようにして、ノートにメモを取っています。",
+        "furigana": "わからない言葉[ことば]があっても、すぐあきらめないようにして、ノートにメモを取[と]っています。",
+        "en": "Even when there are words I don't understand, I try not to give up right away and take notes in a notebook.",
+        "zh": "即使遇到不懂的词，我也尽量不马上放弃，而是记在笔记本上。",
+        "audio_path": "audio/readings/rd-12_s05.mp3"
+      },
+      {
+        "jp": "そのおかげで、最近はやっと日本のアニメを字幕なしで少し理解できるようになりました。",
+        "furigana": "そのおかげで、最近[さいきん]はやっと日本[にほん]のアニメを字幕[じまく]なしで少[すこ]し理解[りかい]できるようになりました。",
+        "en": "Thanks to that, recently I have finally become able to understand Japanese anime a little without subtitles.",
+        "zh": "多亏了那样做，最近我终于能不看字幕听懂一点日本动漫了。",
+        "audio_path": "audio/readings/rd-12_s06.mp3"
+      },
+      {
+        "jp": "先週は、日本のカフェで店員さんと楽しく話せるようになって、とても嬉しかったです。",
+        "furigana": "先週[せんしゅう]は、日本[にほん]のカフェで店員[てんいん]さんと楽[たの]しく話[はな]せるようになって、とても嬉[うれ]しかったです。",
+        "en": "Last week, I became able to chat happily with the staff at a Japanese cafe, which made me very happy.",
+        "zh": "上周，我能够和日本咖啡馆的店员愉快地聊天了，感到非常开心。",
+        "audio_path": "audio/readings/rd-12_s07.mp3"
+      },
+      {
+        "jp": "来年は日本の小説が読めるように、これからも毎日コツコツ頑張りたいです。",
+        "furigana": "来年[らいねん]は日本[にほん]の小説[しょうせつ]が読[よ]めるように、これからも毎日[まいにち]コツコツ頑張[がんば]りたいです。",
+        "en": "So that I can read Japanese novels next year, I want to keep working steadily every day from now on.",
+        "zh": "为了明年能够读懂日本小说，今后我也想每天踏踏实实地继续努力。",
+        "audio_path": "audio/readings/rd-12_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "習慣",
+        "furigana": "習慣[しゅうかん]",
+        "en": "habit; custom",
+        "zh": "习惯"
+      },
+      {
+        "word": "発音",
+        "furigana": "発音[はつおん]",
+        "en": "pronunciation",
+        "zh": "发音"
+      },
+      {
+        "word": "通勤",
+        "furigana": "通勤[つうきん]",
+        "en": "commuting to work",
+        "zh": "通勤；上下班"
+      },
+      {
+        "word": "字幕",
+        "furigana": "字幕[じまく]",
+        "en": "subtitles",
+        "zh": "字幕"
+      },
+      {
+        "word": "理解",
+        "furigana": "理解[りかい]",
+        "en": "understanding; comprehension",
+        "zh": "理解"
+      },
+      {
+        "word": "小説",
+        "furigana": "小説[しょうせつ]",
+        "en": "novel",
+        "zh": "小说"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "筆者[ひっしゃ]は毎日[まいにち]続[つづ]けられるように、どんな習慣[しゅうかん]を作[つく]りましたか。",
+        "question_en": "What habit did the author create so they could continue every day?",
+        "question_zh": "为了每天能坚持下去，作者养成了什么习惯？",
+        "options": [
+          "寝[ね]る前[まえ]に二十分[にじゅっぷん]だけ勉強[べんきょう]する習慣[しゅうかん]",
+          "朝[あさ]二時間[にじかん]漢字[かんじ]を書[か]く習慣[しゅうかん]",
+          "毎日[まいにち]日本[にほん]のカフェへ通[かよ]う習慣[しゅうかん]",
+          "週末[しゅうまつ]だけアニメを見[み]る習慣[しゅうかん]"
+        ],
+        "correct_index": 0,
+        "explanation_en": "The passage says the author created a habit of studying for just 20 minutes before bed (寝る前に二十分だけ勉強する習慣).",
+        "explanation_zh": "文中说作者养成了睡前只学习二十分钟的习惯（寝る前に二十分だけ勉強する習慣）。"
+      },
+      {
+        "question_jp": "筆者[ひっしゃ]は通勤[つうきん]のときに、何[なに]をするようにしていますか。",
+        "question_en": "What does the author make a point of doing during their commute?",
+        "question_zh": "作者在通勤时尽量做什么？",
+        "options": [
+          "日本[にほん]の小説[しょうせつ]を読[よ]むこと",
+          "ノートにメモを整理[せいり]すること",
+          "日本語[にほんご]のポッドキャストを聞[き]くこと",
+          "店員[てんいん]さんとあいさつを練習[れんしゅう]すること"
+        ],
+        "correct_index": 2,
+        "explanation_en": "The author listens to Japanese podcasts during their commute (通勤のときに日本語のポッドキャストを聞くようにしています) to build natural pronunciation.",
+        "explanation_zh": "作者为了掌握自然发音，在通勤时尽量听日语播客（日本語のポッドキャストを聞くようにしています）。"
+      },
+      {
+        "question_jp": "筆者[ひっしゃ]の来年[らいねん]の目標[もくひょう]は何[なん]ですか。",
+        "question_en": "What is the author's goal for next year?",
+        "question_zh": "作者明年的目标是什么？",
+        "options": [
+          "ひらがなを速[はや]く読[よ]めるようになること",
+          "日本語[にほんご]のポッドキャストを作[つく]ること",
+          "日本[にほん]のカフェで働[はたら]けるようになること",
+          "日本[にほん]の小説[しょうせつ]が読[よ]めるようになること"
+        ],
+        "correct_index": 3,
+        "explanation_en": "The final sentence states that the author wants to keep working steadily so they can read Japanese novels next year (来年は日本の小説が読めるように).",
+        "explanation_zh": "最后一句提到，作者希望明年能读懂日本小说（来年は日本の小説が読めるように）。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-12_full.mp3"
+  },
+  {
+    "id": "rd-13",
+    "lesson_min": 37,
+    "lesson_max": 37,
+    "level": "intermediate",
+    "title_jp": "ツイていない朝[あさ]と美術館[びじゅつかん]の午後[ごご]",
+    "title_en": "An Unlucky Morning and an Afternoon at the Art Museum",
+    "title_zh": "倒霉的早晨与美术馆的午后",
+    "grammar_focus": [
+      "受身形 (迷惑の受身)",
+      "受身形 (事物・歴史)",
+      "～によって建てられました"
+    ],
+    "sentences": [
+      {
+        "jp": "昨日の朝は、会社へ行く途中でいろいろなハプニングがありました。",
+        "furigana": "昨日[きのう]の朝[あさ]は、会社[かいしゃ]へ行[い]く途中[とちゅう]でいろいろなハプニングがありました。",
+        "en": "Yesterday morning, all sorts of mishaps happened on my way to work.",
+        "zh": "昨天早上，在去公司的路上发生了各种各样的小意外。",
+        "audio_path": "audio/readings/rd-13_s01.mp3"
+      },
+      {
+        "jp": "満員電車に乗っていたとき、急ブレーキで隣の人に足を踏まれました。",
+        "furigana": "満員電車[まんいんでんしゃ]に乗[の]っていたとき、急[きゅう]ブレーキで隣[となり]の人[ひと]に足[あし]を踏[ふ]まれました。",
+        "en": "While I was on a crowded commuter train, the train braked suddenly and the person next to me stepped on my foot.",
+        "zh": "坐满员电车的时候，因为急刹车，我的脚被旁边的人踩到了。",
+        "audio_path": "audio/readings/rd-13_s02.mp3"
+      },
+      {
+        "jp": "さらに、駅を出たら急に雨に降られて、新しいシャツがびしょ濡れになってしまいました。",
+        "furigana": "さらに、駅[えき]を出[で]たら急[きゅう]に雨[あめ]に降[ふ]られて、新[あたら]しいシャツがびしょ濡[ぬ]れになってしまいました。",
+        "en": "On top of that, as soon as I left the station, I got caught in sudden rain, and my new shirt got soaking wet.",
+        "zh": "而且一出车站就突然淋了雨，新衬衫全都湿透了。",
+        "audio_path": "audio/readings/rd-13_s03.mp3"
+      },
+      {
+        "jp": "会社に着いてからも、大切な書類を忘れたことで上司に注意されました。",
+        "furigana": "会社[かいしゃ]に着[つ]いてからも、大切[たいせつ]な書類[しょるい]を忘[わす]れたことで上司[じょうし]に注意[ちゅうい]されました。",
+        "en": "Even after arriving at the office, I was scolded by my boss for forgetting an important document.",
+        "zh": "到了公司之后，又因为忘了带重要文件被上司批评了。",
+        "audio_path": "audio/readings/rd-13_s04.mp3"
+      },
+      {
+        "jp": "でも、午後は気分を変えるために、駅の近くにある有名な美術館へ行きました。",
+        "furigana": "でも、午後[ごご]は気分[きぶん]を変[か]えるために、駅[えき]の近[ちか]くにある有名[ゆうめい]な美術館[びじゅつかん]へ行[い]きました。",
+        "en": "However, in the afternoon, to change my mood, I went to a famous art museum near the station.",
+        "zh": "不过，下午为了换个心情，我去了车站附近的一座著名美术馆。",
+        "audio_path": "audio/readings/rd-13_s05.mp3"
+      },
+      {
+        "jp": "この美術館は百年以上前に有名な建築家によって建てられました。",
+        "furigana": "この美術館[びじゅつかん]は百年[ひゃくねん]以上[いじょう]前[まえ]に有名[ゆうめい]な建築家[けんちくか]によって建[た]てられました。",
+        "en": "This art museum was built over a hundred years ago by a famous architect.",
+        "zh": "这座美术馆是一百多年前由一位著名的建筑师建造的。",
+        "audio_path": "audio/readings/rd-13_s06.mp3"
+      },
+      {
+        "jp": "中には、世界中の人々に愛されている美しい絵がたくさん展示されています。",
+        "furigana": "中[なか]には、世界中[せかいじゅう]の人々[ひとびと]に愛[あい]されている美[うつく]しい絵[え]がたくさん展示[てんじ]されています。",
+        "en": "Inside, many beautiful paintings loved by people all over the world are on display.",
+        "zh": "馆内展出了许多深受全世界人们喜爱的美丽画作。",
+        "audio_path": "audio/readings/rd-13_s07.mp3"
+      },
+      {
+        "jp": "静かな部屋で絵を見ていたら、朝の失敗も笑い話になって、心がすっかり軽くなりました。",
+        "furigana": "静[しず]かな部屋[へや]で絵[え]を見[み]ていたら、朝[あさ]の失敗[しっぱい]も笑[わら]い話[ばなし]になって、心[こころ]がすっかり軽[かる]くなりました。",
+        "en": "As I looked at the paintings in the quiet rooms, even the morning's blunders turned into a funny story, and my heart felt completely light.",
+        "zh": "在安静的展厅里看画时，早上的糗事也变成了笑谈，心情一下子轻松了许多。",
+        "audio_path": "audio/readings/rd-13_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "満員電車",
+        "furigana": "満員電車[まんいんでんしゃ]",
+        "en": "packed commuter train",
+        "zh": "满员电车"
+      },
+      {
+        "word": "踏む",
+        "furigana": "踏[ふ]む",
+        "en": "to step on",
+        "zh": "踩；踏"
+      },
+      {
+        "word": "注意する",
+        "furigana": "注意[ちゅうい]する",
+        "en": "to warn; to scold; to pay attention",
+        "zh": "提醒；批评；注意"
+      },
+      {
+        "word": "美術館",
+        "furigana": "美術館[びじゅつかん]",
+        "en": "art museum",
+        "zh": "美术馆"
+      },
+      {
+        "word": "建築家",
+        "furigana": "建築家[けんちくか]",
+        "en": "architect",
+        "zh": "建筑师"
+      },
+      {
+        "word": "展示",
+        "furigana": "展示[てんじ]",
+        "en": "exhibition; display",
+        "zh": "展示；展览"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "満員電車[まんいんでんしゃ]の中[なか]で、筆者[ひっしゃ]に何[なに]が起[お]きましたか。",
+        "question_en": "What happened to the author on the crowded train?",
+        "question_zh": "在满员电车里，作者遇到了什么事？",
+        "options": [
+          "大切[たいせつ]な書類[しょるい]を落[お]とした",
+          "隣[となり]の人[ひと]に足[あし]を踏[ふ]まれた",
+          "傘[かさ]を電車[でんしゃ]に忘[わす]れた",
+          "新[あたら]しいシャツにコーヒーをかけられた"
+        ],
+        "correct_index": 1,
+        "explanation_en": "The passage says that because of sudden braking, the person next to the author stepped on their foot (隣の人に足を踏まれました).",
+        "explanation_zh": "文中说因为急刹车，作者被旁边的人踩到了脚（隣の人に足を踏まれました）。"
+      },
+      {
+        "question_jp": "筆者[ひっしゃ]はどうして上司[じょうし]に注意[ちゅうい]されましたか。",
+        "question_en": "Why was the author scolded by their boss?",
+        "question_zh": "作者为什么被上司批评了？",
+        "options": [
+          "会社[かいしゃ]に遅刻[ちこく]したから",
+          "シャツが濡[ぬ]れていたから",
+          "午後[ごご]に美術館[びじゅつかん]へ行[い]ったから",
+          "大切[たいせつ]な書類[しょるい]を忘[わす]れたから"
+        ],
+        "correct_index": 3,
+        "explanation_en": "The author was scolded by their boss for forgetting an important document (大切な書類を忘れたことで上司に注意されました).",
+        "explanation_zh": "作者因为忘了带重要文件而被上司批评（大切な書類を忘れたことで上司に注意されました）。"
+      },
+      {
+        "question_jp": "筆者[ひっしゃ]が行[い]った美術館[びじゅつかん]について、正[ただ]しいのはどれですか。",
+        "question_en": "Which statement is true about the art museum the author visited?",
+        "question_zh": "关于作者去的美术馆，哪一项是正确的？",
+        "options": [
+          "百年[ひゃくねん]以上[いじょう]前[まえ]に有名[ゆうめい]な建築家[けんちくか]によって建[た]てられた",
+          "去年[きょねん]駅[えき]の中[なか]に新[あたら]しく建[た]てられた",
+          "雨[あめ]の日[ひ]は休[やす]みで中[なか]に入[はい]れなかった",
+          "日本[にほん]の絵[え]だけしか展示[てんじ]されていない"
+        ],
+        "correct_index": 0,
+        "explanation_en": "The passage states that the museum was built over 100 years ago by a famous architect (百年以上前に有名な建築家によって建てられました).",
+        "explanation_zh": "文中提到这座美术馆是一百多年前由著名建筑师建造的（百年以上前に有名な建築家によって建てられました）。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-13_full.mp3"
+  },
+  {
+    "id": "rd-14",
+    "lesson_min": 38,
+    "lesson_max": 39,
+    "level": "intermediate",
+    "title_jp": "マレーシアと日本[にほん]の文化交流[ぶんかこうりゅう]イベント",
+    "title_en": "The Malaysia–Japan Cultural Exchange Event",
+    "title_zh": "马来西亚与日本文化交流活动",
+    "grammar_focus": [
+      "～のは / ～のが / ～のを (名詞化)",
+      "～ので (原因・理由)",
+      "て形 (原因・感情の理由)"
+    ],
+    "sentences": [
+      {
+        "jp": "先月、大学の仲間と一緒にマレーシアと日本の文化交流イベントを開きました。",
+        "furigana": "先月[せんげつ]、大学[だいがく]の仲間[なかま]と一緒[いっしょ]にマレーシアと日本[にほん]の文化交流[ぶんかこうりゅう]イベントを開[ひら]きました。",
+        "en": "Last month, I organized a Malaysia–Japan cultural exchange event together with my university friends.",
+        "zh": "上个月，我和大学的伙伴们一起举办了一场马来西亚与日本文化交流活动。",
+        "audio_path": "audio/readings/rd-14_s01.mp3"
+      },
+      {
+        "jp": "私は料理を作るのが好きなので、マレーシアのナシレマとお茶を準備する担当になりました。",
+        "furigana": "私[わたし]は料理[りょうり]を作[つく]るのが好[す]きなので、マレーシアのナシレマとお茶[ちゃ]を準備[じゅんび]する担当[たんとう]になりました。",
+        "en": "Because I like cooking, I was put in charge of preparing Malaysian Nasi Lemak and tea.",
+        "zh": "因为我喜欢做饭，所以负责准备马来西亚的椰浆饭和茶。",
+        "audio_path": "audio/readings/rd-14_s02.mp3"
+      },
+      {
+        "jp": "会場の予約やポスター作りなど、みんなで協力して準備するのはとても大変でした。",
+        "furigana": "会場[かいじょう]の予約[よやく]やポスター作[づく]りなど、みんなで協力[きょうりょく]して準備[じゅんび]するのはとても大変[たいへん]でした。",
+        "en": "Preparing everything together—such as booking the venue and making posters—was very hard work.",
+        "zh": "预订场地、制作海报等，大家齐心协力做准备工作非常辛苦。",
+        "audio_path": "audio/readings/rd-14_s03.mp3"
+      },
+      {
+        "jp": "イベントの前日は少し緊張して、夜なかなか眠れませんでした。",
+        "furigana": "イベントの前日[ぜんじつ]は少[すこ]し緊張[きんちょう]して、夜[よる]なかなか眠[ねむ]れませんでした。",
+        "en": "The day before the event, I was a bit nervous and couldn't fall asleep easily at night.",
+        "zh": "活动前一天我有点紧张，晚上怎么也睡不着。",
+        "audio_path": "audio/readings/rd-14_s04.mp3"
+      },
+      {
+        "jp": "当日は天気がよかったので、予想よりずっと多くの学生が会場に来てくれました。",
+        "furigana": "当日[とうじつ]は天気[てんき]がよかったので、予想[よそう]よりずっと多[おお]くの学生[がくせい]が会場[かいじょう]に来[き]てくれました。",
+        "en": "Because the weather was nice on the day of the event, far more students than expected came to the venue.",
+        "zh": "活动当天天气很好，来到现场的学生比预想的要多得多。",
+        "audio_path": "audio/readings/rd-14_s05.mp3"
+      },
+      {
+        "jp": "日本の学生がナシレマを食べて「おいしい！」と喜んでくれて、本当に安心しました。",
+        "furigana": "日本[にほん]の学生[がくせい]がナシレマを食[た]べて「おいしい！」と喜[よろこ]んでくれて、本当[ほんとう]に安心[あんしん]しました。",
+        "en": "I was really relieved when the Japanese students ate the Nasi Lemak and happily said, 'It's delicious!'",
+        "zh": "日本学生吃了椰浆饭后开心地说“真好吃！”，我真的松了一口气。",
+        "audio_path": "audio/readings/rd-14_s06.mp3"
+      },
+      {
+        "jp": "折り紙の体験コーナーが人気で、時間を忘れるほど盛り上がっているのを見て嬉しくなりました。",
+        "furigana": "折[お]り紙[がみ]の体験[たいけん]コーナーが人気[にんき]で、時間[じかん]を忘[わす]れるほど盛[も]り上[あ]がっているのを見[み]て嬉[うれ]しくなりました。",
+        "en": "Seeing that the origami booth was so popular and lively that people lost track of time made me happy.",
+        "zh": "看到折纸体验区很受欢迎、大家热闹得连时间都忘了，我感到非常高兴。",
+        "audio_path": "audio/readings/rd-14_s07.mp3"
+      },
+      {
+        "jp": "みんなと素敵な思い出を作ることができて、また来年もぜひ企画したいと思っています。",
+        "furigana": "みんなと素敵[すてき]な思[おも]い出[で]を作[つく]ることができて、また来年[らいねん]もぜひ企画[きかく]したいと思[おも]っています。",
+        "en": "Being able to make wonderful memories with everyone makes me want to definitely plan it again next year.",
+        "zh": "能和大家一起创造美好的回忆，我想明年也一定要再策划一次。",
+        "audio_path": "audio/readings/rd-14_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "文化交流",
+        "furigana": "文化交流[ぶんかこうりゅう]",
+        "en": "cultural exchange",
+        "zh": "文化交流"
+      },
+      {
+        "word": "担当",
+        "furigana": "担当[たんとう]",
+        "en": "being in charge (of)",
+        "zh": "负责；担当"
+      },
+      {
+        "word": "協力",
+        "furigana": "協力[きょうりょく]",
+        "en": "cooperation",
+        "zh": "合作；协助"
+      },
+      {
+        "word": "緊張",
+        "furigana": "緊張[きんちょう]",
+        "en": "nervousness; tension",
+        "zh": "紧张"
+      },
+      {
+        "word": "予想",
+        "furigana": "予想[よそう]",
+        "en": "expectation; prediction",
+        "zh": "预想；预料"
+      },
+      {
+        "word": "企画",
+        "furigana": "企画[きかく]",
+        "en": "planning; project",
+        "zh": "策划；企划"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "筆者[ひっしゃ]はどうしてナシレマとお茶[ちゃ]を準備[じゅんび]する担当[たんとう]になりましたか。",
+        "question_en": "Why was the author in charge of preparing Nasi Lemak and tea?",
+        "question_zh": "作者为什么负责准备椰浆饭和茶？",
+        "options": [
+          "ポスターを作[つく]るのが苦手[にがて]だから",
+          "日本[にほん]の学生[がくせい]に頼[たの]まれたから",
+          "料理[りょうり]を作[つく]るのが好[す]きだから",
+          "マレーシアのレストランで働[はたら]いているから"
+        ],
+        "correct_index": 2,
+        "explanation_en": "The passage says the author became responsible for preparing Nasi Lemak and tea because they like cooking (料理を作るのが好きなので).",
+        "explanation_zh": "文中提到作者因为喜欢做饭（料理を作るのが好きなので），所以负责准备椰浆饭和茶。"
+      },
+      {
+        "question_jp": "イベントの前日[ぜんじつ]の夜[よる]、筆者[ひっしゃ]はどうしてなかなか眠[ねむ]れませんでしたか。",
+        "question_en": "Why couldn't the author sleep well the night before the event?",
+        "question_zh": "活动前一晚，作者为什么怎么也睡不着？",
+        "options": [
+          "天気[てんき]が悪[わる]くて心配[しんぱい]だったから",
+          "少[すこ]し緊張[きんちょう]したから",
+          "夜遅[よるおそ]くまでポスターを作[つく]っていたから",
+          "お茶[ちゃ]を飲[の]みすぎたから"
+        ],
+        "correct_index": 1,
+        "explanation_en": "The passage explains that the author was a bit nervous on the day before the event and couldn't sleep easily (少し緊張して、夜なかなか眠れませんでした).",
+        "explanation_zh": "文中说明活动前一天作者有点紧张，所以晚上睡不着（少し緊張して、夜なかなか眠れませんでした）。"
+      },
+      {
+        "question_jp": "イベント当日[とうじつ]の様子[ようす]として、文章[ぶんしょう]の内容[ないよう]と合[あ]っているのはどれですか。",
+        "question_en": "Which description of the event day matches the passage?",
+        "question_zh": "以下哪项对活动当天的描述符合文章内容？",
+        "options": [
+          "雨[あめ]が降[ふ]ったので、予想[よそう]より学生[がくせい]が少[すく]なかった",
+          "ナシレマは辛[から]すぎて、あまり人気[にんき]がなかった",
+          "時間[じかん]が足[た]りなくて、折[お]り紙[がみ]のコーナーは中止[ちゅうし]になった",
+          "折[お]り紙[がみ]の体験[たいけん]コーナーが人気[にんき]で、とても盛[も]り上[あ]がっていた"
+        ],
+        "correct_index": 3,
+        "explanation_en": "The passage notes that the origami booth was popular and so lively that people forgot the time (折り紙の体験コーナーが人気で、時間を忘れるほど盛り上がっているのを見て).",
+        "explanation_zh": "文中提到折纸体验区非常受欢迎，气氛十分热烈（折り紙の体験コーナーが人気で、時間を忘れるほど盛り上がっている）。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-14_full.mp3"
+  },
+  {
+    "id": "rd-15",
+    "lesson_min": 40,
+    "lesson_max": 41,
+    "level": "intermediate",
+    "title_jp": "ホストファミリーの優[やさ]しい心遣[こころづか]い",
+    "title_en": "The Kind Thoughtfulness of My Host Family",
+    "title_zh": "寄宿家庭的暖心关怀",
+    "grammar_focus": [
+      "～かどうか",
+      "～てみます",
+      "いただく / くださる (敬語の授受)"
+    ],
+    "sentences": [
+      {
+        "jp": "来週、日本でのホームステイを終えて帰国するので、今朝はフライトの情報を確認しました。",
+        "furigana": "来週[らいしゅう]、日本[にほん]でのホームステイを終[お]えて帰国[きこく]するので、今朝[けさ]はフライトの情報[じょうほう]を確認[かくにん]しました。",
+        "en": "Since I am finishing my homestay in Japan and returning home next week, I checked my flight details this morning.",
+        "zh": "下周我就要结束在日本的寄宿生活回国了，所以今天早上确认了航班信息。",
+        "audio_path": "audio/readings/rd-15_s01.mp3"
+      },
+      {
+        "jp": "出発の時間が変わっていないかどうか、航空会社のアプリで丁寧にチェックしました。",
+        "furigana": "出発[しゅっぱつ]の時間[じかん]が変[か]わっていないかどうか、航空会社[こうくうがいしゃ]のアプリで丁寧[ていねい]にチェックしました。",
+        "en": "I carefully checked the airline's app to see whether the departure time had changed.",
+        "zh": "我在航空公司的应用上仔细确认了出发时间有没有变动。",
+        "audio_path": "audio/readings/rd-15_s02.mp3"
+      },
+      {
+        "jp": "荷物が重すぎないかどうか心配だったので、家でスーツケースの重さを量ってみました。",
+        "furigana": "荷物[にもつ]が重[おも]すぎないかどうか心配[しんぱい]だったので、家[いえ]でスーツケースの重[おも]さを量[はか]ってみました。",
+        "en": "Because I was worried about whether my luggage was too heavy, I tried weighing my suitcase at home.",
+        "zh": "因为担心行李会不会太重，我在家里试着称了一下行李箱的重量。",
+        "audio_path": "audio/readings/rd-15_s03.mp3"
+      },
+      {
+        "jp": "すると、ホストマザーの佐藤さんが「お土産にどうぞ」と言って、手作りのジャムをくださいました。",
+        "furigana": "すると、ホストマザーの佐藤[さとう]さんが「お土産[みやげ]にどうぞ」と言[い]って、手作[てづく]りのジャムをくださいました。",
+        "en": "Just then, my host mother, Mrs. Sato, said 'Please take this as a souvenir' and kindly gave me homemade jam.",
+        "zh": "就在这时，寄宿家庭的妈妈佐藤女士说着“请带回去当伴手礼”，送给了我手工果酱。",
+        "audio_path": "audio/readings/rd-15_s04.mp3"
+      },
+      {
+        "jp": "帰国する前に一度食べてみたくて、朝ごはんでパンにつけていただいたら、とてもおいしかったです。",
+        "furigana": "帰国[きこく]する前[まえ]に一度[いちど]食[た]べてみたくて、朝[あさ]ごはんでパンにつけていただいたら、とてもおいしかったです。",
+        "en": "I wanted to try tasting it once before returning home, and when I had it on bread for breakfast, it was delicious.",
+        "zh": "我想在回国前先尝一次，早饭时抹在面包上吃，非常美味。",
+        "audio_path": "audio/readings/rd-15_s05.mp3"
+      },
+      {
+        "jp": "佐藤さんのご主人は、空港までの行き方を地図に書いて説明してくださいました。",
+        "furigana": "佐藤[さとう]さんのご主人[しゅじん]は、空港[くうこう]までの行[い]き方[かた]を地図[ちず]に書[か]いて説明[せつめい]してくださいました。",
+        "en": "Mrs. Sato's husband drew a map and kindly explained how to get to the airport.",
+        "zh": "佐藤女士的先生还在地图上画出了去机场的路线，耐心地给我做了说明。",
+        "audio_path": "audio/readings/rd-15_s06.mp3"
+      },
+      {
+        "jp": "さらに、出発の日は駅まで車で送ってくださるとおっしゃって、本当に感謝しています。",
+        "furigana": "さらに、出発[しゅっぱつ]の日[ひ]は駅[えき]まで車[くるま]で送[おく]ってくださるとおっしゃって、本当[ほんとう]に感謝[かんしゃ]しています。",
+        "en": "Furthermore, he said he would drive me to the station on departure day, and I am truly grateful.",
+        "zh": "而且他还说出发那天会开车送我去车站，我真的非常感激。",
+        "audio_path": "audio/readings/rd-15_s07.mp3"
+      },
+      {
+        "jp": "佐藤さんご家族にいただいた優しさは、一生忘れない大切な宝物になりました。",
+        "furigana": "佐藤[さとう]さんご家族[かぞく]にいただいた優[やさ]しさは、一生[いっしょう]忘[わす]れない大切[たいせつ]な宝物[たからもの]になりました。",
+        "en": "The kindness I received from the Sato family has become a precious treasure I will never forget for the rest of my life.",
+        "zh": "从佐藤一家那里收获的温柔与善意，成了我一生难忘的珍贵宝物。",
+        "audio_path": "audio/readings/rd-15_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "帰国",
+        "furigana": "帰国[きこく]",
+        "en": "returning to one's home country",
+        "zh": "回国"
+      },
+      {
+        "word": "確認",
+        "furigana": "確認[かくにん]",
+        "en": "confirmation; checking",
+        "zh": "确认"
+      },
+      {
+        "word": "航空会社",
+        "furigana": "航空会社[こうくうがいしゃ]",
+        "en": "airline company",
+        "zh": "航空公司"
+      },
+      {
+        "word": "量る",
+        "furigana": "量[はか]る",
+        "en": "to weigh; to measure",
+        "zh": "称重；测量"
+      },
+      {
+        "word": "感謝",
+        "furigana": "感謝[かんしゃ]",
+        "en": "gratitude; appreciation",
+        "zh": "感谢；感激"
+      },
+      {
+        "word": "宝物",
+        "furigana": "宝物[たからもの]",
+        "en": "treasure",
+        "zh": "宝物"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "筆者[ひっしゃ]はどうして家[いえ]でスーツケースの重[おも]さを量[はか]ってみましたか。",
+        "question_en": "Why did the author weigh their suitcase at home?",
+        "question_zh": "作者为什么在家里称了行李箱的重量？",
+        "options": [
+          "新[あたら]しいスーツケースを買[か]いたいから",
+          "荷物[にもつ]が重[おも]すぎないかどうか心配[しんぱい]だったから",
+          "航空会社[こうくうがいしゃ]から連絡[れんらく]があったから",
+          "佐藤[さとう]さんに頼[たの]まれたから"
+        ],
+        "correct_index": 1,
+        "explanation_en": "The author weighed the suitcase at home because they were worried about whether their luggage was too heavy (荷物が重すぎないかどうか心配だったので).",
+        "explanation_zh": "作者担心行李会不会太重（荷物が重すぎないかどうか心配だったので），所以在家称了行李箱的重量。"
+      },
+      {
+        "question_jp": "ホストマザーの佐藤[さとう]さんは、筆者[ひっしゃ]にお土産[みやげ]として何[なに]をくださいましたか。",
+        "question_en": "What did Mrs. Sato give the author as a souvenir?",
+        "question_zh": "寄宿家庭的妈妈佐藤女士送给作者什么作为伴手礼？",
+        "options": [
+          "手作[てづく]りのジャム",
+          "空港[くうこう]の地図[ちず]",
+          "朝[あさ]ごはんのパン",
+          "日本[にほん]のガイドブック"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Mrs. Sato gave the author homemade jam as a souvenir (手作りのジャムをくださいました).",
+        "explanation_zh": "佐藤女士送给作者手工果酱作为伴手礼（手作りのジャムをくださいました）。"
+      },
+      {
+        "question_jp": "佐藤[さとう]さんのご主人[しゅじん]は、筆者[ひっしゃ]のために何[なに]をしてくれますか。",
+        "question_en": "What did Mr. Sato do and offer to do for the author?",
+        "question_zh": "佐藤女士的先生为作者做了什么以及提出要做什么？",
+        "options": [
+          "フライトの時間[じかん]をアプリで予約[よやく]してくれた",
+          "スーツケースの重[おも]さを量[はか]ってくれた",
+          "空港[くうこう]までの行[い]き方[かた]を説明[せつめい]し、出発[しゅっぱつ]の日[ひ]に駅[えき]まで車[くるま]で送[おく]ってくれる",
+          "一緒[いっしょ]に空港[くうこう]まで電車[でんしゃ]で行[い]ってくれる"
+        ],
+        "correct_index": 2,
+        "explanation_en": "Mr. Sato drew a map to explain how to get to the airport and offered to drive the author to the station on departure day.",
+        "explanation_zh": "佐藤先生画地图说明了去机场的路线，并表示出发那天会开车送作者去车站。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-15_full.mp3"
+  },
+  {
+    "id": "rd-16",
+    "lesson_min": 42,
+    "lesson_max": 42,
+    "level": "intermediate",
+    "title_jp": "ワーキングホリデーの夢[ゆめ]と貯金[ちょきん]計画[けいかく]",
+    "title_en": "Working Holiday Dream and Savings Plan",
+    "title_zh": "打工度假的梦想与储蓄计划",
+    "grammar_focus": [
+      "～ために (volitional goal)",
+      "～ように (potential/state goal)",
+      "～のに使います (purpose of use)"
+    ],
+    "sentences": [
+      {
+        "jp": "来年、オーストラリアへワーキングホリデーに行くために、私は去年の秋から毎日コツコツ貯金をしています。",
+        "furigana": "来年[らいねん]、オーストラリアへワーキングホリデーに行[い]くために、私[わたし]は去年[きょねん]の秋[あき]から毎日[まいにち]コツコツ貯金[ちょきん]をしています。",
+        "en": "In order to go on a working holiday to Australia next year, I have been steadily saving money every day since last autumn.",
+        "zh": "为了明年去澳大利亚打工度假，我从去年秋天起每天都在一点一点地存钱。",
+        "audio_path": "audio/readings/rd-16_s01.mp3"
+      },
+      {
+        "jp": "現地で困らないように、平日の夜はオンラインで英会話を練習して、休日はカフェでアルバイトをしています。",
+        "furigana": "現地[げんち]で困[こま]らないように、平日[へいじつ]の夜[よる]はオンラインで英会話[えいかいわ]を練習[れんしゅう]して、休日[きゅうじつ]はカフェでアルバイトをしています。",
+        "en": "So that I won't have trouble locally, I practice English conversation online on weekday evenings and work part-time at a cafe on my days off.",
+        "zh": "为了在当地不遇到困难，我工作日晚上在网上练习英语会话，休息日则在咖啡馆打工。",
+        "audio_path": "audio/readings/rd-16_s02.mp3"
+      },
+      {
+        "jp": "目標は一年間で百万円貯めることなので、毎月の給料の半分を専用の口座に入れています。",
+        "furigana": "目標[もくひょう]は一年間[いちねんかん]で百万円[ひゃくまんえん]貯[た]めることなので、毎月[まいつき]の給料[きゅうりょう]の半分[はんぶん]を専用[せんよう]の口座[こうざ]に入[い]れています。",
+        "en": "Since my goal is to save one million yen in a year, I put half of my monthly salary into a dedicated bank account.",
+        "zh": "因为我的目标是在一年内攒够一百万日元，所以我每个月都会把一半的工资存入专用账户。",
+        "audio_path": "audio/readings/rd-16_s03.mp3"
+      },
+      {
+        "jp": "実は、先月スマホの画面が割れてしまいましたが、新しい機種を買うのに貯金を使うわけにはいきませんでした。",
+        "furigana": "実[じつ]は、先月[せんげつ]スマホの画面[がめん]が割[わ]れてしまいましたが、新[あたら]しい機種[きしゅ]を買[か]うのに貯金[ちょきん]を使[つか]うわけにはいきませんでした。",
+        "en": "Actually, my smartphone screen cracked last month, but I couldn't afford to use my savings to buy a new model.",
+        "zh": "其实，上个月我的手机屏幕摔裂了，但我不能动用存款去买新机型。",
+        "audio_path": "audio/readings/rd-16_s04.mp3"
+      },
+      {
+        "jp": "そこで、少しでも節約できるように、修理のお店を探して安く直してもらいました。",
+        "furigana": "そこで、少[すこ]しでも節約[せつやく]できるように、修理[しゅうり]のお店[みせ]を探[さが]して安[やす]く直[なお]してもらいました。",
+        "en": "So, in order to be able to save even a little money, I found a repair shop and had it fixed cheaply.",
+        "zh": "于是，为了能多省一点钱，我找了一家维修店，花很少的钱把它修好了。",
+        "audio_path": "audio/readings/rd-16_s05.mp3"
+      },
+      {
+        "jp": "また、食費を減らすために、最近は毎朝早起きしてお弁当を作るようになりました。",
+        "furigana": "また、食費[しょくひ]を減[へ]らすために、最近[さいきん]は毎朝[まいあさ]早起[はやお]きしてお弁当[べんとう]を作[つく]るようになりました。",
+        "en": "Also, to cut down on food expenses, I've recently started waking up early every morning to make my own boxed lunch.",
+        "zh": "此外，为了减少伙食费，最近我开始每天早起自己做便当。",
+        "audio_path": "audio/readings/rd-16_s06.mp3"
+      },
+      {
+        "jp": "貯めたお金は、航空券を買ったり、最初の三か月間の家賃を払ったりするのに使う予定です。",
+        "furigana": "貯[た]めたお金[かね]は、航空券[こうくうけん]を買[か]ったり、最初[さいしょ]の三[さん]か月間[げつかん]の家賃[やちん]を払[はら]ったりするのに使[つか]う予定[よてい]です。",
+        "en": "I plan to use the money I've saved for buying plane tickets and paying the rent for the first three months.",
+        "zh": "存下来的钱计划用来买机票，以及支付最初三个月的房租。",
+        "audio_path": "audio/readings/rd-16_s07.mp3"
+      },
+      {
+        "jp": "少し大変なこともありますが、自分の夢をかなえるために、これからも楽しみながら続けていきたいと思います。",
+        "furigana": "少[すこ]し大変[たいへん]なこともありますが、自分[じぶん]の夢[ゆめ]をかなえるために、これからも楽[たの]しみながら続[つづ]けていきたいと思[おも]います。",
+        "en": "It can be a bit tough at times, but to make my dream come true, I want to keep going while enjoying the process.",
+        "zh": "虽然有时会有点辛苦，但为了实现自己的梦想，今后我也想一边享受过程一边坚持下去。",
+        "audio_path": "audio/readings/rd-16_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "貯金",
+        "furigana": "貯金[ちょきん]",
+        "en": "savings; saving money",
+        "zh": "储蓄；存钱"
+      },
+      {
+        "word": "現地",
+        "furigana": "現地[げんち]",
+        "en": "the local place; on-site",
+        "zh": "当地"
+      },
+      {
+        "word": "口座",
+        "furigana": "口座[こうざ]",
+        "en": "bank account",
+        "zh": "银行账户"
+      },
+      {
+        "word": "節約",
+        "furigana": "節約[せつやく]",
+        "en": "saving; economizing",
+        "zh": "节约；省钱"
+      },
+      {
+        "word": "食費",
+        "furigana": "食費[しょくひ]",
+        "en": "food expenses",
+        "zh": "伙食费"
+      },
+      {
+        "word": "航空券",
+        "furigana": "航空券[こうくうけん]",
+        "en": "airline ticket",
+        "zh": "机票"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "私[わたし]はなぜ平日[へいじつ]の夜[よる]にオンラインで英会話[えいかいわ]を練習[れんしゅう]していますか。",
+        "question_en": "Why does the narrator practice English conversation online on weekday evenings?",
+        "question_zh": "“我”为什么在工作日晚上在网上练习英语会话？",
+        "options": [
+          "カフェのアルバイトで必要[ひつよう]だから",
+          "オーストラリアの現地[げんち]で困[こま]らないようにするため",
+          "英会話[えいかいわ]の先生[せんせい]になるのが目標[もくひょう]だから",
+          "オンラインのレッスンが無料[むりょう]だったから"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Sentence 2 states that they practice English online on weekday evenings 'so that they won't have trouble locally' (現地で困らないように).",
+        "explanation_zh": "第2句明确提到，工作日晚上在网上练习英语会话是“为了在当地不遇到困难”（現地で困らないように）。"
+      },
+      {
+        "question_jp": "先月[せんげつ]スマホの画面[がめん]が割[わ]れたとき、私[わたし]はどうしましたか。",
+        "question_en": "What did the narrator do when their smartphone screen cracked last month?",
+        "question_zh": "上个月手机屏幕摔裂时，“我”是怎么做的？",
+        "options": [
+          "貯金[ちょきん]を使[つか]って新[あたら]しい機種[きしゅ]を買[か]った",
+          "友達[ともだち]から古[ふる]いスマホを借[か]りた",
+          "修理[しゅうり]のお店[みせ]を探[さが]して安[やす]く直[なお]してもらった",
+          "画面[がめん]が割[わ]れたまま使[つか]い続[つづ]けることにした"
+        ],
+        "correct_index": 2,
+        "explanation_en": "Sentences 4–5 explain that they couldn't use their savings for a new model, so they found a repair shop and had it fixed cheaply.",
+        "explanation_zh": "第4至5句说明，“我”不能动用存款买新机型，于是找了一家维修店便宜修好了。"
+      },
+      {
+        "question_jp": "貯[た]めたお金[かね]は何[なに]に使[つか]う予定[よてい]ですか。",
+        "question_en": "What does the narrator plan to use the saved money for?",
+        "question_zh": "存下来的钱计划用来做什么？",
+        "options": [
+          "航空券[こうくうけん]を買[か]ったり、最初[さいしょ]の三[さん]か月間[げつかん]の家賃[やちん]を払[はら]ったりすること",
+          "新[あたら]しいスマホやパソコンを買[か]うこと",
+          "日本[にほん]で自分[じぶん]のカフェを開[ひら]くこと",
+          "一年間[いちねんかん]の英会話[えいかいわ]レッスン代[だい]を払[はら]うこと"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sentence 7 says the saved money will be used for buying plane tickets and paying the first three months' rent.",
+        "explanation_zh": "第7句提到，存下来的钱计划用来买机票和支付最初三个月的房租。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-16_full.mp3"
+  },
+  {
+    "id": "rd-17",
+    "lesson_min": 43,
+    "lesson_max": 44,
+    "level": "intermediate",
+    "title_jp": "築地[つきじ]と黒門[くろもん]市場[いちば]の食[た]べ歩[ある]き",
+    "title_en": "A Foodie Walk Through Tsukiji and Kuromon Market",
+    "title_zh": "筑地与黑门市场的美食漫步",
+    "grammar_focus": [
+      "～そうです (appearance)",
+      "～すぎます (too much)",
+      "～やすい / ～にくい (easy/hard to)",
+      "～くします (make it ~)"
+    ],
+    "sentences": [
+      {
+        "jp": "先月、東京の築地場外市場と大阪の黒門市場へ行って、食べ歩きを楽しみました。",
+        "furigana": "先月[せんげつ]、東京[とうきょう]の築地[つきじ]場外[じょうがい]市場[いちば]と大阪[おおさか]の黒門[くろもん]市場[いちば]へ行[い]って、食[た]べ歩[ある]きを楽[たの]しみました。",
+        "en": "Last month, I went to Tsukiji Outer Market in Tokyo and Kuromon Market in Osaka and enjoyed sampling street food.",
+        "zh": "上个月，我去了东京的筑地场外市场和大阪的黑门市场，尽情享受了边走边吃的乐趣。",
+        "audio_path": "audio/readings/rd-17_s01.mp3"
+      },
+      {
+        "jp": "築地に着くと、焼き立ての卵焼きがずらりと並んでいて、とてもおいしそうでした。",
+        "furigana": "築地[つきじ]に着[つ]くと、焼[や]き立[た]ての卵焼[たまごや]きがずらりと並[なら]んでいて、とてもおいしそうでした。",
+        "en": "When I arrived at Tsukiji, freshly cooked rolled omelets were lined up in a row and looked super delicious.",
+        "zh": "一到筑地，刚烤好的玉子烧排成一排，看起来非常美味。",
+        "audio_path": "audio/readings/rd-17_s02.mp3"
+      },
+      {
+        "jp": "串に刺さっていたので歩きながら食べやすかったのですが、まだ熱すぎて、思わず口を開けてしまいました。",
+        "furigana": "串[くし]に刺[さ]さっていたので歩[ある]きながら食[た]べやすかったのですが、まだ熱[あつ]すぎて、思[おも]わず口[くち]を開[あ]けてしまいました。",
+        "en": "It was on a skewer so it was easy to eat while walking, but it was still too hot and I couldn't help opening my mouth to cool it down.",
+        "zh": "因为穿在竹签上，边走边吃很方便，但它还太烫了，我忍不住张开了嘴。",
+        "audio_path": "audio/readings/rd-17_s03.mp3"
+      },
+      {
+        "jp": "次に食べた海鮮丼は、ご飯の量を少なくしてもらったので、ほかのお店も回ることができました。",
+        "furigana": "次[つぎ]に食[た]べた海鮮丼[かいせんどん]は、ご飯[はん]の量[りょう]を少[すく]なくしてもらったので、ほかのお店[みせ]も回[まわ]ることができました。",
+        "en": "For the seafood rice bowl I ate next, I asked them to give me less rice, so I was able to visit other shops too.",
+        "zh": "接下来吃的海鲜盖饭，我请店家把米饭的量减了一些，所以还能继续逛其他店铺。",
+        "audio_path": "audio/readings/rd-17_s04.mp3"
+      },
+      {
+        "jp": "翌週に訪れた大阪の黒門市場は、アーケードに屋根があるので、雨が降りそうな日でも安心して歩けます。",
+        "furigana": "翌週[よくしゅう]に訪[おとず]れた大阪[おおさか]の黒門[くろもん]市場[いちば]は、アーケードに屋根[やね]があるので、雨[あめ]が降[ふ]りそうな日[ひ]でも安心[あんしん]して歩[ある]けます。",
+        "en": "Kuromon Market in Osaka, which I visited the following week, has a covered arcade, so you can walk around without worry even on days when it looks like rain.",
+        "zh": "下周去的大阪黑门市场商业街有顶棚，所以即使在看似要下雨的日子里也能放心逛。",
+        "audio_path": "audio/readings/rd-17_s05.mp3"
+      },
+      {
+        "jp": "ただ、お昼ごろになると観光客が増えすぎて、狭い通路は少し歩きにくくなりました。",
+        "furigana": "ただ、お昼[ひる]ごろになると観光客[かんこうきゃく]が増[ふ]えすぎて、狭[せま]い通路[つうろ]は少[すこ]し歩[ある]きにくくなりました。",
+        "en": "However, around noon there got to be too many tourists, and the narrow aisles became a bit hard to walk through.",
+        "zh": "不过，一到中午左右，游客实在太多了，狭窄的通道变得有点不好走。",
+        "audio_path": "audio/readings/rd-17_s06.mp3"
+      },
+      {
+        "jp": "それでも、香ばしく焼いたホタテや甘いイチゴ大福を食べて、おなかいっぱいになりました。",
+        "furigana": "それでも、香[こう]ばしく焼[や]いたホタテや甘[あま]いイチゴ大福[だいふく]を食[た]べて、おなかいっぱいになりました。",
+        "en": "Even so, I ate fragrantly grilled scallops and sweet strawberry daifuku until I was completely full.",
+        "zh": "即便如此，我还是吃了烤得香喷喷的扇贝和甜甜的草莓大福，吃得饱饱的。",
+        "audio_path": "audio/readings/rd-17_s07.mp3"
+      },
+      {
+        "jp": "どちらの市場も活気があって楽しかったので、次は人混みを避けて朝早く行きたいと思います。",
+        "furigana": "どちらの市場[いちば]も活気[かっき]があって楽[たの]しかったので、次[つぎ]は人混[ひとご]みを避[さ]けて朝[あさ]早[はや]く行[い]きたいと思[おも]います。",
+        "en": "Both markets were lively and fun, so next time I want to go early in the morning to avoid the crowds.",
+        "zh": "两个市场都充满活力、非常有趣，所以下次我想避开人群，一大早就去。",
+        "audio_path": "audio/readings/rd-17_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "食べ歩き",
+        "furigana": "食[た]べ歩[ある]き",
+        "en": "walking around sampling street food",
+        "zh": "边走边吃；美食打卡"
+      },
+      {
+        "word": "焼き立て",
+        "furigana": "焼[や]き立[た]て",
+        "en": "freshly baked/grilled",
+        "zh": "刚烤好的"
+      },
+      {
+        "word": "海鮮丼",
+        "furigana": "海鮮丼[かいせんどん]",
+        "en": "seafood rice bowl",
+        "zh": "海鲜盖饭"
+      },
+      {
+        "word": "屋根",
+        "furigana": "屋根[やね]",
+        "en": "roof",
+        "zh": "屋顶；顶棚"
+      },
+      {
+        "word": "観光客",
+        "furigana": "観光客[かんこうきゃく]",
+        "en": "tourist",
+        "zh": "游客"
+      },
+      {
+        "word": "活気",
+        "furigana": "活気[かっき]",
+        "en": "liveliness; energy",
+        "zh": "活力；热闹气氛"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "築地[つきじ]の卵焼[たまごや]きはなぜ歩[ある]きながら食[た]べやすかったのですか。",
+        "question_en": "Why was the rolled omelet at Tsukiji easy to eat while walking?",
+        "question_zh": "筑地的玉子烧为什么适合边走边吃？",
+        "options": [
+          "串[くし]に刺[さ]さっていたから",
+          "小[ちい]さな箱[はこ]に入[はい]っていたから",
+          "冷[つめ]たくて持[も]ちやすかったから",
+          "ひと口[くち]サイズに切[き]ってあったから"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sentence 3 states that it was easy to eat while walking because it was on a skewer (串に刺さっていたので).",
+        "explanation_zh": "第3句提到，因为玉子烧穿在竹签上（串に刺さっていたので），所以很方便边走边吃。"
+      },
+      {
+        "question_jp": "海鮮丼[かいせんどん]のご飯[はん]の量[りょう]を少[すく]なくしてもらったのはどうしてですか。",
+        "question_en": "Why did the narrator ask for less rice in the seafood bowl?",
+        "question_zh": "为什么“我”请店家减少了海鲜盖饭的米饭量？",
+        "options": [
+          "値段[ねだん]を安[やす]くしたかったから",
+          "あまりおなかが空[す]いていなかったから",
+          "ご飯[はん]よりホタテが好[す]きだったから",
+          "ほかのお店[みせ]も回[まわ]りたかったから"
+        ],
+        "correct_index": 3,
+        "explanation_en": "Sentence 4 explains that by getting less rice, they were able to visit other shops as well.",
+        "explanation_zh": "第4句说明，减少了米饭的量，就能继续逛其他店铺。"
+      },
+      {
+        "question_jp": "お昼[ひる]ごろの黒門[くろもん]市場[いちば]はどうなりましたか。",
+        "question_en": "What happened at Kuromon Market around noon?",
+        "question_zh": "中午左右的黑门市场怎么样了？",
+        "options": [
+          "雨[あめ]が降[ふ]ってきてお店[みせ]が閉[し]まった",
+          "観光客[かんこうきゃく]が増[ふ]えすぎて歩[ある]きにくくなった",
+          "人気[にんき]のイチゴ大福[だいふく]が売[う]り切[き]れてしまった",
+          "人[ひと]が少[すく]なくなって静[しず]かになった"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Sentence 6 says that around noon, too many tourists arrived and the narrow aisles became hard to walk through.",
+        "explanation_zh": "第6句说，中午左右游客实在太多了，狭窄的通道变得不好走。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-17_full.mp3"
+  },
+  {
+    "id": "rd-18",
+    "lesson_min": 45,
+    "lesson_max": 46,
+    "level": "intermediate",
+    "title_jp": "ホテルの予約[よやく]トラブル",
+    "title_en": "An Unexpected Hotel Booking Mix-Up",
+    "title_zh": "意想不到的酒店预订风波",
+    "grammar_focus": [
+      "～ばあいは (in case of)",
+      "～のに (even though)",
+      "～たばかり (just did)",
+      "～はずです (should / expected to)"
+    ],
+    "sentences": [
+      {
+        "jp": "先週、京都へ出張に行ったとき、ホテルのチェックインで思いがけないトラブルがありました。",
+        "furigana": "先週[せんしゅう]、京都[きょうと]へ出張[しゅっちょう]に行[い]ったとき、ホテルのチェックインで思[おも]いがけないトラブルがありました。",
+        "en": "Last week, when I went on a business trip to Kyoto, I ran into an unexpected problem while checking into my hotel.",
+        "zh": "上周去京都出差时，在酒店办理入住时遇到了意想不到的麻烦。",
+        "audio_path": "audio/readings/rd-18_s01.mp3"
+      },
+      {
+        "jp": "一か月前にネットで予約して確認メールも届いたのに、フロントで「お名前が見当たりません」と言われたのです。",
+        "furigana": "一[いっ]か月前[げつまえ]にネットで予約[よやく]して確認[かくにん]メールも届[とど]いたのに、フロントで「お名前[なまえ]が見当[みあ]たりません」と言[い]われたのです。",
+        "en": "Even though I had booked online a month earlier and received a confirmation email, the front desk told me, 'We can't find your name.'",
+        "zh": "明明一个月前就在网上预订了，也收到了确认邮件，前台却告诉我“查不到您的名字”。",
+        "audio_path": "audio/readings/rd-18_s02.mp3"
+      },
+      {
+        "jp": "私は京都駅に着いたばかりで、重いスーツケースを持っていたので、とても焦りました。",
+        "furigana": "私[わたし]は京都駅[きょうとえき]に着[つ]いたばかりで、重[おも]いスーツケースを持[も]っていたので、とても焦[あせ]りました。",
+        "en": "I had just arrived at Kyoto Station and was carrying a heavy suitcase, so I panicked.",
+        "zh": "我刚到京都站，还拎着沉重的行李箱，心里非常着急。",
+        "audio_path": "audio/readings/rd-18_s03.mp3"
+      },
+      {
+        "jp": "「予約番号もあるし、間違いなく今日から二泊のはずです」と言って、スマホの画面を見せました。",
+        "furigana": "「予約[よやく]番号[ばんごう]もあるし、間違[まちが]いなく今日[きょう]から二泊[にはく]のはずです」と言[い]って、スマホの画面[がめん]を見[み]せました。",
+        "en": "'I have a reservation number, and it's definitely supposed to be two nights starting today,' I said, showing them my smartphone screen.",
+        "zh": "我说：“我有预订号，肯定是从今天起住两晚才对。”然后把手机屏幕给他们看。",
+        "audio_path": "audio/readings/rd-18_s04.mp3"
+      },
+      {
+        "jp": "スタッフの方が詳しく調べてみると、実は私が間違えて同じ系列の別のホテルを予約していたことが分かりました。",
+        "furigana": "スタッフの方[かた]が詳[くわ]しく調[しら]べてみると、実[じつ]は私[わたし]が間違[まちが]えて同[おな]じ系列[けいれつ]の別[べつ]のホテルを予約[よやく]していたことが分[わ]かりました。",
+        "en": "When the staff member checked closely, it turned out that I had accidentally booked a different hotel in the same chain.",
+        "zh": "工作人员仔细查询后发现，原来是我不小心订成了同一连锁集团旗下的另一家酒店。",
+        "audio_path": "audio/readings/rd-18_s05.mp3"
+      },
+      {
+        "jp": "「このように予約を間違えたばあいは、無料でこちらのホテルに変更することもできますが、いかがなさいますか」と提案してくれました。",
+        "furigana": "「このように予約[よやく]を間違[まちが]えたばあいは、無料[むりょう]でこちらのホテルに変更[へんこう]することもできますが、いかがなさいますか」と提案[ていあん]してくれました。",
+        "en": "They offered, 'In cases like this where you booked the wrong location, we can transfer your reservation to this hotel free of charge—would you like to do that?'",
+        "zh": "对方提议道：“像这样订错酒店的情况下，也可以免费为您更改到我们这家酒店，您看怎么样？”",
+        "audio_path": "audio/readings/rd-18_s06.mp3"
+      },
+      {
+        "jp": "ただ、あいにく禁煙の部屋が満室だったため、空気清浄機を入れた部屋を用意してもらいました。",
+        "furigana": "ただ、あいにく禁煙[きんえん]の部屋[へや]が満室[まんしつ]だったため、空気[くうき]清浄機[せいじょうき]を入[い]れた部屋[へや]を用意[ようい]してもらいました。",
+        "en": "However, since the non-smoking rooms were unfortunately full, they prepared a room equipped with an air purifier for me.",
+        "zh": "不过，不巧禁烟房已经客满，所以他们为我准备了一间放有空气净化器的房间。",
+        "audio_path": "audio/readings/rd-18_s07.mp3"
+      },
+      {
+        "jp": "最初は本当にびっくりしましたが、丁寧に対応してもらえたおかげで、無事にゆっくり休むことができました。",
+        "furigana": "最初[さいしょ]は本当[ほんとう]にびっくりしましたが、丁寧[ていねい]に対応[たいおう]してもらえたおかげで、無事[ぶじ]にゆっくり休[やす]むことができました。",
+        "en": "I was really shocked at first, but thanks to their polite assistance, I was able to settle in and get a good rest.",
+        "zh": "一开始真的吓了一跳，但多亏了他们周到的处理，我最终顺利地好好休息了一番。",
+        "audio_path": "audio/readings/rd-18_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "確認",
+        "furigana": "確認[かくにん]",
+        "en": "confirmation; verification",
+        "zh": "确认"
+      },
+      {
+        "word": "見当たる",
+        "furigana": "見当[みあ]たる",
+        "en": "to be found",
+        "zh": "找到；查到"
+      },
+      {
+        "word": "焦る",
+        "furigana": "焦[あせ]る",
+        "en": "to panic; to be flustered",
+        "zh": "着急；慌张"
+      },
+      {
+        "word": "系列",
+        "furigana": "系列[けいれつ]",
+        "en": "chain; affiliated group",
+        "zh": "连锁；同系列"
+      },
+      {
+        "word": "満室",
+        "furigana": "満室[まんしつ]",
+        "en": "no vacancy; fully booked",
+        "zh": "客满"
+      },
+      {
+        "word": "対応",
+        "furigana": "対応[たいおう]",
+        "en": "handling; customer service response",
+        "zh": "应对；处理"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "フロントで私[わたし]の名前[なまえ]が見当[みあ]たらなかった理由[りゆう]は何[なん]ですか。",
+        "question_en": "Why couldn't the front desk find the narrator's name?",
+        "question_zh": "前台查不到“我”的名字的原因是什么？",
+        "options": [
+          "予約[よやく]した日付[ひづけ]を間違[まちが]えていたから",
+          "確認[かくにん]メールを送[おく]るのを忘[わす]れていたから",
+          "同[おな]じ系列[けいれつ]の別[べつ]のホテルを予約[よやく]していたから",
+          "ホテル側[がわ]がパソコンの入力[にゅうりょく]を間違[まちが]えたから"
+        ],
+        "correct_index": 2,
+        "explanation_en": "Sentence 5 reveals that the narrator had accidentally booked a different hotel in the same chain.",
+        "explanation_zh": "第5句揭示，“我”不小心订成了同一连锁集团旗下的另一家酒店。"
+      },
+      {
+        "question_jp": "ホテルのスタッフはどんな提案[ていあん]をしてくれましたか。",
+        "question_en": "What did the hotel staff offer to do?",
+        "question_zh": "酒店工作人员提出了什么建议？",
+        "options": [
+          "別[べつ]のホテルまでタクシーで送[おく]ること",
+          "無料[むりょう]でそのホテルに予約[よやく]を変更[へんこう]すること",
+          "キャンセル料[りょう]を半額[はんがく]にすること",
+          "翌日[よくじつ]から二泊[にはく]に変更[へんこう]すること"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Sentence 6 states that the staff offered to transfer the reservation to that hotel free of charge.",
+        "explanation_zh": "第6句提到，工作人员提议免费把预订更改到这家酒店。"
+      },
+      {
+        "question_jp": "空気[くうき]清浄機[せいじょうき]を入[い]れた部屋[へや]を用意[ようい]してもらったのはなぜですか。",
+        "question_en": "Why was the narrator given a room with an air purifier?",
+        "question_zh": "为什么酒店为“我”准备了放有空气净化器的房间？",
+        "options": [
+          "私[わたし]が花粉症[かふんしょう]だったから",
+          "部屋[へや]のエアコンが故障[こしょう]していたから",
+          "追加[ついか]料金[りょうきん]を払[はら]って頼[たの]んだから",
+          "禁煙[きんえん]の部屋[へや]が満室[まんしつ]だったから"
+        ],
+        "correct_index": 3,
+        "explanation_en": "Sentence 7 explains that the non-smoking rooms were unfortunately full, so they prepared a room with an air purifier.",
+        "explanation_zh": "第7句说明，因为不巧禁烟房客满了，所以准备了放有空气净化器的房间。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-18_full.mp3"
+  },
+  {
+    "id": "rd-19",
+    "lesson_min": 47,
+    "lesson_max": 48,
+    "level": "intermediate",
+    "title_jp": "新[あたら]しい新幹線[しんかんせん]と厳[きび]しい部長[ぶちょう]",
+    "title_en": "The New Bullet Train and My Strict Boss",
+    "title_zh": "新干线新闻与严厉的部长",
+    "grammar_focus": [
+      "～そうです (hearsay)",
+      "～ようです (seems like)",
+      "使役 (causative ～させてくれました)"
+    ],
+    "sentences": [
+      {
+        "jp": "今朝のニュースによると、来年の春から新しい新幹線が開通して、北陸地方への移動がずっと便利になるそうです。",
+        "furigana": "今朝[けさ]のニュースによると、来年[らいねん]の春[はる]から新[あたら]しい新幹線[しんかんせん]が開通[かいつう]して、北陸[ほくりく]地方[ちほう]への移動[いどう]がずっと便利[べんり]になるそうです。",
+        "en": "According to this morning's news, a new bullet train line will open next spring, and traveling to the Hokuriku region will become much more convenient.",
+        "zh": "据今天早上的新闻报道，明年春天将开通新的新干线，前往北陆地区的交通会变得方便得多。",
+        "audio_path": "audio/readings/rd-19_s01.mp3"
+      },
+      {
+        "jp": "最新の車両は揺れが少なくて、車内の仕事スペースも広くなったそうです。",
+        "furigana": "最新[さいしん]の車両[しゃりょう]は揺[ゆ]れが少[すく]なくて、車内[しゃない]の仕事[しごと]スペースも広[ひろ]くなったそうです。",
+        "en": "I heard that the latest train cars have less vibration and that the onboard workspace has also become wider.",
+        "zh": "听说最新的列车晃动很小，车内的办公空间也变得更宽敞了。",
+        "audio_path": "audio/readings/rd-19_s02.mp3"
+      },
+      {
+        "jp": "そのニュースを見たとき、私はふと去年初めて金沢へ出張したときのことを思い出しました。",
+        "furigana": "そのニュースを見[み]たとき、私[わたし]はふと去年[きょねん]初[はじ]めて金沢[かなざわ]へ出張[しゅっちょう]したときのことを思[おも]い出[だ]しました。",
+        "en": "When I saw that news, I suddenly remembered my very first business trip to Kanazawa last year.",
+        "zh": "看到那条新闻时，我突然想起了去年第一次去金泽出差时的事。",
+        "audio_path": "audio/readings/rd-19_s03.mp3"
+      },
+      {
+        "jp": "私の部署の佐藤部長は、普段は仕事にとても厳しく、新人のころは少し怖い人のように見えました。",
+        "furigana": "私[わたし]の部署[ぶしょ]の佐藤[さとう]部長[ぶちょう]は、普段[ふだん]は仕事[しごと]にとても厳[きび]しく、新人[しんじん]のころは少[すこ]し怖[こわ]い人[ひと]のように見[み]えました。",
+        "en": "Director Sato in my department is usually very strict about work, and when I was a new employee, he seemed like a somewhat scary person.",
+        "zh": "我们部门的佐藤部长平时对工作非常严厉，我刚入职那会儿觉得他看起来有点可怕。",
+        "audio_path": "audio/readings/rd-19_s04.mp3"
+      },
+      {
+        "jp": "しかし、私が「ぜひ金沢の新しいプロジェクトを担当させてください」とお願いすると、部長は快く挑戦させてくれました。",
+        "furigana": "しかし、私[わたし]が「ぜひ金沢[かなざわ]の新[あたら]しいプロジェクトを担当[たんとう]させてください」とお願[ねが]いすると、部長[ぶちょう]は快[こころよ]く挑戦[ちょうせん]させてくれました。",
+        "en": "However, when I asked, 'Please let me take charge of the new project in Kanazawa,' the director gladly let me take on the challenge.",
+        "zh": "然而，当我请求“请务必让我负责金泽的新项目”时，部长爽快地让我去挑战了。",
+        "audio_path": "audio/readings/rd-19_s05.mp3"
+      },
+      {
+        "jp": "出張の前日、私が緊張していることに気づいたのか、部長は少し笑って「失敗を怖がらなくていい」と声をかけてくれました。",
+        "furigana": "出張[しゅっちょう]の前日[ぜんじつ]、私[わたし]が緊張[きんちょう]していることに気[き]づいたのか、部長[ぶちょう]は少[すこ]し笑[わら]って「失敗[しっぱい]を怖[こわ]がらなくていい」と声[こえ]をかけてくれました。",
+        "en": "The day before the trip, perhaps noticing I was nervous, the director smiled slightly and told me, 'You don't need to be afraid of failing.'",
+        "zh": "出差前一天，也许是察觉到我有些紧张，部长微微一笑，对我说：“不用害怕失败。”",
+        "audio_path": "audio/readings/rd-19_s06.mp3"
+      },
+      {
+        "jp": "厳しい言葉をかけるのも、私に早く成長してほしいという気持ちがあるからだったようです。",
+        "furigana": "厳[きび]しい言葉[ことば]をかけるのも、私[わたし]に早[はや]く成長[せいちょう]してほしいという気持[きも]ちがあるからだったようです。",
+        "en": "It seems that even when he spoke strictly, it was because he wanted me to grow quickly.",
+        "zh": "看来他平时说话严厉，也是出于希望我能尽快成长的心意。",
+        "audio_path": "audio/readings/rd-19_s07.mp3"
+      },
+      {
+        "jp": "来年また金沢へ出張するときは、新しい新幹線に乗って、成長した姿を部長に見せたいと思います。",
+        "furigana": "来年[らいねん]また金沢[かなざわ]へ出張[しゅっちょう]するときは、新[あたら]しい新幹線[しんかんせん]に乗[の]って、成長[せいちょう]した姿[すがた]を部長[ぶちょう]に見[み]せたいと思[おも]います。",
+        "en": "When I go on a business trip to Kanazawa again next year, I want to ride the new bullet train and show the director how much I've grown.",
+        "zh": "明年再去金泽出差时，我想坐上新的新干线，把成长后的自己展现给部长看。",
+        "audio_path": "audio/readings/rd-19_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "開通",
+        "furigana": "開通[かいつう]",
+        "en": "opening (of a railway/road)",
+        "zh": "开通"
+      },
+      {
+        "word": "車両",
+        "furigana": "車両[しゃりょう]",
+        "en": "train car; vehicle",
+        "zh": "车厢；车辆"
+      },
+      {
+        "word": "部署",
+        "furigana": "部署[ぶしょ]",
+        "en": "department; section",
+        "zh": "部门"
+      },
+      {
+        "word": "担当",
+        "furigana": "担当[たんとう]",
+        "en": "being in charge of",
+        "zh": "负责；担当"
+      },
+      {
+        "word": "快く",
+        "furigana": "快[こころよ]く",
+        "en": "willingly; gladly",
+        "zh": "爽快地；欣然地"
+      },
+      {
+        "word": "成長",
+        "furigana": "成長[せいちょう]",
+        "en": "growth; personal development",
+        "zh": "成长"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "今朝[けさ]のニュースによると、来年[らいねん]の春[はる]から何[なに]が変[か]わりますか。",
+        "question_en": "According to this morning's news, what will change next spring?",
+        "question_zh": "据今天早上的新闻，明年春天起会有什么变化？",
+        "options": [
+          "新[あたら]しい新幹線[しんかんせん]が開通[かいつう]して北陸[ほくりく]地方[ちほう]への移動[いどう]が便利[べんり]になる",
+          "新幹線[しんかんせん]の料金[りょうきん]が今[いま]よりずっと安[やす]くなる",
+          "金沢[かなざわ]に新[あたら]しい空港[くうこう]ができる",
+          "車内[しゃない]で仕事[しごと]をすることが禁止[きんし]される"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sentence 1 reports that a new Shinkansen will open next spring, making travel to the Hokuriku region much more convenient.",
+        "explanation_zh": "第1句提到，明年春天将开通新的新干线，前往北陆地区的交通会变得方便得多。"
+      },
+      {
+        "question_jp": "新人[しんじん]のころ、佐藤[さとう]部長[ぶちょう]は私[わたし]にどんな人[ひと]のように見[み]えましたか。",
+        "question_en": "How did Director Sato seem to the narrator when they were a new employee?",
+        "question_zh": "刚入职时，佐藤部长在“我”眼里看起来是什么样的人？",
+        "options": [
+          "いつも冗談[じょうだん]ばかり言[い]う面白[おもしろ]い人[ひと]",
+          "仕事[しごと]にあまり関心[かんしん]がない静[しず]かな人[ひと]",
+          "仕事[しごと]にとても厳[きび]しく、少[すこ]し怖[こわ]い人[ひと]",
+          "出張[しゅっちょう]が大好[だいす]きな明[あか]るい人[ひと]"
+        ],
+        "correct_index": 2,
+        "explanation_en": "Sentence 4 states that Director Sato is very strict about work and seemed like a somewhat scary person when the narrator was a rookie.",
+        "explanation_zh": "第4句说明，佐藤部长平时对工作非常严厉，刚入职时看起来有点可怕。"
+      },
+      {
+        "question_jp": "部長[ぶちょう]が厳[きび]しい言葉[ことば]をかけるのは、なぜだったと私[わたし]は思[おも]っていますか。",
+        "question_en": "Why does the narrator think the director uses strict words?",
+        "question_zh": "“我”认为部长平时说话严厉是出于什么原因？",
+        "options": [
+          "忙[いそが]しくてストレスがたまっていたから",
+          "金沢[かなざわ]のプロジェクトに反対[はんたい]していたから",
+          "私[わたし]が何度[なんど]も遅刻[ちこく]したから",
+          "私[わたし]に早[はや]く成長[せいちょう]してほしいという気持[きも]ちがあるから"
+        ],
+        "correct_index": 3,
+        "explanation_en": "Sentence 7 says it seems he spoke strictly because he wanted the narrator to grow quickly.",
+        "explanation_zh": "第7句提到，他说话严厉看来是因为希望“我”能尽快成长。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-19_full.mp3"
+  },
+  {
+    "id": "rd-20",
+    "lesson_min": 49,
+    "lesson_max": 50,
+    "level": "intermediate",
+    "title_jp": "東京[とうきょう]の取引先[とりひきさき]への訪問[ほうもん]",
+    "title_en": "Visiting a Partner Company in Tokyo",
+    "title_zh": "拜访东京的合作伙伴公司",
+    "grammar_focus": [
+      "尊敬語 (honorific language)",
+      "謙譲語 (humble language)",
+      "ビジネス敬語 (workplace hospitality)"
+    ],
+    "sentences": [
+      {
+        "jp": "昨日、私は上司と一緒に、東京にある取引先の会社へうかがいました。",
+        "furigana": "昨日[きのう]、私[わたし]は上司[じょうし]と一緒[いっしょ]に、東京[とうきょう]にある取引先[とりひきさき]の会社[かいしゃ]へうかがいました。",
+        "en": "Yesterday, I visited a partner company in Tokyo together with my supervisor.",
+        "zh": "昨天，我和上司一起拜访了位于东京的一家合作伙伴公司。",
+        "audio_path": "audio/readings/rd-20_s01.mp3"
+      },
+      {
+        "jp": "受付で名前を伝えると、担当の鈴木さんがすぐに来てくださり、会議室へ案内してくださいました。",
+        "furigana": "受付[うけつけ]で名前[なまえ]を伝[つた]えると、担当[たんとう]の鈴木[すずき]さんがすぐに来[き]てくださり、会議室[かいぎしつ]へ案内[あんない]してくださいました。",
+        "en": "When we gave our names at reception, Suzuki-san, the person in charge, came right away and guided us to the meeting room.",
+        "zh": "在前台报上姓名后，负责对接的铃木先生立刻过来，带我们去了会议室。",
+        "audio_path": "audio/readings/rd-20_s02.mp3"
+      },
+      {
+        "jp": "しばらくして、先方の高橋社長がいらっしゃって、笑顔で名刺を交換してくださいました。",
+        "furigana": "しばらくして、先方[せんぽう]の高橋[たかはし]社長[しゃちょう]がいらっしゃって、笑顔[えがお]で名刺[めいし]を交換[こうかん]してくださいました。",
+        "en": "After a short while, their president, Mr. Takahashi, arrived and exchanged business cards with us with a smile.",
+        "zh": "过了一会儿，对方的高桥社长来到会议室，面带微笑地和我们交换了名片。",
+        "audio_path": "audio/readings/rd-20_s03.mp3"
+      },
+      {
+        "jp": "私は少し緊張していましたが、「本日はお忙しい中、お時間をいただきましてありがとうございます」と丁寧にご挨拶いたしました。",
+        "furigana": "私[わたし]は少[すこ]し緊張[きんちょう]していましたが、「本日[ほんじつ]はお忙[いそが]しい中[なか]、お時間[じかん]をいただきましてありがとうございます」と丁寧[ていねい]にご挨拶[あいさつ]いたしました。",
+        "en": "I was a little nervous, but I politely greeted him, saying, 'Thank you very much for taking the time out of your busy schedule today.'",
+        "zh": "我虽然有点紧张，但还是礼貌地寒暄道：“非常感谢您今天百忙之中抽出时间。”",
+        "audio_path": "audio/readings/rd-20_s04.mp3"
+      },
+      {
+        "jp": "打ち合わせでは、まず私から新しい商品の資料をお渡しして、特徴をご説明いたしました。",
+        "furigana": "打[う]ち合[あ]わせでは、まず私[わたし]から新[あたら]しい商品[しょうひん]の資料[しりょう]をお渡[わた]しして、特徴[とくちょう]をご説明[せつめい]いたしました。",
+        "en": "During the meeting, I first handed over the materials for our new product and explained its features.",
+        "zh": "在洽谈中，首先由我递上新产品的资料，并说明了产品的特点。",
+        "audio_path": "audio/readings/rd-20_s05.mp3"
+      },
+      {
+        "jp": "社長は資料を熱心にご覧になり、「とても素晴らしいアイデアですね」とおっしゃいました。",
+        "furigana": "社長[しゃちょう]は資料[しりょう]を熱心[ねっしん]にご覧[らん]になり、「とても素晴[すば]らしいアイデアですね」とおっしゃいました。",
+        "en": "The president looked through the materials earnestly and said, 'This is a truly wonderful idea.'",
+        "zh": "社长认真地翻看了资料，并对我们说：“真是一个非常棒的创意。”",
+        "audio_path": "audio/readings/rd-20_s06.mp3"
+      },
+      {
+        "jp": "帰り際には、社長ご自身がエレベーターの前までお見送りくださり、温かいおもてなしに感動しました。",
+        "furigana": "帰[かえ]り際[ぎわ]には、社長[しゃちょう]ご自身[じしん]がエレベーターの前[まえ]までお見送[みおく]りくださり、温[あたた]かいおもてなしに感動[かんどう]しました。",
+        "en": "As we were leaving, the president himself saw us off all the way to the elevator, and I was deeply moved by his warm hospitality.",
+        "zh": "临走时，社长亲自送我们到电梯前，这热情周到的款待令我深受感动。",
+        "audio_path": "audio/readings/rd-20_s07.mp3"
+      },
+      {
+        "jp": "会社に戻ってから、すぐにお礼のメールをお送りして、今後の協力をお願いいたしました。",
+        "furigana": "会社[かいしゃ]に戻[もど]ってから、すぐにお礼[れい]のメールをお送[おく]りして、今後[こんご]の協力[きょうりょく]をお願[ねが]いいたしました。",
+        "en": "After returning to my office, I immediately sent a thank-you email and asked for their continued cooperation.",
+        "zh": "回到公司后，我立刻发了一封感谢邮件，并请对方今后继续多多合作。",
+        "audio_path": "audio/readings/rd-20_s08.mp3"
+      }
+    ],
+    "key_vocab": [
+      {
+        "word": "取引先",
+        "furigana": "取引先[とりひきさき]",
+        "en": "business partner; client company",
+        "zh": "合作伙伴公司；客户"
+      },
+      {
+        "word": "うかがう",
+        "furigana": "うかがう",
+        "en": "to visit; to ask (humble)",
+        "zh": "拜访；请教（自谦语）"
+      },
+      {
+        "word": "名刺",
+        "furigana": "名刺[めいし]",
+        "en": "business card",
+        "zh": "名片"
+      },
+      {
+        "word": "ご覧になる",
+        "furigana": "ご覧[らん]になる",
+        "en": "to look at; to read (honorific)",
+        "zh": "观看；浏览（尊他语）"
+      },
+      {
+        "word": "おっしゃる",
+        "furigana": "おっしゃる",
+        "en": "to say (honorific)",
+        "zh": "说（尊他语）"
+      },
+      {
+        "word": "おもてなし",
+        "furigana": "おもてなし",
+        "en": "hospitality; warm welcome",
+        "zh": "款待；热情接待"
+      }
+    ],
+    "questions": [
+      {
+        "question_jp": "会議室[かいぎしつ]へ案内[あんない]してくれたのはだれですか。",
+        "question_en": "Who guided the narrator and their supervisor to the meeting room?",
+        "question_zh": "是谁带“我”和上司去会议室的？",
+        "options": [
+          "高橋[たかはし]社長[しゃちょう]",
+          "担当[たんとう]の鈴木[すずき]さん",
+          "受付[うけつけ]のスタッフ",
+          "私[わたし]の上司[じょうし]"
+        ],
+        "correct_index": 1,
+        "explanation_en": "Sentence 2 says that Suzuki-san, the person in charge, came right away and guided them to the meeting room.",
+        "explanation_zh": "第2句提到，负责对接的铃木先生立刻过来，带他们去了会议室。"
+      },
+      {
+        "question_jp": "高橋[たかはし]社長[しゃちょう]は資料[しりょう]をご覧[らん]になって、何[なん]とおっしゃいましたか。",
+        "question_en": "What did President Takahashi say after looking at the materials?",
+        "question_zh": "高桥社长看完资料后说了什么？",
+        "options": [
+          "とても素晴[すば]らしいアイデアですね",
+          "もう少[すこ]し安[やす]くしていただけませんか",
+          "来週[らいしゅう]また詳[くわ]しくお聞[き]かせください",
+          "資料[しりょう]をもう一部[いちぶ]いただけますか"
+        ],
+        "correct_index": 0,
+        "explanation_en": "Sentence 6 states that after looking earnestly at the materials, President Takahashi said, 'This is a truly wonderful idea.'",
+        "explanation_zh": "第6句说明，社长认真看完资料后说：“真是一个非常棒的创意。”"
+      },
+      {
+        "question_jp": "私[わたし]は会社[かいしゃ]に戻[もど]ってから、すぐ何[なに]をしましたか。",
+        "question_en": "What did the narrator do right after returning to their company?",
+        "question_zh": "“我”回到公司后立刻做了什么？",
+        "options": [
+          "上司[じょうし]と一緒[いっしょ]に昼[ひる]ご飯[はん]を食[た]べた",
+          "新[あたら]しい商品[しょうひん]の資料[しりょう]を作[つく]り直[なお]した",
+          "お礼[れい]のメールを送[おく]って今後[こんご]の協力[きょうりょく]をお願[ねが]いした",
+          "鈴木[すずき]さんに電話[でんわ]をかけて名刺[めいし]の住所[じゅうしょ]を確認[かくにん]した"
+        ],
+        "correct_index": 2,
+        "explanation_en": "Sentence 8 says that upon returning to the office, they immediately sent a thank-you email and asked for future cooperation.",
+        "explanation_zh": "第8句说，回到公司后“我”立刻发了感谢邮件，并请对方今后多多合作。"
+      }
+    ],
+    "audio_path": "audio/readings/rd-20_full.mp3"
+  }
+]

@@ -1,0 +1,410 @@
+HealthResponse:
+  type: object
+  required:
+    - ok
+    - slides_indexed
+    - vocab_indexed
+    - gemini_enabled
+  properties:
+    ok:
+      type: boolean
+      example: true
+    slides_indexed:
+      type: integer
+      example: 402
+    vocab_indexed:
+      type: integer
+      example: 2922
+    gemini_enabled:
+      type: boolean
+      example: false
+
+ProgressItem:
+  type: object
+  required:
+    - item_id
+    - item_type
+    - bucket
+    - correct_count
+    - wrong_count
+    - starred
+    - last_seen_at
+  properties:
+    item_id:
+      type: string
+      example: v-L26-004
+    item_type:
+      type: string
+      description: Learning module category (vocab, grammar, listening, reading, casual).
+      example: vocab
+    bucket:
+      type: string
+      description: Decay-free mastery bucket (new, learning, shaky, solid).
+      example: learning
+    correct_count:
+      type: integer
+      example: 2
+    wrong_count:
+      type: integer
+      example: 0
+    starred:
+      type: boolean
+      example: false
+    last_seen_at:
+      type: string
+      example: "2026-12-23T08:00:00Z"
+
+RecordProgressRequest:
+  type: object
+  required:
+    - item_id
+  properties:
+    item_id:
+      type: string
+      example: v-L26-004
+    item_type:
+      type: string
+      example: vocab
+    correct:
+      type: boolean
+      example: true
+    starred:
+      type: boolean
+      description: Optional bookmark star override; when set, toggles star without incrementing attempt counters.
+
+FocusTopic:
+  type: object
+  required:
+    - tag
+    - label_en
+    - label_zh
+    - description_en
+    - description_zh
+    - pinned
+    - priority
+    - updated_at
+  properties:
+    tag:
+      type: string
+      example: 自動詞 vs 他動詞
+    label_en:
+      type: string
+      example: Intransitive vs. Transitive (自動詞 / 他動詞)
+    label_zh:
+      type: string
+      example: 自动词 vs 他动词（が / を）
+    description_en:
+      type: string
+    description_zh:
+      type: string
+    pinned:
+      type: boolean
+      example: true
+    priority:
+      type: integer
+      example: 100
+    updated_at:
+      type: string
+
+UpsertFocusTopicRequest:
+  type: object
+  required:
+    - tag
+  properties:
+    tag:
+      type: string
+    label_en:
+      type: string
+    label_zh:
+      type: string
+    description_en:
+      type: string
+    description_zh:
+      type: string
+    pinned:
+      type: boolean
+    priority:
+      type: integer
+
+PinFocusTopicRequest:
+  type: object
+  required:
+    - tag
+    - pinned
+  properties:
+    tag:
+      type: string
+      example: ように vs ために
+    pinned:
+      type: boolean
+      example: true
+
+CustomItem:
+  type: object
+  required:
+    - id
+    - kind
+    - lesson
+    - jp
+    - furigana
+    - romaji
+    - en
+    - zh
+    - notes
+    - tags
+    - created_at
+  properties:
+    id:
+      type: string
+      example: custom-1734940800000
+    kind:
+      type: string
+      description: Custom entry type (vocab or note).
+      example: vocab
+    lesson:
+      type: integer
+      example: 42
+    jp:
+      type: string
+      example: 間に合います
+    furigana:
+      type: string
+      example: 間[ま]に合[あ]います
+    romaji:
+      type: string
+      example: maniaimasu
+    en:
+      type: string
+      example: be in time for
+    zh:
+      type: string
+      example: 赶得上
+    notes:
+      type: string
+    tags:
+      type: array
+      items:
+        type: string
+    created_at:
+      type: string
+
+UpsertCustomItemRequest:
+  type: object
+  required:
+    - jp
+  properties:
+    id:
+      type: string
+    kind:
+      type: string
+    lesson:
+      type: integer
+    jp:
+      type: string
+    furigana:
+      type: string
+    romaji:
+      type: string
+    en:
+      type: string
+    zh:
+      type: string
+    notes:
+      type: string
+    tags:
+      type: array
+      items:
+        type: string
+    created_at:
+      type: string
+
+DeleteResponse:
+  type: object
+  required:
+    - deleted
+  properties:
+    deleted:
+      type: boolean
+      example: true
+
+TranslationOverride:
+  type: object
+  required:
+    - target_key
+    - en
+    - zh
+    - updated_at
+  properties:
+    target_key:
+      type: string
+      example: vocab:v-L26-004
+    en:
+      type: string
+      example: make it in time
+    zh:
+      type: string
+      example: 赶得上
+    updated_at:
+      type: string
+
+UpsertTranslationRequest:
+  type: object
+  required:
+    - target_key
+  properties:
+    target_key:
+      type: string
+    en:
+      type: string
+    zh:
+      type: string
+
+TranslationOverridesMap:
+  type: object
+  additionalProperties:
+    $ref: "#/TranslationOverride"
+
+PrefsMap:
+  type: object
+  additionalProperties:
+    type: string
+
+SlideIndexItem:
+  type: object
+  required:
+    - id
+    - title
+    - image_path
+    - raw_text
+    - grammar_tags
+    - summary_en
+    - summary_zh
+    - key_patterns
+    - source_file
+    - page_or_slide
+  properties:
+    id:
+      type: string
+    lesson:
+      type: integer
+      nullable: true
+      x-omitempty: false
+    lesson_min:
+      type: integer
+    lesson_max:
+      type: integer
+    title:
+      type: string
+    image_path:
+      type: string
+    raw_text:
+      type: string
+    grammar_tags:
+      type: array
+      items:
+        type: string
+    summary_en:
+      type: string
+    summary_zh:
+      type: string
+    key_patterns:
+      type: array
+      items:
+        type: string
+    search_hiragana:
+      type: string
+    search_romaji:
+      type: string
+    source_file:
+      type: string
+    page_or_slide:
+      type: integer
+
+VocabIndexItem:
+  type: object
+  required:
+    - id
+    - lesson
+    - kana
+    - furigana
+    - romaji
+    - pos
+    - meaning_en
+    - meaning_zh
+    - tags
+  properties:
+    id:
+      type: string
+    lesson:
+      type: integer
+    lesson_min:
+      type: integer
+    lesson_max:
+      type: integer
+    kana:
+      type: string
+    kanji:
+      type: string
+      nullable: true
+      x-omitempty: false
+    furigana:
+      type: string
+    romaji:
+      type: string
+    pos:
+      type: string
+    meaning_en:
+      type: string
+    meaning_zh:
+      type: string
+    tags:
+      type: array
+      items:
+        type: string
+
+ChatRequest:
+  type: object
+  required:
+    - question
+  properties:
+    question:
+      type: string
+      example: ように ために
+    lang:
+      type: string
+      enum:
+        - en
+        - zh
+      example: en
+
+ChatResponse:
+  type: object
+  required:
+    - found_in_syllabus
+    - lessons
+    - answer
+    - source
+    - matched_slides
+    - matched_vocab
+  properties:
+    found_in_syllabus:
+      type: boolean
+    lessons:
+      type: array
+      items:
+        type: integer
+    answer:
+      type: string
+    source:
+      type: string
+      enum:
+        - gemini_free_tier
+        - local_syllabus_rag
+    matched_slides:
+      type: array
+      items:
+        $ref: "#/SlideIndexItem"
+    matched_vocab:
+      type: array
+      items:
+        $ref: "#/VocabIndexItem"

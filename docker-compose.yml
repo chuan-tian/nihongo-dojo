@@ -1,0 +1,24 @@
+services:
+  nihongo-dojo:
+    build: .
+    container_name: nihongo-dojo
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    volumes:
+      - ./data:/app/data
+    env_file:
+      - path: .env
+        required: false
+
+  # Optional Option C: Cloudflare Tunnel sidecar (start with: docker compose --profile tunnel up -d)
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: nihongo-dojo-tunnel
+    restart: unless-stopped
+    profiles: ["tunnel"]
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on:
+      - nihongo-dojo

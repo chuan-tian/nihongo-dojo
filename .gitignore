@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+node_modules/
+dist/
+dist-cf/
+src/backend/bin/
+.wrangler/
+*.db
+*.db-wal
+*.db-shm
+.env
+tmp/
+tools/

@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-soft: #f3efe6;
+  --border: #e7dfd3;
+  --text: #1f2933;
+  --muted: #5c6670;
+  --primary: #2f7d5b;
+  --primary-soft: #e6f4ed;
+  --primary-text: #ffffff;
+  --accent: #e76f51;
+  --accent-soft: #fdece7;
+  --gold: #d97706;
+  --gold-soft: #fef3c7;
+  --shadow: 0 4px 16px rgba(47, 58, 50, 0.06);
+}
+
+[data-theme="dark"] {
+  --bg: #11161b;
+  --surface: #1a2129;
+  --surface-soft: #222c36;
+  --border: #2c3845;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #34d399;
+  --primary-soft: rgba(52, 211, 153, 0.14);
+  --primary-text: #072017;
+  --accent: #fb7185;
+  --accent-soft: rgba(251, 113, 133, 0.15);
+  --gold: #fbbf24;
+  --gold-soft: rgba(251, 191, 36, 0.14);
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Yu Gothic', 'Hiragino Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.dojo-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+ruby rt {
+  font-size: 0.62em;
+  color: var(--primary);
+  font-weight: 600;
+  transition: opacity 150ms ease;
+}
+.furi-off ruby rt {
+  opacity: 0;
+  user-select: none;
+}
+.furi-peek ruby rt {
+  opacity: 0;
+}
+.furi-peek ruby:hover rt,
+.furi-peek ruby.peeked rt {
+  opacity: 1;
+}
+.furi-peek ruby {
+  border-bottom: 1px dashed var(--primary);
+  cursor: pointer;
+}

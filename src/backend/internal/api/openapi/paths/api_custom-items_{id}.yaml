@@ -1,0 +1,25 @@
+delete:
+  tags:
+    - custom
+  summary: Delete a custom vocabulary word or note by ID
+  operationId: delete-custom-item
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: Custom item identifier.
+      schema:
+        type: string
+  responses:
+    "200":
+      description: Custom item deleted
+      content:
+        application/json:
+          schema:
+            $ref: ../components/dojo.yaml#/DeleteResponse
+    "500":
+      description: Database delete error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse

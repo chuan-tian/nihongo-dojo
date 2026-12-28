@@ -1,0 +1,49 @@
+get:
+  tags:
+    - translations
+  summary: List all user translation overrides keyed by target_key
+  operationId: list-translations
+  responses:
+    "200":
+      description: Map of target_key to TranslationOverride
+      content:
+        application/json:
+          schema:
+            $ref: ../components/dojo.yaml#/TranslationOverridesMap
+    "500":
+      description: Database read error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+
+post:
+  tags:
+    - translations
+  summary: Create or update an English / Simplified Chinese translation override
+  operationId: upsert-translation
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/dojo.yaml#/UpsertTranslationRequest
+  responses:
+    "200":
+      description: Saved translation override
+      content:
+        application/json:
+          schema:
+            $ref: ../components/dojo.yaml#/TranslationOverride
+    "400":
+      description: Missing target_key
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+    "500":
+      description: Database write error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse

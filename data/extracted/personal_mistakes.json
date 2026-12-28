@@ -1,0 +1,1373 @@
+[
+  {
+    "id": "mk-001",
+    "lesson": 1,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "ICLS Beginner Test (A) Section VI ① — Interrogative for asking age (96/100 total; Writing 66/70).",
+    "your_answer_or_note": "なさい (marked with red X by teacher)",
+    "correct_answer": "なんさい",
+    "explanation_en": "Dropped the moraic nasal ん when writing なんさい ('how old'). Always double-check ん in 何-based interrogatives (なんさい, なんじ, なんようび).",
+    "explanation_zh": "书写询问年龄的「なんさい（何歳）」时漏写了拨音「ん」，被老师红笔打叉扣分。写「なん〜」类疑问词时务必检查拨音「ん」。",
+    "tags": [
+      "red_pen_mistake",
+      "interrogative",
+      "age",
+      "ct_test_a"
+    ],
+    "source_file": "Beginner/Homework 1/Answer"
+  },
+  {
+    "id": "mk-002",
+    "lesson": 2,
+    "category": "handwritten_note",
+    "prompt_or_context": "Lesson 2 Dialogue worksheet Ex. 4 (Moving-in greeting between Santos & Yamada).",
+    "your_answer_or_note": "Margin note: 'Check page 19' next to Ex. 4 (これから おせわになります / あのう、これ、おみやげです。どうぞ。 / どうもありがとうございます。)",
+    "correct_answer": "これから おせわになります。どうぞ よろしく。／ どうぞ。／ どうもありがとうございます。",
+    "explanation_en": "Handwritten reminder to review Minna no Nihongo Lesson 2 Kaiwa (p. 19) for the exact polite gift-giving and neighbor-greeting set phrases.",
+    "explanation_zh": "页边手写批注「Check page 19」，提醒复习《大家的日语》第2课会话（第19页）中搬家拜访邻居与赠送伴手礼的标准寒暄表达。",
+    "tags": [
+      "handwritten_note",
+      "kaiwa",
+      "greetings"
+    ],
+    "source_file": "Beginner/Homework 1/Answer"
+  },
+  {
+    "id": "mk-003",
+    "lesson": 4,
+    "category": "starred_trap",
+    "prompt_or_context": "ICLS Beginner Test (A) Section III ①–③ — Time readings (4:00, 9:05, 7:30).",
+    "your_answer_or_note": "① よじ (visible eraser marks before settling on よじ), ② くじごふん, ③ しちじはん",
+    "correct_answer": "よじ (4:00) / くじごふん (9:05) / しちじはん (7:30)",
+    "explanation_en": "Hours 4, 7, and 9 take irregular readings with じ: よじ (not よんじ), しちじ (not ななじ), and くじ (not きゅうじ). The eraser mark on ① shows how easy it is to hesitate on よじ.",
+    "explanation_zh": "时间读音中 4点、7点、9点为特殊读音：「よじ」「しちじ」「くじ」（不能读作 よんじ/ななじ/きゅうじ）。试卷第①题留有擦改痕迹，说明「よじ」容易犹豫出错。",
+    "tags": [
+      "starred_trap",
+      "time_reading",
+      "irregular_counter",
+      "ct_test_a"
+    ],
+    "source_file": "Beginner/Homework 1/Answer"
+  },
+  {
+    "id": "mk-004",
+    "lesson": 5,
+    "category": "starred_trap",
+    "prompt_or_context": "ICLS Beginner Test (A) Section I ⑤ & Section III ④–⑤ — Irregular minute and calendar date readings.",
+    "your_answer_or_note": "I-⑤ じゅっぷん, III-④ さんがつよっか, III-⑤ しがつはつか",
+    "correct_answer": "じゅっぷん (10 min) / さんがつよっか (Mar 4) / しがつはつか (Apr 20)",
+    "explanation_en": "Three high-frequency Beginner exam traps tested together: 10 minutes = じゅっぷん (small っ + ぷ), 4th = よっか (small っ), and April 20 = しがつはつか (never よんがつ and never にじゅうにち).",
+    "explanation_zh": "初级考试高频三大读音陷阱：10分钟「じゅっぷん」（促音+半浊音）、4日「よっか」（促音）、4月20日「しがつはつか」（4月不能读 よんがつ，20日不能读 にじゅうにち）。",
+    "tags": [
+      "starred_trap",
+      "dates",
+      "minutes",
+      "ct_test_a"
+    ],
+    "source_file": "Beginner/Homework 1/Answer"
+  },
+  {
+    "id": "mk-005",
+    "lesson": 3,
+    "category": "handwritten_note",
+    "prompt_or_context": "Lesson 3 Worksheet (しゅくだい 6) Ex. 2 & Ex. 3 — Origin の vs polite どちら vs shopping を.",
+    "your_answer_or_note": "どこの コーヒーですか vs かいしゃは どちらですか / おくには どちらですか; その ワインを みせて ください / これを ください",
+    "correct_answer": "Origin: どこの N; Company/Country (polite): どちら; Shopping request: N を みせて ください / N を ください",
+    "explanation_en": "Use どこの + N to ask where a product is made (どこの ワインですか), but switch to polite どちら when asking someone's company or home country. Shopping requests take the direct object particle を.",
+    "explanation_zh": "询问商品产地用「どこの + 名词」（如 どこの ワインですか）；礼貌询问对方的公司或国家则用「どちら」；购物请求「みせて ください」「ください」前接宾格助词「を」。",
+    "tags": [
+      "handwritten_note",
+      "dochira_vs_doko",
+      "particles"
+    ],
+    "source_file": "Beginner/Homework 1/Answer"
+  },
+  {
+    "id": "mk-006",
+    "lesson": 4,
+    "category": "handwritten_note",
+    "prompt_or_context": "Lesson 4 Composition worksheet Ex. 5 — Contrasting habitual present (< まいにち >) with past tense (< せんしゅうの にちようび >).",
+    "your_answer_or_note": "Handwritten custom sentence with kanji & furigana: ２じから ６じまで 塩[しお]パンを 作[つく]りました。",
+    "correct_answer": "Habitual (まいにち): おきます / はたらきます / ねます; Past (せんしゅうの にちようび): おきました / 作りました / ねました",
+    "explanation_en": "Great personal output incorporating kanji with furigana (塩パンを作りました = made salt bread). Note also that time expressions like まいにち do not take に, and verb tense must shift consistently to ～ました for 先週の日曜日.",
+    "explanation_zh": "自主造句中使用了带振假名的汉字表达「塩[しお]パンを作[つく]りました（做了海盐面包）」。注意「まいにち」后不加「に」，且描述「せんしゅうの にちようび」时全段动词需统一变为过去式「～ました」。",
+    "tags": [
+      "handwritten_note",
+      "past_tense",
+      "composition",
+      "kanji_furigana"
+    ],
+    "source_file": "Beginner/Homework 1/Answer"
+  },
+  {
+    "id": "mk-007",
+    "lesson": 8,
+    "category": "handwritten_note",
+    "prompt_or_context": "CT Test VIII.3 (ICLSは どうですか。) — handwritten margin note on combining positive and negative adjectives with 〜ですが、〜",
+    "your_answer_or_note": "おもしろいですが、むずかしいです ← good, bad not so good / ✓ むずかしいですが、たのしいです ← bad, good better",
+    "correct_answer": "むずかしいですが、たのしいです (put the negative/hard trait first and end on the positive trait)",
+    "explanation_en": "When contrasting two traits with Aですが、B ('It is A, but B'), ending on the positive impression (bad → good) sounds much more natural and polite in Japanese than ending on a negative note (good → bad).",
+    "explanation_zh": "使用「Aですが、B（虽然A，但是B）」连接相反评价时，先说缺点/困难、后说优点（如「むずかしいですが、たのしいです」）比以负面评价结尾更自然、更礼貌。",
+    "tags": [
+      "ga_conjunction",
+      "pragmatics",
+      "adjective_order",
+      "handwritten_note"
+    ],
+    "source_file": "Beginner/Homework 1/Answer"
+  },
+  {
+    "id": "mk-008",
+    "lesson": 7,
+    "category": "handwritten_note",
+    "prompt_or_context": "しゅくだい 12, Ex. 2.4 (もう しゅくだいを しましたか。 — いいえ、まだです。これから します。)",
+    "your_answer_or_note": "あとでします。(do later) written directly underneath これから します。",
+    "correct_answer": "これから します (going to do it right now/from now) vs. あとで します (will do it later)",
+    "explanation_en": "Both can follow いいえ、まだです, but これから means starting right away / from now on, whereas あとで means doing it later.",
+    "explanation_zh": "「いいえ、まだです」之后既可接「これから します（马上/现在就做）」，也可接「あとで します（过会儿再做）」，注意两者的时间差。",
+    "tags": [
+      "korekara_vs_atode",
+      "mou_mada",
+      "handwritten_note"
+    ],
+    "source_file": "Beginner/Homework 1/Answer"
+  },
+  {
+    "id": "mk-009",
+    "lesson": 5,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "CT Test VI.7 (きのう どこへ いきましたか。)",
+    "your_answer_or_note": "どこも いきませでした (missing ん in ませんでした)",
+    "correct_answer": "どこも いきませんでした",
+    "explanation_en": "Kana spelling slip: the polite past negative ending is 〜ませんでした, never 〜ませでした. Don't drop the ん.",
+    "explanation_zh": "假名拼写疏漏：礼貌过去否定结尾是「〜ませんでした」，不要漏写拨音「ん」。",
+    "tags": [
+      "kana_typo",
+      "past_negative",
+      "dokomo"
+    ],
+    "source_file": "Beginner/Homework 1/Answer"
+  },
+  {
+    "id": "mk-010",
+    "lesson": 6,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "CT Test VI.6 (いっしょに おちゃを のみませんか。)",
+    "your_answer_or_note": "ええ、いいですね。/ のみましょ (missing final う)",
+    "correct_answer": "ええ、いいですね。/ のみましょう。",
+    "explanation_en": "Kana spelling slip: the volitional polite form 〜ましょう ends with a long vowel う (のみましょう), not short のみましょ.",
+    "explanation_zh": "假名拼写疏漏：礼貌邀请/提议形「〜ましょう」结尾有长音「う」（のみましょう），不能漏掉。",
+    "tags": [
+      "kana_typo",
+      "long_vowel",
+      "mashou"
+    ],
+    "source_file": "Beginner/Homework 1/Answer"
+  },
+  {
+    "id": "mk-011",
+    "lesson": 7,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "しゅくだい 13/14, Ex. 6.2 (にほんごで てがみを かきますか。)",
+    "your_answer_or_note": "いええ、えいごで かきます。",
+    "correct_answer": "いいえ、えいごで かきます。",
+    "explanation_en": "Kana spelling slip: 'no' is spelled いいえ (double い + え), not いええ (い + double え).",
+    "explanation_zh": "假名拼写疏漏：“不/不是”写作「いいえ」（两个「い」加一个「え」），不要误写成「いええ」。",
+    "tags": [
+      "kana_typo",
+      "iie_spelling"
+    ],
+    "source_file": "Beginner/Homework 1/Answer"
+  },
+  {
+    "id": "mk-012",
+    "lesson": 3,
+    "category": "handwritten_note",
+    "prompt_or_context": "CT Test V.8, V.10, V.11 — handwritten slash-separated alternative interrogatives",
+    "your_answer_or_note": "V.8: [ いくら / なんえん ], V.10: [ なんさい / おいくつ ], V.11: [ どこ / どちら ]",
+    "correct_answer": "Both forms in each pair are valid: いくら / なんえん (price), なんさい / おいくつ (age, polite), どこ / どちら (where, polite)",
+    "explanation_en": "Multiple interrogatives are acceptable depending on politeness level: おいくつ is the polite form of なんさい, どちら is the polite form of どこ, and なんえん can substitute for いくら when asking price in yen.",
+    "explanation_zh": "同一疑问语境下有多种正确表达：「おいくつ」是「なんさい」的礼貌说法，「どちら」是「どこ」的礼貌说法，问日元价格时「いくら」和「なんえん」均可。",
+    "tags": [
+      "interrogative",
+      "polite_equivalents",
+      "handwritten_note"
+    ],
+    "source_file": "Beginner/Homework 1/Answer"
+  },
+  {
+    "id": "mk-013",
+    "lesson": 6,
+    "category": "starred_trap",
+    "prompt_or_context": "しゅくだい 10/11 Ex. 5.8 & しゅくだい 12 Ex. 1.6–1.7 (particle choice with あいます vs たべます)",
+    "your_answer_or_note": "ともだち（に）あいます vs. ともだち（と）ごはんを たべました",
+    "correct_answer": "ともだちに あいます (use に, not を) / ともだちと ごはんを たべます (use と)",
+    "explanation_en": "In Ex. 5, items 1–7 all take を, making item 8 (ともだちに あいます) a classic particle trap. Remember: 会います takes に for the person met, while shared actions like eating take と.",
+    "explanation_zh": "练习5中第1–7题全用「を」，唯独第8题「ともだちに あいます」用「に」，是高频陷阱；而一起吃饭等共同动作则用「と」。",
+    "tags": [
+      "particle",
+      "ni_aimasu",
+      "ni_vs_to",
+      "common_trap"
+    ],
+    "source_file": "Beginner/Homework 1/Answer"
+  },
+  {
+    "id": "mk-014",
+    "lesson": 8,
+    "category": "starred_trap",
+    "prompt_or_context": "しゅくだい 15 Ex. 1 & 2.3 (Adjective negative conjugation table: きれいです / いいです)",
+    "your_answer_or_note": "きれいです → きれいじゃありません (なけいようし); いいです → よくないです (いけいようし)",
+    "correct_answer": "きれいじゃありません (NOT きれくないです) / よくないです (NOT いくないです)",
+    "explanation_en": "Two top Lesson 8 conjugation traps highlighted in the homework table: きれい looks like an い-adjective but conjugates as a な-adjective, and いい conjugates from its stem よ- (よくないです).",
+    "explanation_zh": "第8课作业表中的两大高频变形陷阱：「きれい」虽以「い」结尾却是な形容词，否定为「きれいじゃありません」；「いい」是不规则い形容词，否定为「よくないです」。",
+    "tags": [
+      "adjective_conjugation",
+      "kirei_trap",
+      "ii_irregular"
+    ],
+    "source_file": "Beginner/Homework 1/Answer"
+  },
+  {
+    "id": "mk-015",
+    "lesson": 9,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "Lesson 9 Worksheet Section 4 Q4 (Picture prompt: Gupta-san confused by 漢字): グプタさんは かんじが ___。",
+    "your_answer_or_note": "グプタさんは かんじが わかりませんです。",
+    "correct_answer": "グプタさんは かんじが わかりません。",
+    "explanation_en": "Never add です after a polite verb ending in ～ます or ～ません. Polite verbs already carry politeness on their own; adding です (わかりませんです) is a common overgeneralization from adjective patterns like じゃありません or ～くないです.",
+    "explanation_zh": "动词礼貌形「～ます／～ません」后面绝对不能再加「です」。「わかりません」本身已是礼貌体，加上「です」是受形容词句尾影响产生的常见错误。",
+    "tags": [
+      "L9",
+      "verb_politeness",
+      "わかりません",
+      "no_desu_after_masen"
+    ],
+    "source_file": "Beginner/Homework 2/Answer/02_20261214_120012.jpg"
+  },
+  {
+    "id": "mk-016",
+    "lesson": 9,
+    "category": "handwritten_note",
+    "prompt_or_context": "Lesson 9 Worksheet Section 5: Degree adverbs pairing chart (よく / とても / あまり / ぜんぜん / すこし / だいたい).",
+    "your_answer_or_note": "Handwritten additions: 「すこし」 added to both [ よく / すこし / だいたい ] わかります and [ すこし / とても ] じょうずです.",
+    "correct_answer": "よく・だいたい・すこし + わかります / とても・すこし + じょうずです / あまり・ぜんぜん + negative (わかりません・じょうずじゃありません)",
+    "explanation_en": "すこし ('a little') is flexible and can modify both affirmative verbs (わかります) and adjectives (じょうずです). However, よく and だいたい go with わかります (not じょうずです), とても goes with affirmative adjectives (not わかります), and あまり/ぜんぜん strictly require negative predicates.",
+    "explanation_zh": "「すこし」（一点儿）既可修饰「わかります」也可修饰「じょうずです」。但「よく」「だいたい」只配「わかります」，「とても」配肯定形容词，「あまり」「ぜんぜん」必须配否定。",
+    "tags": [
+      "L9",
+      "adverb",
+      "degree",
+      "すこし",
+      "collocation"
+    ],
+    "source_file": "Beginner/Homework 2/Answer/02_20261214_120012.jpg"
+  },
+  {
+    "id": "mk-017",
+    "lesson": 10,
+    "category": "handwritten_note",
+    "prompt_or_context": "Lesson 10 しゅくだい 3 Section 4 Q5: にわに だれが いますか。・・・だれも いません。",
+    "your_answer_or_note": "Handwritten margin note above だれも いません: 「[が] omit」 (with が crossed out).",
+    "correct_answer": "だれも いません (omit が; do not write だれもが いません)",
+    "explanation_en": "In total-negation existence sentences (だれも いません / なにも ありません), the particle も completely replaces が. Keep が omitted.",
+    "explanation_zh": "在全面否定存在句（だれもいません／なにもありません）中，助词「も」直接替代「が」，必须省略「が」。",
+    "tags": [
+      "L10",
+      "particle",
+      "も",
+      "omit_ga",
+      "だれも"
+    ],
+    "source_file": "Beginner/Homework 2/Answer/08_20261214_120147.jpg"
+  },
+  {
+    "id": "mk-018",
+    "lesson": 11,
+    "category": "handwritten_note",
+    "prompt_or_context": "Lesson 11 しゅくだい 6 Section 3 Q2: 1ねんに [ なんかい ] えいがを みますか。・・・5かいぐらい みます。",
+    "your_answer_or_note": "Handwritten Chinese margin note above [ なんかい ]: 「[ぐらい] 不是很需要」 ('ぐらい is not really needed').",
+    "correct_answer": "1ねんに なんかい えいがを みますか。(Answer: 5かいぐらい みます。)",
+    "explanation_en": "Even when the answer contains ぐらい ('about 5 times'), you do not need to add ぐらい to the frequency question word なんかい ('how many times'). Contrast this with duration questions, which use どのくらい.",
+    "explanation_zh": "即使回答中有「ぐらい」（大概5次），提问频率时直接用「なんかい」即可，不需要加「ぐらい」（不同于问时长的「どのくらい」）。",
+    "tags": [
+      "L11",
+      "counter",
+      "なんかい",
+      "ぐらい"
+    ],
+    "source_file": "Beginner/Homework 2/Answer/11_20261214_120211.jpg"
+  },
+  {
+    "id": "mk-019",
+    "lesson": 12,
+    "category": "handwritten_note",
+    "prompt_or_context": "Lesson 12 Worksheet Section 4 Q5: < えきの まえの パンや / デパート / やすい >",
+    "your_answer_or_note": "えきの まえの パンやは デパートのより やすいです。 — Margin note: 'not wrong, but better for デパートより... because パンや and デパート both location. if want compare \"bakery store\" and \"bakery store\", then デパートのパンやより...'",
+    "correct_answer": "えきの まえの パンやは デパートより やすいです。(or デパートの パンやより やすいです。 when comparing two bakeries)",
+    "explanation_en": "When comparing two stores/locations directly (bakery vs. department store), use デパートより without の. Adding の (デパートのより) implies 'the department store's (bakery/bread)', which is not wrong, though デパートのパンやより is clearer if specifically comparing two bakeries.",
+    "explanation_zh": "直接比较两个地点/商店（面包店 vs 百货商店）时用「デパートより」更自然。写成「デパートのより」虽不算错，但含义偏向“百货商店里的（面包店/面包）”，若想明确比较两家面包店，写「デパートのパンやより」更清楚。",
+    "tags": [
+      "L12",
+      "comparison",
+      "より",
+      "の_nuance"
+    ],
+    "source_file": "Beginner/Homework 2/Answer/16_20261214_120248.jpg"
+  },
+  {
+    "id": "mk-020",
+    "lesson": 12,
+    "category": "starred_trap",
+    "prompt_or_context": "Elementary 1 Test (A) Section VI Q6 (Past-tense adjectives): な-adjective past negative of しずか.",
+    "your_answer_or_note": "Wrote 「しずかじゃありません」 inside the box and squeezed 「でした」 outside the right border of the box.",
+    "correct_answer": "しずかじゃありませんでした",
+    "explanation_en": "The polite past negative of な-adjectives (and nouns) is ～じゃありませんでした. Forgetting to append でした leaves the sentence in present negative ('is not quiet') instead of past negative ('was not quiet').",
+    "explanation_zh": "な形容词和名词的礼貌过去否定形是「～じゃありませんでした」。漏写结尾的「でした」会变成现在否定，是考试高频陷阱。",
+    "tags": [
+      "L12",
+      "na_adjective",
+      "past_negative",
+      "じゃありませんでした"
+    ],
+    "source_file": "Beginner/Homework 2/Answer/00_CT_test_p01.png"
+  },
+  {
+    "id": "mk-021",
+    "lesson": 10,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "Elementary 1 Test (A) Section II Q1 (Particles, 10 pts) — the sole 1-point deduction on the 69/70 written exam (99/100 total).",
+    "your_answer_or_note": "に (crossed out with a red × by the teacher)",
+    "correct_answer": "Non-に particle (e.g. で for action location vs. に for existence location — classic E1 particle trap)",
+    "explanation_en": "The only mistake on the entire Elementary 1 Test (A) was putting に in Section II Q1. Always double-check whether the verb is an existence/destination verb (に) or an action verb taking place at a location (で).",
+    "explanation_zh": "Elementary 1 测试 (A) 笔试 69/70 唯一扣分点就是第二大题第①题误填了「に」。做助词题时务必先看句尾动词：存在/目的地用「に」，动作发生地点用「で」。",
+    "tags": [
+      "L10",
+      "particle",
+      "に",
+      "CT_Test_A",
+      "red_pen"
+    ],
+    "source_file": "Beginner/Homework 2/Answer/00_CT_test_p01.png"
+  },
+  {
+    "id": "mk-022",
+    "lesson": 14,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "しゅくだい 12 Q2-2: A「こまかい おかねを かしましょうか。」 B「ええ、(200えん) ___。」",
+    "your_answer_or_note": "200えん を かしてください (crossed out を)",
+    "correct_answer": "200えん かしてください",
+    "explanation_en": "Do not put を after a quantity or amount (like 200えん or 1つ) when it directly modifies the verb. Write 200えん かしてください directly.",
+    "explanation_zh": "数量词或金额（如 200えん、1つ）直接修饰动词时，后面不加「を」，应直接写「200えん かしてください」。",
+    "tags": [
+      "L14",
+      "particle",
+      "quantifier",
+      "を"
+    ],
+    "source_file": "Beginner/Homework 2/Answer"
+  },
+  {
+    "id": "mk-023",
+    "lesson": 14,
+    "category": "handwritten_note",
+    "prompt_or_context": "しゅくだい 12 Q2-5: A「ちずを (かきます) ___ ましょうか。」 B「ええ、(メールで) ___ ください。」",
+    "your_answer_or_note": "Crossed out かいて with note 'no good' & 'Bad question!'; changed to おくりましょうか / おくってください",
+    "correct_answer": "A：ちずを おくりましょうか。 B：ええ、メールで おくってください。",
+    "explanation_en": "The worksheet printed (かきます) with (メールで), which is unnatural because you send (おくる) a map by email rather than draw (かく) it by email.",
+    "explanation_zh": "练习题原题给出了「かきます」和「メールで」，但用邮件应该是“发送（おくる）”地图而不是“画（かく）”地图，因此改成了「おくりましょうか／おくってください」。",
+    "tags": [
+      "L14",
+      "vocabulary",
+      "verb-choice",
+      "おくる"
+    ],
+    "source_file": "Beginner/Homework 2/Answer"
+  },
+  {
+    "id": "mk-024",
+    "lesson": 12,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "CT Test A Section V: えいがは あまり (おもしろいです… ___) / りょうりは (おいしい… ___) が",
+    "your_answer_or_note": "Wrote おもしろくなかった and おいしかった, then had to add です after the parentheses",
+    "correct_answer": "おもしろくなかったです / おいしかったです",
+    "explanation_en": "Remember to include です at the end of polite past-tense い-adjectives (〜かったです / 〜くなかったです). Dropping です makes it plain/casual form.",
+    "explanation_zh": "礼貌体い形容词的过去式（〜かったです／〜くなかったです）千万不要漏掉结尾的「です」，漏掉就变成了简体。",
+    "tags": [
+      "L12",
+      "i-adjective",
+      "past-tense",
+      "politeness"
+    ],
+    "source_file": "Beginner/Homework 2/Answer"
+  },
+  {
+    "id": "mk-025",
+    "lesson": 12,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "CT Test A Section VIII-2: いま なにが いちばん ほしいですか。",
+    "your_answer_or_note": "くるまが ^いちばん ほしいです (initially omitted いちばん and inserted it with a caret)",
+    "correct_answer": "くるまが いちばん ほしいです。",
+    "explanation_en": "When answering a superlative question with いちばん ('what do you want the most?'), include いちばん right before the predicate (ほしいです) in your answer.",
+    "explanation_zh": "回答带有最高级「いちばん」的问题时，答句中也要在谓语（ほしいです）前加上「いちばん」。",
+    "tags": [
+      "L12",
+      "L13",
+      "superlative",
+      "いちばん"
+    ],
+    "source_file": "Beginner/Homework 2/Answer"
+  },
+  {
+    "id": "mk-026",
+    "lesson": 16,
+    "category": "handwritten_note",
+    "prompt_or_context": "CT Test A Section VIII-3: あさごはんを たべて、パーティーに いって、バドミントンを しました。",
+    "your_answer_or_note": "Margin note: 「〜へ いきます → place」「〜に いきます → purpose, event」",
+    "correct_answer": "パーティーに いって (event/purpose takes に; physical places take へ)",
+    "explanation_en": "Use へ (place) for physical locations like としょかんへ いって, and に for events or purposes like パーティーに いって. (Real-World Nuance: In general Japanese, に is also completely natural for physical destinations like 図書館に行く; the strict rule is that purposes/events require に and cannot use へ.)",
+    "explanation_zh": "手写笔记要点：前往具体地点用「〜へ いきます」，而去参加活动或表示目的时用「〜に いきます」（如 パーティーに いって）。（实用补充：日常日语中物理目的地也可自然用「に」（如 図書館に行く）；严格区别在于目的/活动只能用「に」不能用「へ」。）",
+    "tags": [
+      "L13",
+      "L16",
+      "particle",
+      "へ-vs-に"
+    ],
+    "source_file": "Beginner/Homework 2/Answer"
+  },
+  {
+    "id": "mk-027",
+    "lesson": 11,
+    "category": "handwritten_note",
+    "prompt_or_context": "CT Test A Section VI-1 & VI-2: きょうしつに つくえが (いくつ) ありますか。…10あります。 / マレーシアから にほんまで ひこうきで (___) かかりますか。",
+    "your_answer_or_note": "Wrote both どのくらい and なんじかん for VI-2; annotated 10 with (とう) for VI-1",
+    "correct_answer": "どのくらい / なんじかん かかりますか (and 10 = とお for いくつ)",
+    "explanation_en": "Both どのくらい and なんじかん are valid when asking how many hours a flight takes. Also remember the native counter reading for 10 when answering いくつ is とお.",
+    "explanation_zh": "询问飞行耗时可用「どのくらい」也可用「なんじかん」。另外回答「いくつ」时，10的训读量词读作「とお」。",
+    "tags": [
+      "L11",
+      "interrogative",
+      "counter",
+      "どのくらい"
+    ],
+    "source_file": "Beginner/Homework 2/Answer"
+  },
+  {
+    "id": "mk-028",
+    "lesson": 13,
+    "category": "handwritten_note",
+    "prompt_or_context": "しゅくだい 9 Q3-3: かのじょの たんじょうびに すてきな プレゼントを ___。",
+    "your_answer_or_note": "あげたいです / かいたいです",
+    "correct_answer": "あげたいです / かいたいです",
+    "explanation_en": "Both あげたいです (want to give) and かいたいです (want to buy) are natural teacher-accepted answers for getting a birthday present for one's girlfriend.",
+    "explanation_zh": "给女朋友的生日礼物，填「あげたいです」（想送）或「かいたいです」（想买）都是自然且正确的答案。",
+    "tags": [
+      "L13",
+      "V-たいです",
+      "alternatives"
+    ],
+    "source_file": "Beginner/Homework 2/Answer"
+  },
+  {
+    "id": "mk-029",
+    "lesson": 21,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "病気[びょうき]の 友達[ともだち]に 何[なん]と 言[い]いますか。 (HW 7/8, Section 6-2)",
+    "your_answer_or_note": "早く元気になります。 (crossed out on the worksheet)",
+    "correct_answer": "お大事[だいじ]に と 言[い]います。 (annotated [L17] below the line)",
+    "explanation_en": "When asked what set phrase to say to a sick friend using 何と言いますか, quote the fixed greeting 「お大事に」 directly with と言います rather than writing a plain statement like 早く元気になります ('will get well soon').",
+    "explanation_zh": "用「何と言いますか」询问对生病的朋友说什么寒暄语时，应直接引用固定表达「お大事に（请多保重）」并接「と言います」，而不是写成陈述句「早く元気になります」。",
+    "tags": [
+      "to-iimasu",
+      "set-phrase",
+      "direct-quote"
+    ],
+    "source_file": "Beginner/Homework 3/Answer"
+  },
+  {
+    "id": "mk-030",
+    "lesson": 18,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "1) 日曜日[にちようび]も 早[はや]く 起[お]きなければ なりませんか。 / 2) 毎日[まいにち] 宿題[しゅくだい]を しなければ なりませんか。 (HW 2, Section 4)",
+    "your_answer_or_note": "いいえ、早く起きなくてもいいです。 / いいえ、しなくてもいいです。 (later inserted 日曜日は and 毎日 with carets ^ / v)",
+    "correct_answer": "いいえ、日曜日[にちようび]は 早[はや]く 起[お]きなくても いいです。 / いいえ、毎日[まいにち] しなくても いいです。",
+    "explanation_en": "When answering a ～も ('also on Sundays?') or frequency (毎日) obligation question negatively, restate the contrasted topic with は (日曜日は) or the frequency word (毎日) so the scope of ～なくてもいいです is clear.",
+    "explanation_zh": "否定回答带「～も（星期天也……吗？）」或频率词「毎日」的义务提问时，需补出对比主题「日曜日は」或「毎日」，使「～なくてもいいです」的范围更明确。",
+    "tags": [
+      "nakutemo-ii",
+      "contrastive-wa",
+      "E2-review"
+    ],
+    "source_file": "Beginner/Homework 3/Answer"
+  },
+  {
+    "id": "mk-031",
+    "lesson": 18,
+    "category": "handwritten_note",
+    "prompt_or_context": "来週[らいしゅう] 中国[ちゅうごく]（へ）出張[しゅっちょう]します。 / 松本[まつもと]さんの うち（へ）お土産[みやげ]を 持[も]って 行[い]きましょう。 (HW 1, Section 2-2 & 2-5)",
+    "your_answer_or_note": "に not wrong",
+    "correct_answer": "へ (に is also acceptable)",
+    "explanation_en": "With movement/destination verbs such as 出張します and 持って行きます, both へ (direction) and に (destination) are grammatically correct.",
+    "explanation_zh": "在「出張します」「持って行きます」等移动动词前，表示目的地时「へ」和「に」均可使用。",
+    "tags": [
+      "particle",
+      "he-vs-ni",
+      "E2-review"
+    ],
+    "source_file": "Beginner/Homework 3/Answer"
+  },
+  {
+    "id": "mk-032",
+    "lesson": 18,
+    "category": "handwritten_note",
+    "prompt_or_context": "ちょっと のど（が）痛[いた]いです。 (HW 1, Section 2-4)",
+    "your_answer_or_note": "状况说明时用\"が\"",
+    "correct_answer": "が",
+    "explanation_en": "When describing a physical symptom or situational state (such as a sore throat), mark the body part with が rather than は or を.",
+    "explanation_zh": "描述身体症状或客观状况时，身体部位后用助词「が」，不用「は」或「を」。",
+    "tags": [
+      "particle",
+      "ga-state",
+      "E2-review"
+    ],
+    "source_file": "Beginner/Homework 3/Answer"
+  },
+  {
+    "id": "mk-033",
+    "lesson": 18,
+    "category": "handwritten_note",
+    "prompt_or_context": "(なかなか) 漢字[かんじ]を 覚[おぼ]える ことが でき(ません)。 (HW 3, Section 3-2)",
+    "your_answer_or_note": "not easily (arrow to なかなか) / I can't rmb ... easily",
+    "correct_answer": "なかなか ～ ません (なかなか 漢字を 覚える ことが できません。)",
+    "explanation_en": "なかなか must be paired with a negative verb (～ません / ～ない) to express 'not easily' (e.g., I cannot easily memorize kanji).",
+    "explanation_zh": "副词「なかなか」必须与否定形「～ません／～ない」呼应使用，表示「不容易……／怎么也不……」。",
+    "tags": [
+      "nakanaka",
+      "negative-collocation",
+      "koto-ga-dekiru"
+    ],
+    "source_file": "Beginner/Homework 3/Answer"
+  },
+  {
+    "id": "mk-034",
+    "lesson": 21,
+    "category": "handwritten_note",
+    "prompt_or_context": "ここは 物価[ぶっか]が（そんなに）高[たか]くないです。 (HW 7/8, Section 5-3)",
+    "your_answer_or_note": "not so (written in right margin)",
+    "correct_answer": "そんなに (そんなに ～ ない)",
+    "explanation_en": "そんなに collocates with a negative adjective or verb (高くないです) to mean 'not so / not that (expensive)', unlike とても (used with affirmatives) or なかなか (used for 'not easily').",
+    "explanation_zh": "「そんなに」搭配否定形（高くないです）表示「没那么（贵）」，注意与肯定句用的「とても」及表示“不容易”的「なかなか」区分。",
+    "tags": [
+      "sonnani",
+      "adverb",
+      "negative-collocation"
+    ],
+    "source_file": "Beginner/Homework 3/Answer"
+  },
+  {
+    "id": "mk-035",
+    "lesson": 20,
+    "category": "starred_trap",
+    "prompt_or_context": "Irregular reading of 来[き]ます in negative & plain forms: 持[も]って来[き]ます → 持[も]ってこなければなりません (HW 2) and 来[き]ませんでした → 来[こ]なかった (HW 6)",
+    "your_answer_or_note": "Explicitly wrote きて(来) / こない(来) in HW 1, 持ってこ in HW 2, and furigana こ on 来なかった in HW 6",
+    "correct_answer": "来[こ]ない / 来[こ]なかった / 持[も]ってこなければなりません",
+    "explanation_en": "The irregular Group 3 verb 来ます changes the reading of 来 across forms: き (来ます・来て), く (来る), and こ (来ない・来なかった・来なければなりません).",
+    "explanation_zh": "三类不规则动词「来ます」的汉字「来」随活用改变读音：き（来ます・来て）、く（来る）、こ（来ない・来なかった・来なければなりません）。",
+    "tags": [
+      "irregular-verb",
+      "kuru-reading",
+      "plain-form"
+    ],
+    "source_file": "Beginner/Homework 3/Answer"
+  },
+  {
+    "id": "mk-036",
+    "lesson": 21,
+    "category": "handwritten_note",
+    "prompt_or_context": "宿題 9 (1-8): 日本について [ どうと ・ どう ] 思いますか。",
+    "your_answer_or_note": "Handwritten margin note: 'NO NEED と' (circled どう)",
+    "correct_answer": "どう (日本について どう 思いますか。)",
+    "explanation_en": "Unlike clauses with と思います, the interrogative adverb どう never takes the quotation particle と before 思いますか.",
+    "explanation_zh": "虽然陈述句用「～と思います」，但疑问副词「どう」后面绝对不能加「と」，直接说「どう思いますか」。",
+    "tags": [
+      "L21",
+      "どう思いますか",
+      "no_to"
+    ],
+    "source_file": "Beginner/Homework 3/Answer"
+  },
+  {
+    "id": "mk-037",
+    "lesson": 21,
+    "category": "starred_trap",
+    "prompt_or_context": "宿題 9 (1-9): 東京 [ に ・ で ] テニスの 試合が あります。",
+    "your_answer_or_note": "Circled question number '9)' to flag the particle trap with あります",
+    "correct_answer": "で (東京で テニスの 試合が あります。)",
+    "explanation_en": "Students often default to に whenever they see あります, but when あります means 'an event is held' (試合, コンサート, 会議), the location particle is で.",
+    "explanation_zh": "看到「あります」容易惯性选「に」，但表示比赛、会议等活动举办时，地点助词必须用「で」。",
+    "tags": [
+      "L21",
+      "particle_de",
+      "event_arimasu"
+    ],
+    "source_file": "Beginner/Homework 3/Answer"
+  },
+  {
+    "id": "mk-038",
+    "lesson": 21,
+    "category": "starred_trap",
+    "prompt_or_context": "宿題 9 (2-3 & 2-6): きのう マリアさんに 会ったでしょう？ / パスポートを 持って 来たでしょう？",
+    "your_answer_or_note": "Circled question numbers '3)' and '6)' (past-tense ～たでしょう？ with negative past answers)",
+    "correct_answer": "いいえ、会いませんでした。 / いいえ、持って きませんでした。",
+    "explanation_en": "When disagreeing with a past-tense confirmation question (～たでしょう？), match the past tense in the negative polite reply (～ませんでした).",
+    "explanation_zh": "否定回答过去时的确认疑问句「～たでしょう？」时，要注意保持过去时态，用「いいえ、～ませんでした」。",
+    "tags": [
+      "L21",
+      "でしょう",
+      "past_negative"
+    ],
+    "source_file": "Beginner/Homework 3/Answer"
+  },
+  {
+    "id": "mk-039",
+    "lesson": 22,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "Section 4 (4-4): A: カリナさんは [どの 人] ですか。 B: ___ (describing Karina painting a picture)",
+    "your_answer_or_note": "えをかいて人です。 (omitted いる before 人; also in 4-3 wrote [どの 人] instead of [だれ] when B answered with a name シュミットさんです)",
+    "correct_answer": "えをかいている人です。 (and in 4-3: [だれ] ですか。)",
+    "explanation_en": "A te-form alone (かいて) cannot directly modify a noun; you must keep いる in ～ている人. Also use だれ when asking for a person's name and どの人 when asking to identify which person.",
+    "explanation_zh": "动词て形不能直接修饰名词，必须保留「いる」构成「かいている人」。此外，回答是人名时问句应用「だれ」而非「どの人」。",
+    "tags": [
+      "L22",
+      "noun_modification",
+      "ている",
+      "だれ_vs_どの人"
+    ],
+    "source_file": "Beginner/Homework 3/Answer"
+  },
+  {
+    "id": "mk-040",
+    "lesson": 24,
+    "category": "handwritten_note",
+    "prompt_or_context": "宿題 13 (1-例): 図書館で 借りた 本は もう [ 全部 ・ 全部で ・ みんなで ] 返しました。",
+    "your_answer_or_note": "Handwritten glosses above choices: 'all' above 全部, 'in total' above 全部で",
+    "correct_answer": "全部",
+    "explanation_en": "Distinguish 全部 ('all' — returning all the books) from 全部で ('in total' — summing a number or price, e.g. 全部で 5冊です).",
+    "explanation_zh": "区分「全部」（所有、全部，如把书全部还了）和「全部で」（总共、合计，后接数量或金额）。",
+    "tags": [
+      "L24",
+      "全部_vs_全部で",
+      "vocab_nuance"
+    ],
+    "source_file": "Beginner/Homework 3/Answer"
+  },
+  {
+    "id": "mk-041",
+    "lesson": 24,
+    "category": "handwritten_note",
+    "prompt_or_context": "Section 4 (4-1): 子どもの とき、誕生日に 何を 買って もらいましたか。",
+    "your_answer_or_note": "Caret self-correction: おかしを ^買って もらいました。 (originally wrote おかしをもらいました and inserted 買って above)",
+    "correct_answer": "おかしを 買って もらいました。",
+    "explanation_en": "When answering a ～てもらいました question, keep the V-て verb (買ってもらいました) rather than collapsing it to just もらいました.",
+    "explanation_zh": "回答「～てもらいましたか」的问句时，应保留前面的动词て形（買ってもらいました），不要漏掉动作只写「もらいました」。",
+    "tags": [
+      "L24",
+      "てもらいます",
+      "self_correction"
+    ],
+    "source_file": "Beginner/Homework 3/Answer"
+  },
+  {
+    "id": "mk-042",
+    "lesson": 19,
+    "category": "starred_trap",
+    "prompt_or_context": "Review Sheet IV & V: 体の 調子が (いいです) なりました / 友達に お金を (かします/かります) もらいました / VI-1 (☆) 日本の アニメに ついて どう 思いますか。",
+    "your_answer_or_note": "Starred ☆ next to VI-1; also wrote れんしゅしたり (missing う in れんしゅう) in VI-4, and correctly handled irregular よく なりました (IV) and かして もらいました (V-4)",
+    "correct_answer": "よく なりました / かして もらいました / れんしゅうしたり",
+    "explanation_en": "Three review traps on this sheet: (1) いい becomes よく before なります; (2) with もらいました you receive the favor of lending (貸してもらいました, not 借りてもらいました); (3) 練習 has a long vowel れんしゅう.",
+    "explanation_zh": "本页复习卷的三个易错点：（1）「いい」接「なります」要变为「よく」；（2）搭配「もらいました」时要用「貸してもらいました」（请对方借给自己），不能用「借りる」；（3）「練習」读作长音「れんしゅう」。",
+    "tags": [
+      "L19",
+      "L24",
+      "irregular_ii",
+      "貸してもらう",
+      "long_vowel"
+    ],
+    "source_file": "Beginner/Homework 3/Answer"
+  },
+  {
+    "id": "mk-043",
+    "lesson": 26,
+    "category": "starred_trap",
+    "prompt_or_context": "宿題 1 (2.1): *1) 何を（　　）んですか。…先生に借りた本を読んでいるんです。",
+    "your_answer_or_note": "して (starred * in margin; omitted いる)",
+    "correct_answer": "している",
+    "explanation_en": "When converting V-ています (しています) to plain form before んです, you must use V-ている (している), not the bare て-form (して).",
+    "explanation_zh": "「V-ています」接「んです」时必须变为普通形「V-ている」（している），不能只写て形「して」。",
+    "tags": [
+      "L26",
+      "んです",
+      "ている",
+      "starred_trap"
+    ],
+    "source_file": "Intermediate/Homework 1/Answer"
+  },
+  {
+    "id": "mk-044",
+    "lesson": 26,
+    "category": "starred_trap",
+    "prompt_or_context": "宿題 1 (1.5): *5) ごみは 駐車場（　）横（　）ごみ置き場（　）出してください。",
+    "your_answer_or_note": "Starred * in margin: 駐車場（の）横（の）ごみ置き場（に）",
+    "correct_answer": "の / の / に",
+    "explanation_en": "Use の to chain location nouns (駐車場の横のごみ置き場) and に (not で) with 出します to mark the drop-off destination.",
+    "explanation_zh": "连续修饰地点名词用「の」（駐車場の横のごみ置き場），「出します」的投放目的地用「に」而不是「で」。",
+    "tags": [
+      "L26",
+      "particle",
+      "出します",
+      "starred_trap"
+    ],
+    "source_file": "Intermediate/Homework 1/Answer"
+  },
+  {
+    "id": "mk-045",
+    "lesson": 27,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "宿題 3 (2.2): 早く 漢字を 覚えたいですが、なかなか（　　）。",
+    "your_answer_or_note": "じょうずに なれません (crossed out and replaced with 覚えられません)",
+    "correct_answer": "覚えられません",
+    "explanation_en": "Match the verb in the first clause (覚えたい -> 覚えられません, Group 2 potential negative) instead of switching to じょうずになれません.",
+    "explanation_zh": "前后动词应保持呼应，前句是「覚えたい」，后句应用第2类动词「覚えます」的可能否定形「覚えられません」，而不是「じょうずになれません」。",
+    "tags": [
+      "L27",
+      "potential_form",
+      "self_correction"
+    ],
+    "source_file": "Intermediate/Homework 1/Answer"
+  },
+  {
+    "id": "mk-046",
+    "lesson": 27,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "宿題 3 (3.6): タワポンさんは 泳ぐことができないと 言いました。（可能形で書き換え）",
+    "your_answer_or_note": "泳げませんと言いました。",
+    "correct_answer": "泳げないと言いました。",
+    "explanation_en": "In indirect speech before と言いました, the quoted verb must be in the plain form (泳げない), not the polite negative form (泳げません).",
+    "explanation_zh": "间接引语接「と言いました」前必须使用普通形（泳げない），不能使用礼貌否定形（泳げません）。",
+    "tags": [
+      "L27",
+      "potential_form",
+      "plain_form",
+      "と言いました"
+    ],
+    "source_file": "Intermediate/Homework 1/Answer"
+  },
+  {
+    "id": "mk-047",
+    "lesson": 27,
+    "category": "handwritten_note",
+    "prompt_or_context": "宿題 4 (1.4): すみませんが、もう少し 大きい 声（で）話して いただけませんか。",
+    "your_answer_or_note": "Margin note: 「大声一点 / 小声一点 } 用で」",
+    "correct_answer": "大きい声で",
+    "explanation_en": "Handwritten reminder: expressions for speaking volume/manner like 大きい声 (louder) and 小さい声 (quieter) take the particle で.",
+    "explanation_zh": "手写笔记提醒：表示“大声一点／小声一点”等说话方式或音量时，助词用「で」（大きい声で／小さい声で）。",
+    "tags": [
+      "L27",
+      "particle",
+      "manner_de",
+      "handwritten_note"
+    ],
+    "source_file": "Intermediate/Homework 1/Answer"
+  },
+  {
+    "id": "mk-048",
+    "lesson": 27,
+    "category": "handwritten_note",
+    "prompt_or_context": "宿題 4 (1.5): 時計の 修理（は）いつ できますか。…3日後（に）できます。",
+    "your_answer_or_note": "Margin notes: 「不是が，因为时间比较重要」 & 「有number，用に」",
+    "correct_answer": "は / に",
+    "explanation_en": "Use は instead of が with できます when the focus of the question is on the time (いつ), and use に after specific numbered time expressions like 3日後.",
+    "explanation_zh": "手写笔记重点：虽然「できます」常用「が」，但因为此处询问重点是时间（いつ），所以用「は」；「3日後」带具体数字，时间点用「に」。",
+    "tags": [
+      "L27",
+      "particle",
+      "topic_wa",
+      "time_ni",
+      "handwritten_note"
+    ],
+    "source_file": "Intermediate/Homework 1/Answer"
+  },
+  {
+    "id": "mk-049",
+    "lesson": 28,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "宿題 5 (1.3): 彼女は 銀行で（　　）ながら 小説を 書きました。",
+    "your_answer_or_note": "待ち",
+    "correct_answer": "働き",
+    "explanation_en": "In this Lesson 28 context, ながら describes two long-term concurrent activities ('working at a bank while writing a novel' -> 働きながら), rather than 'while waiting' (待ちながら).",
+    "explanation_zh": "第28课此处表达长期同时进行的两个行为（一边在银行工作一边写小说），应填「働き」（働きながら），而非「待ち」。",
+    "tags": [
+      "L28",
+      "ながら",
+      "vocabulary_context"
+    ],
+    "source_file": "Intermediate/Homework 1/Answer"
+  },
+  {
+    "id": "mk-050",
+    "lesson": 30,
+    "category": "handwritten_note",
+    "prompt_or_context": "宿題10 Section 1-3: 予定表[よていひょう]（に）来月[らいげつ]の予定[よてい]（を）書[か]いて[おきます]。",
+    "your_answer_or_note": "Boxed「おきます」and wrote margin note: '...おきます — use を'",
+    "correct_answer": "予定（を）書いておきます",
+    "explanation_en": "Key particle contrast in Lesson 30: ～ておきます keeps the transitive direct-object particle を (予定を書いておきます), whereas ～てあります changes the object particle to が (予定が書いてあります).",
+    "explanation_zh": "第30课核心助词对比：「～ておきます」保留他动词宾语助词「を」（予定を書いておきます），而「～てあります」表示结果状态时宾语要改用「が」（予定が書いてあります）。",
+    "tags": [
+      "L30",
+      "particles",
+      "te-oku-vs-te-aru"
+    ],
+    "source_file": "Intermediate/Homework 1/Answer"
+  },
+  {
+    "id": "mk-051",
+    "lesson": 30,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "宿題10 Section 2-3: 飲[の]み物[もの]はパーティーの時間[じかん]まで冷蔵庫[れいぞうこ]に（　　）おきます。",
+    "your_answer_or_note": "Initially wrote「おいて」, crossed it out, and corrected to「いれて」",
+    "correct_answer": "入れて（いれて）",
+    "explanation_en": "Use 入れる (入れておきます) for putting items inside an enclosed space like a refrigerator, rather than 置く (置いておきます), which is for placing things on a surface like a table.",
+    "explanation_zh": "把东西放进冰箱等封闭空间内部应使用「入れる（入れておきます）」，而不是用于放在平面上的「置く（置いておきます）」。",
+    "tags": [
+      "L30",
+      "verb-choice",
+      "te-oku"
+    ],
+    "source_file": "Intermediate/Homework 1/Answer"
+  },
+  {
+    "id": "mk-052",
+    "lesson": 30,
+    "category": "handwritten_note",
+    "prompt_or_context": "宿題10 Section 3-6: あそこに止[と]まって（いる）車[くるま]、だれか乗[の]って（います）か。",
+    "your_answer_or_note": "Drew an arrow from「止まっている」to handwritten note: 'とめて [ある]'",
+    "correct_answer": "止まっている (intransitive) vs 止めてある (transitive)",
+    "explanation_en": "Intransitive 止まる takes ～ている (止まっている, 'is stopped/parked'), while transitive 止める takes ～てある (止めてある, 'has been parked there by someone'). Don't mix the pair!",
+    "explanation_zh": "自动词「止まる」接「～ている」（止まっている，表示停着的状态），他动词「止める」接「～てある」（止めてある，表示被人停在那里），切勿混用。",
+    "tags": [
+      "L30",
+      "transitive-intransitive",
+      "te-iru-vs-te-aru"
+    ],
+    "source_file": "Intermediate/Homework 1/Answer"
+  },
+  {
+    "id": "mk-053",
+    "lesson": 32,
+    "category": "starred_trap",
+    "prompt_or_context": "宿題13/14 Section 3-4 (☆): 外国旅行[がいこくりょこう]のとき、お金[かね]は現金[げんきん]（　　）持[も]って行[い]かないほうがいいですよ。",
+    "your_answer_or_note": "Marked with ☆ in the left margin as a particle trap",
+    "correct_answer": "で",
+    "explanation_en": "Use で to specify the form or medium of payment/money ('in cash'): 現金で持って行く. Learners often mistakenly pick を or に here.",
+    "explanation_zh": "表示携带或支付的货币形式（“以现金方式”）要用助词「で」（現金で持って行く），容易误选「を」或「に」。",
+    "tags": [
+      "L32",
+      "particles",
+      "starred-trap"
+    ],
+    "source_file": "Intermediate/Homework 1/Answer"
+  },
+  {
+    "id": "mk-054",
+    "lesson": 33,
+    "category": "starred_trap",
+    "prompt_or_context": "宿題15 Section 2-3 (☆): スキー（に）行[い]ったら、けが（　　）注意[ちゅうい]してください。",
+    "your_answer_or_note": "Marked with ☆ in the left margin as a particle trap",
+    "correct_answer": "に",
+    "explanation_en": "注意します ('watch out for / be careful of') requires に, not を: けがに注意してください.",
+    "explanation_zh": "「注意します（小心、注意）」前面固定接助词「に」而非「を」，即「けがに注意してください」。",
+    "tags": [
+      "L33",
+      "particles",
+      "starred-trap"
+    ],
+    "source_file": "Intermediate/Homework 1/Answer"
+  },
+  {
+    "id": "mk-055",
+    "lesson": 33,
+    "category": "handwritten_note",
+    "prompt_or_context": "宿題16 Section 1-5 & 1-7: Ticket gate X sign &「BERHENTI」",
+    "your_answer_or_note": "Wrote「[ここから] はいれるな / 入ってはいけない」on 1-5, and annotated「止まれ（自動詞）」on 1-7",
+    "correct_answer": "入るな / 入ってはいけない (1-5); 止まれ from intransitive 止まる (1-7)",
+    "explanation_en": "Watch out for two traps in Lesson 33: (1) The prohibitive form attaches な to the plain dictionary form (入るな), NOT the potential form (はいれるな is incorrect). (2) 止まれ is the imperative of intransitive 止まる ('Stop!'), not transitive 止める (止めろ).",
+    "explanation_zh": "第33课两个易错点：(1) 禁止形由辞书形加「な」构成，应为「入るな」，不能用可能形「はいれるな」；(2)「止まれ」是自动词「止まる」的命令形（停下），而非他动词「止める（止めろ）」。",
+    "tags": [
+      "L33",
+      "prohibitive",
+      "imperative",
+      "transitive-intransitive"
+    ],
+    "source_file": "Intermediate/Homework 1/Answer"
+  },
+  {
+    "id": "mk-056",
+    "lesson": 29,
+    "category": "starred_trap",
+    "prompt_or_context": "Review Sheet p.3 Section V-2 (☆): （ドア、かぜ、忘[わす]れもの）をしました。",
+    "your_answer_or_note": "Marked with ☆ in the left margin as a verb-noun collocation trap",
+    "correct_answer": "忘れもの（忘れものをしました）",
+    "explanation_en": "忘れ物 takes します (忘れ物をしました = left something behind). The trap option かぜ (a cold) takes ひきます (かぜをひきました), not します.",
+    "explanation_zh": "「忘れ物」搭配动词「します」（忘れ物をしました，落了东西）；陷阱选项「かぜ（感冒）」要搭配「ひきます」，不能用「します」。",
+    "tags": [
+      "L29",
+      "collocation",
+      "starred-trap"
+    ],
+    "source_file": "Intermediate/Homework 1/Answer"
+  },
+  {
+    "id": "mk-057",
+    "lesson": 34,
+    "category": "handwritten_note",
+    "prompt_or_context": "宿題1 #4 例：友達と［話しながら・話して・話すと］歩きました。 vs 1) あそこに［座りながら・座って・座ると］お弁当を食べましょう。 / 3) いつも眼鏡を［かけながら・かけて・かけたら］新聞を読みます。",
+    "your_answer_or_note": "不是shùn间, so use ながら",
+    "correct_answer": "継続動作 → V-ながら（話しながら・電話をかけながら） vs 瞬間動作の結果状態 → V-て（座って・眼鏡をかけて）",
+    "explanation_en": "Key L34 rule noted in the top margin: use 「V1-ながら V2」 when V1 is a continuous (non-instantaneous) action happening simultaneously (e.g., talking, calling on the phone). Use 「V1-て V2」 when V1 is an instantaneous action whose resulting state continues during V2 (e.g., sitting down, wearing glasses).",
+    "explanation_zh": "页眉手写笔记总结的第34课核心区别：V1如果不是瞬间动作而是持续动作（如说话、打电话），同时做V2时用「ながら」；如果V1是瞬间动作且以结果状态伴随V2（如坐下、戴眼镜），则用「V-て」。",
+    "tags": [
+      "L34",
+      "ながら_vs_て",
+      "instantaneous_vs_durative"
+    ],
+    "source_file": "Intermediate/Homework 2/Answer"
+  },
+  {
+    "id": "mk-058",
+    "lesson": 34,
+    "category": "handwritten_note",
+    "prompt_or_context": "宿題1 #3-6) 結婚式のあとで、すぐ旅行に行きます。",
+    "your_answer_or_note": "= ハネムーン honeymoon",
+    "correct_answer": "結婚式のあとで（名詞＋の＋あとで）",
+    "explanation_en": "Handwritten vocabulary note linking 「結婚式のあとで、すぐ旅行に行きます」 to ハネムーン (honeymoon), reinforcing that nouns connect to あとで with の (Nのあとで) while verbs use V-たあとで.",
+    "explanation_zh": "手写词汇联想笔记：把「結婚式のあとで、すぐ旅行に行きます」记为「ハネムーン（蜜月）」，同时巩固名词接「あとで」需加「の」（Nのあとで），动词用「V-たあとで」。",
+    "tags": [
+      "L34",
+      "あとで",
+      "vocab_note"
+    ],
+    "source_file": "Intermediate/Homework 2/Answer"
+  },
+  {
+    "id": "mk-059",
+    "lesson": 35,
+    "category": "starred_trap",
+    "prompt_or_context": "宿題4 #1-6) ☆ この雑誌、（　　）、捨てますよ。［要りません］",
+    "your_answer_or_note": "☆ 要れなければ",
+    "correct_answer": "要らなければ",
+    "explanation_en": "Starred conjugation trap! 「要る（いります, to need）」 is a Group 1 (godan) verb, NOT Group 2, so its negative conditional is 「要らなければ」 (from 要らない), not 「要れなければ」 (which confuses it with Group 2 入れる or the affirmative ba-form 要れば).",
+    "explanation_zh": "标星（☆）易错陷阱！「要る（いります，需要）」是一类（五段）动词而非二类动词，否定形为「要らない」，因此否定假定形是「要らなければ」，切勿误写成「要れなければ」。",
+    "tags": [
+      "L35",
+      "なければ",
+      "group1_trap",
+      "要る"
+    ],
+    "source_file": "Intermediate/Homework 2/Answer"
+  },
+  {
+    "id": "mk-060",
+    "lesson": 35,
+    "category": "starred_trap",
+    "prompt_or_context": "宿題4 #1-2) ☆ 許可を（　　）、ここには入れません。［もらいません］",
+    "your_answer_or_note": "☆ もらわなければ",
+    "correct_answer": "もらわなければ",
+    "explanation_en": "Starred conjugation trap for Group 1 verbs ending in う (もらいます → もらわない → もらわなければ). Remember the nai-form takes わ (not あ) before replacing い with ければ.",
+    "explanation_zh": "标星（☆）活用重点：「もらいます」这类以「う」结尾的一类动词，变ない形时要先变为「わ」（もらわない），再去「い」加「ければ」构成「もらわなければ」。",
+    "tags": [
+      "L35",
+      "なければ",
+      "u_to_wa_conjugation"
+    ],
+    "source_file": "Intermediate/Homework 2/Answer"
+  },
+  {
+    "id": "mk-061",
+    "lesson": 35,
+    "category": "handwritten_note",
+    "prompt_or_context": "宿題4 #1 例2：簡単な料理なら、作れます。",
+    "your_answer_or_note": "ONLY!! だけ",
+    "correct_answer": "簡単な料理なら（＝簡単な料理だけなら）、作れます。",
+    "explanation_en": "Handwritten margin note highlighting the limiting nuance of 「N + なら」 here: 'If it's ONLY simple dishes (at least simple ones), I can make them.'",
+    "explanation_zh": "页边手写笔记强调「簡単な料理なら」在此处的限定语气：“如果只是简单的菜（だけ）的话，我会做。”",
+    "tags": [
+      "L35",
+      "なら",
+      "nuance"
+    ],
+    "source_file": "Intermediate/Homework 2/Answer"
+  },
+  {
+    "id": "mk-062",
+    "lesson": 35,
+    "category": "handwritten_note",
+    "prompt_or_context": "宿題4 #2-3) < お葬式に行きます ・ どんな服を着て行きますか >",
+    "your_answer_or_note": "（お葬式に）行きたいんですが、どんな服をきて行けばいいですか。",
+    "correct_answer": "お葬式に行くんですが、どんな服を着て行けばいいですか。",
+    "explanation_en": "Watch out for accidentally carrying over 「～たいんですが」 from the previous question (受けたいです). For attending a funeral (お葬式に行きます), use plain form 「行くんですが」 ('I'm going to a funeral...') rather than 「行きたいんですが」 ('I want to go to a funeral...').",
+    "explanation_zh": "注意不要受上一题「受けたいです」的惯性影响而误用「～たいんですが」。原题是「お葬式に行きます（要去参加葬礼）」，应改为「行くんですが」，而非表示“想去”的「行きたいんですが」。",
+    "tags": [
+      "L35",
+      "んですか",
+      "ばいいですか",
+      "context_slip"
+    ],
+    "source_file": "Intermediate/Homework 2/Answer"
+  },
+  {
+    "id": "mk-063",
+    "lesson": 39,
+    "category": "handwritten_note",
+    "prompt_or_context": "宿題 12 (Q1-3): 現金が（足りませんでした）足りなかったので、カードで払いました。",
+    "your_answer_or_note": "Handwritten note 'Ⅱ group' written above 足りませんでした",
+    "correct_answer": "足りなかった (Group II / ichidan verb 足りる)",
+    "explanation_en": "足りる (to be enough) looks like it could be Group I, which tempts learners to write 足らなかった. Your handwritten 'Ⅱ group' note reminds you it is a Group II (ichidan) verb, so the plain past negative before ので is 足りなかった.",
+    "explanation_zh": "「足りる（足够）」容易被误认为一类动词而写成「足らなかった」。你在上方手写标注了「Ⅱ group」，提醒它是二类动词（一段动词），接「ので」前的普通体过去否定应为「足りなかった」。",
+    "tags": [
+      "L39",
+      "verb_group_ii",
+      "足りる",
+      "ので"
+    ],
+    "source_file": "Intermediate/Homework 2/Answer"
+  },
+  {
+    "id": "mk-064",
+    "lesson": 40,
+    "category": "starred_trap",
+    "prompt_or_context": "宿題 13 (Q2-5): 電話番号は（まちがいが）ありませんか。…（　　）、確かめます。",
+    "your_answer_or_note": "Starred ☆, circled (まちがいが), with arrow note '→ don't omit'",
+    "correct_answer": "まちがいがないかどうか",
+    "explanation_en": "Unlike other items in the same exercise where the topic/subject can be omitted (e.g., 必要かどうか), here omitting まちがいが leaves only ないかどうか, which is incomplete. Keep まちがいが and convert ありませんか to plain negative ない before かどうか.",
+    "explanation_zh": "同题其他小题可以省略主语（如「必要かどうか」），但此题如果省略「まちがいが」只剩「ないかどうか」语义不完整。你的☆星标和「don't omit」笔记提醒保留「まちがいが」，并将「ありませんか」改为普通体否定「ないかどうか」。",
+    "tags": [
+      "L40",
+      "かどうか",
+      "omission_trap",
+      "starred_trap"
+    ],
+    "source_file": "Intermediate/Homework 2/Answer"
+  },
+  {
+    "id": "mk-065",
+    "lesson": 35,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "Review VI (Q2): 友達が病気になってしまいました。何をしてあげればいいと思いますか。",
+    "your_answer_or_note": "お見舞いをかってあげればいいと思います。(marked with × in margin)",
+    "correct_answer": "病院へ連れて行ってあげればいいと思います。 / くすりを買ってあげればいいと思います。",
+    "explanation_en": "お見舞い refers to visiting a sick person (お見舞いに行く) or a get-well gift brought on a visit, not something you simply say 'お見舞いを買う' for. The corrected alternatives written at the bottom use natural actions: taking them to the hospital or buying medicine for them.",
+    "explanation_zh": "「お見舞い」指探望病人（お見舞いに行く）或探病慰问，一般不直接说「お見舞いを買う」。该句在左侧被打×，底部订正为更自然的表达：「病院へ連れて行ってあげればいいと思います」或「くすりを買ってあげればいいと思います」。",
+    "tags": [
+      "L35",
+      "L41",
+      "collocation",
+      "お見舞い",
+      "ばいい"
+    ],
+    "source_file": "Intermediate/Homework 2/Answer"
+  },
+  {
+    "id": "mk-066",
+    "lesson": 36,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "Review VI (Q4): 昔はケータイがありませんでしたが、今はケータイがあります。何ができるようになりましたか。",
+    "your_answer_or_note": "どこでもかぞくやともだちなどとれんらくできるようになりました。(inserted が above the line between れんらく and できる)",
+    "correct_answer": "どこでもかぞくやともだちなどとれんらくができるようになりました。",
+    "explanation_en": "When using a noun + できるようになる (potential state change), mark the noun with が (れんらくができるようになりました), or use the suru-verb potential form (れんらくできるようになりました without missing a particle if treated as a compound, though the teacher inserted が to match Nができるようになりました). (Real-World Nuance: In everyday Japanese, 連絡できるようになりました without が is also completely natural as a single する-verb potential.)",
+    "explanation_zh": "在「名词＋ができるようになりました」句型中，需要补上助词「が」（れんらくができるようになりました），卷面上在「れんらく」和「できる」之间补写插入了「が」。（实用补充：日常日语中不加「が」直接说「連絡できるようになりました」也非常自然。）",
+    "tags": [
+      "L36",
+      "ようになる",
+      "particles",
+      "が"
+    ],
+    "source_file": "Intermediate/Homework 2/Answer"
+  },
+  {
+    "id": "mk-067",
+    "lesson": 41,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "Review V (Q7): 先週先生が（　　）JLPTの本をなくしてしまいました。",
+    "your_answer_or_note": "かしてくださって",
+    "correct_answer": "かしてくださった",
+    "explanation_en": "When a verb clause modifies a noun directly (JLPTの本), it must be in the plain form (here, plain past かしてくださった), NOT the て-form (かしてくださって).",
+    "explanation_zh": "动词短语直接修饰名词（JLPTの本）时，必须使用普通体（此处为过去普通体「かしてくださった」），不能使用て形「かしてくださって」。",
+    "tags": [
+      "L41",
+      "noun_modification",
+      "てくださる",
+      "conjugation"
+    ],
+    "source_file": "Intermediate/Homework 2/Answer"
+  },
+  {
+    "id": "mk-068",
+    "lesson": 39,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "宿題 11 (Q1-3): 質問（　）答えられなくて、恥ずかしかったです。",
+    "your_answer_or_note": "質問（を）答えられなくて、恥ずかしかったです。",
+    "correct_answer": "質問（に）答えられなくて、恥ずかしかったです。",
+    "explanation_en": "The verb 答える (to answer a question) takes the particle に for the question being answered (質問に答える), not を.",
+    "explanation_zh": "动词「答える（回答问题）」的对象用助词「に」表示（質問に答える），不能用「を」。",
+    "tags": [
+      "L39",
+      "particles",
+      "答える",
+      "に_vs_を"
+    ],
+    "source_file": "Intermediate/Homework 2/Answer"
+  },
+  {
+    "id": "mk-069",
+    "lesson": 37,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "Review IV (Q6): カップラーメンは 色々な国の人（　）(たべます… たべられます)。",
+    "your_answer_or_note": "色々な国の人（が）たべられます",
+    "correct_answer": "色々な国の人（に）たべられています / たべられます",
+    "explanation_en": "In a passive sentence where the object (カップラーメン) is the topic/subject, the agent who eats it (色々な国の人) must be marked with に, not が.",
+    "explanation_zh": "在被动句中，受事（カップラーメン）作主题/主语时，动作的施动者（色々な国の人）应用助词「に」，而不是「が」。",
+    "tags": [
+      "L37",
+      "passive",
+      "particles",
+      "に_vs_が"
+    ],
+    "source_file": "Intermediate/Homework 2/Answer"
+  },
+  {
+    "id": "mk-070",
+    "lesson": 42,
+    "category": "starred_trap",
+    "prompt_or_context": "☆ ⑩ 教師になる（ように・ために）、一生懸命勉強しています。(Worksheet Q10, marked with ☆ and pink highlight on 「なる」)",
+    "your_answer_or_note": "Starred ☆ in margin with 「なる」 highlighted in pink to flag the exception to the usual 「なる → ように」 rule.",
+    "correct_answer": "ために",
+    "explanation_en": "Normally 「なる」 is non-volitional and pairs with 「ように」 (as in Q5 「楽しいパーティーになるように」 and Q11 「元気になるように」). However, 「教師になる」 expresses a deliberate career goal achieved through effort, so it is treated as volitional and takes 「ために」.",
+    "explanation_zh": "「なる」一般作为无意志动词接「ように」（如第5题「楽しいパーティーになるように」、第11题「元気になるように」），但「教師になる」表示通过努力实现的职业目标，带有明确意志，因此例外地接「ために」。",
+    "tags": [
+      "L42",
+      "ために",
+      "ように",
+      "なる",
+      "starred_trap"
+    ],
+    "source_file": "Intermediate/Homework 3/Answer"
+  },
+  {
+    "id": "mk-071",
+    "lesson": 42,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "4-2) どうして日本語を勉強しているんですか。…（　　　）ために、一生懸命勉強しています。",
+    "your_answer_or_note": "Originally wrote 「アニメで話されている日本語をわかる（ように）」 — marked with × and margin note 「无意识」 (non-volitional).",
+    "correct_answer": "日本へ行く（ために、一生懸命勉強しています。）",
+    "explanation_en": "「わかる」 (to understand) is a non-volitional verb (無意志動詞; noted in the margin as 「无意识」) and cannot connect to 「ために」; it requires 「ように」. Because the printed prompt already ends with 「ために」, you must supply a volitional verb such as 「日本へ行く」.",
+    "explanation_zh": "「わかる」是无意志动词（笔记标注「无意识」），不能直接接「ために」，必须接「ように」。因为原题已印好「ために」，所以必须改写为意志动词，如「日本へ行く」。",
+    "tags": [
+      "L42",
+      "ために",
+      "ように",
+      "わかる",
+      "non_volitional_verb"
+    ],
+    "source_file": "Intermediate/Homework 3/Answer"
+  },
+  {
+    "id": "mk-072",
+    "lesson": 45,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "3-6) ＜きのうは日曜日でした・会社へ行かなければなりませんでした＞ → Combine with 「のに」",
+    "your_answer_or_note": "Originally wrote 「日曜日だのに」; then boxed 「でした」 in the prompt and inserted 「^った」 to correct it to 「日曜日だったのに」.",
+    "correct_answer": "日曜日だったのに",
+    "explanation_en": "First, 「だのに」 is ungrammatical in Japanese (present affirmative nouns take 「なのに」). Second, because the prompt specifies 「きのうは日曜日でした」 (past tense), you must use the plain past form 「だった」 before 「のに」: 「日曜日だったのに」.",
+    "explanation_zh": "首先，日语中没有「だのに」这种接续（现在肯定应为「なのに」）；其次，题干是过去时「きのうは日曜日でした」，因此「のに」前必须用普通体过去式「だった」，即「日曜日だったのに」。",
+    "tags": [
+      "L45",
+      "のに",
+      "past_tense_noun",
+      "conjugation_mistake"
+    ],
+    "source_file": "Intermediate/Homework 3/Answer"
+  },
+  {
+    "id": "mk-073",
+    "lesson": 49,
+    "category": "handwritten_note",
+    "prompt_or_context": "ワークシート I — Phone dialogue honorific (尊敬語) conversions for Section Manager Nakamura",
+    "your_answer_or_note": "Pink highlights + handwritten replacements: 「いますか」→「いらっしゃいますか」, 「席を外していますよ」→「外されていますよ」, 「戻りましたよ」→「戻られました / お戻りになりました」.",
+    "correct_answer": "いらっしゃいますか / 外されていますよ / 戻られました（お戻りになりました）",
+    "explanation_en": "When referring to a superior's state or actions in business Japanese, replace plain polite verbs with honorific (尊敬語) forms: special verb 「いらっしゃる」 for 「いる」, passive-style honorific 「～られる」 (「外されています」, 「戻られました」), or 「お + V-ます stem + になる」 (「お戻りになりました」).",
+    "explanation_zh": "在商务会话中提及上司的状态或动作时，需转换为尊敬语：「いる」用特殊尊敬语「いらっしゃる」，一般动词可用「～られる」（「外されています」「戻られました」）或「お＋ます形词干＋になる」（「お戻りになりました」）。",
+    "tags": [
+      "L49",
+      "尊敬語",
+      "keigo",
+      "business_japanese"
+    ],
+    "source_file": "Intermediate/Homework 3/Answer"
+  },
+  {
+    "id": "mk-074",
+    "lesson": 50,
+    "category": "handwritten_note",
+    "prompt_or_context": "ワークシート I — Phone dialogue humble (謙譲語) conversions for Miller's own actions",
+    "your_answer_or_note": "Pink highlights + handwritten replacements: 「会う」→「お目にかかる / お会いする」, 「よろしくお願いします」→「よろしくお願いいたします」.",
+    "correct_answer": "お目にかかる（お会いする） / よろしくお願いいたします",
+    "explanation_en": "When speaking humbly about your own action directed toward a client or superior, replace 「会う」 with 「お目にかかる」 or 「お会いする」, and replace 「します」 with 「いたします」 in set phrases like 「よろしくお願いいたします」.",
+    "explanation_zh": "谈及自己面向客户或上司的动作时使用谦让语：「会う」改为「お目にかかる」或「お会いする」，「します」改为「いたします」（如「よろしくお願いいたします」）。",
+    "tags": [
+      "L50",
+      "謙譲語",
+      "keigo",
+      "お目にかかる",
+      "いたします"
+    ],
+    "source_file": "Intermediate/Homework 3/Answer"
+  },
+  {
+    "id": "mk-075",
+    "lesson": 43,
+    "category": "handwritten_note",
+    "prompt_or_context": "宿題 3, 1-3) & 2-1) — Special forms with appearance 「～そうです」",
+    "your_answer_or_note": "1-3) 「この人形はお土産に よさ そうです」 (from 「いいです」); 2-1) 「(お)元気 そうですね」 (optional polite prefix 「お」 annotated in parentheses).",
+    "correct_answer": "よさそうです / (お)元気そうですね",
+    "explanation_en": "Remember that 「いい」 changes irregularly to 「よさそうです」 (not 「いそうです」) before appearance 「そうです」. Also, 「元気そうです」 commonly takes the polite prefix 「お」 when greeting someone directly: 「お元気そうですね」.",
+    "explanation_zh": "注意「いい」接样态「そうです」时变为不规则形式「よさそうです」；另外问候对方时「元気そうですね」前常可加美化/敬语前缀「お」，说成「お元気そうですね」。",
+    "tags": [
+      "L43",
+      "そうです",
+      "よさそうです",
+      "お元気そうですね"
+    ],
+    "source_file": "Intermediate/Homework 3/Answer"
+  },
+  {
+    "id": "mk-076",
+    "lesson": 46,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "この 赤ちゃんは 先月 生まれた （　　） ですから、まだ ミルクしか 飲めません。",
+    "your_answer_or_note": "Wrote 「ばから」 instead of 「ばかり」",
+    "correct_answer": "ばかり",
+    "explanation_en": "Handwriting slip: wrote ばから instead of ばかり. With 先月生まれた (born last month), Vた + ばかりです expresses that something happened only recently from the speaker's perspective.",
+    "explanation_zh": "书写笔误：把「ばかり」错写成了「ばから」。搭配「先月生まれた」（上个月刚出生），应用「Vた＋ばかりです」表示主观上才刚发生不久。",
+    "tags": [
+      "L46",
+      "ばかり",
+      "kana_typo"
+    ],
+    "source_file": "Intermediate/Homework 3/Answer (21_20261214_152336.jpg)"
+  },
+  {
+    "id": "mk-077",
+    "lesson": 47,
+    "category": "starred_trap",
+    "prompt_or_context": "☆ 1) 交差点（に）人（が）集まっていますね。事故（の）ようです。",
+    "your_answer_or_note": "Starred ☆ as a particle & connection trap",
+    "correct_answer": "に / が / の",
+    "explanation_en": "Three easy-to-miss points in one sentence: 集まる takes に (not で) for the gathering point, the subject of an intransitive verb takes が, and a noun before ようです requires の (事故のようです).",
+    "explanation_zh": "标星重点题：包含三个易错点——自动词「集まる」的聚集地点用「に」（不用で）、自动词主语用「が」、名词接「ようです」必须加「の」（事故のようです）。",
+    "tags": [
+      "L47",
+      "starred_trap",
+      "particles",
+      "に_vs_で",
+      "ようです"
+    ],
+    "source_file": "Intermediate/Homework 3/Answer (24_20261214_152405.jpg)"
+  },
+  {
+    "id": "mk-078",
+    "lesson": 47,
+    "category": "starred_trap",
+    "prompt_or_context": "☆ 6) 最近 新しい 医学の 論文を アメリカの 雑誌（で）読みました。",
+    "your_answer_or_note": "Starred ☆ as a particle trap (雑誌で vs 雑誌に)",
+    "correct_answer": "で",
+    "explanation_en": "When reading or learning something from a publication/medium (magazine, newspaper, TV, internet), use で (雑誌で読みました), not に.",
+    "explanation_zh": "标星易错点：表示在杂志、报纸、电视或网络等媒介上读到/看到信息时，助词要用「で」（雑誌で読みました），不要误用「に」。",
+    "tags": [
+      "L47",
+      "starred_trap",
+      "particles",
+      "で_medium"
+    ],
+    "source_file": "Intermediate/Homework 3/Answer (24_20261214_152405.jpg)"
+  },
+  {
+    "id": "mk-079",
+    "lesson": 47,
+    "category": "starred_trap",
+    "prompt_or_context": "☆ 7) 電気が 消えていますから、だれ（も）いないようですね。",
+    "your_answer_or_note": "Starred ☆ as an interrogative + も + negative trap",
+    "correct_answer": "も",
+    "explanation_en": "Interrogative + も + negative expresses total negation ('nobody is there'): だれもいないようですね.",
+    "explanation_zh": "标星易错点：疑问词＋「も」＋否定形式表示全面否定（「谁也不在」），即「だれもいないようですね」。",
+    "tags": [
+      "L47",
+      "starred_trap",
+      "particles",
+      "だれも_negative"
+    ],
+    "source_file": "Intermediate/Homework 3/Answer (24_20261214_152405.jpg)"
+  },
+  {
+    "id": "mk-080",
+    "lesson": 48,
+    "category": "handwritten_note",
+    "prompt_or_context": "Causative particle choice: 1) 父はわたしを日本へ留学させました [自] / 5) 部長は鈴木さんに新しい製品について説明させました [他] / 8) 子どもを自由に外で遊ばせたいです [自]",
+    "your_answer_or_note": "Margin notes 「自」 on Q1 & Q8 (person marked with を) and 「他」 on Q5 (person marked with に)",
+    "correct_answer": "自動詞 -> 人を / 他動詞 -> 人に",
+    "explanation_en": "Key causative rule annotated in the margin: with intransitive verbs (自動詞: 留学する, 遊ぶ), mark the causee with を; with transitive verbs (他動詞: 説明する, even when the topic uses について instead of を), mark the causee with に. (Real-World Nuance: Beyond MNN L48's structural rule, real-world Japanese uses に with intransitive causatives for permissive \"let\" and を for neutral/coercive \"make\".)",
+    "explanation_zh": "页边手写笔记重点：使役句中，自动词（自：留学する、遊ぶ）的动作执行者用「を」；他动词（他：説明する，即使宾语以「について」形式出现而非「を」）的动作执行者用「に」。（实用补充：除教材第48课结构规则外，实际日语中自动词使役用「に」多表“允许”，用「を」多表“强迫/中性”。）",
+    "tags": [
+      "L48",
+      "causative",
+      "自動詞_他動詞",
+      "particles"
+    ],
+    "source_file": "Intermediate/Homework 3/Answer (27_20261214_152429.jpg)"
+  },
+  {
+    "id": "mk-081",
+    "lesson": 50,
+    "category": "red_pen_mistake",
+    "prompt_or_context": "Telephone dialogue: ミラー「私はIMCのミラーと（言います）___が、松本部長は（います）___か。」 松本妻「主人は今（出かけています）___が……」",
+    "your_answer_or_note": "Wrote 「もします」 (missing う), 「いらしゃいます」 (missing っ), and 「出かけていらしゃいます」 (used sonkeigo for own husband 主人 + missing っ)",
+    "correct_answer": "申します（もうします） / いらっしゃいます / 出かけております",
+    "explanation_en": "Three errors in the phone dialogue: (1) 申します is read もうします (not もします); (2) いらっしゃいます requires the small っ; (3) When Mrs. Matsumoto speaks to an outsider (Miller) about her own husband (主人, in-group/身内), she must NOT use respectful いらっしゃいます—she must use humble/polite-humble 出かけております.",
+    "explanation_zh": "电话敬语对话中的三处错误：（1）「申します」读作「もうします」（漏了う）；（2）「いらっしゃいます」漏了促音「っ」；（3）松本太太对外人（米勒）提到自己的丈夫（主人，属于己方/身内）时不能用尊他语「いらっしゃいます」，必须用郑重语/自谦语「出かけております」。",
+    "tags": [
+      "L50",
+      "keigo",
+      "uchi_soto",
+      "kenjougo",
+      "kana_typo"
+    ],
+    "source_file": "Intermediate/Homework 3/Answer (35_20261214_152535.jpg)"
+  },
+  {
+    "id": "mk-082",
+    "lesson": 50,
+    "category": "starred_trap",
+    "prompt_or_context": "☆ ミラー: では、7時ごろ また（電話します）お電話いたします。（失礼します）失礼いたします。",
+    "your_answer_or_note": "Starred ☆ with notes: 「お電話 = 謙譲 to 主人」, 「いたします = to wife」, and under 失礼いたします: 「no need ご 因为是謙譲語Ⅱ, and use いたします」",
+    "correct_answer": "お電話いたします / 失礼いたします",
+    "explanation_en": "Important keigo distinction noted in the margin: お電話いたします combines humble I (お電話, directed toward Mr. Matsumoto) with polite-humble II (いたします, showing politeness to the listener, Mrs. Matsumoto). For 失礼いたします, do NOT add ご (*ご失礼いたします is wrong) because 失礼する + いたします is used as Kenjougo II (丁重語).",
+    "explanation_zh": "标星及手写笔记重点：「お電話いたします」中，「お電話」是对松本先生的自谦（謙譲語I），「いたします」是对接电话的太太的郑重表达；而「失礼いたします」属于謙譲語II（丁重语），前面不需要也不能加「ご」，直接用「失礼いたします」。",
+    "tags": [
+      "L50",
+      "starred_trap",
+      "kenjougo",
+      "謙譲語II",
+      "いたします"
+    ],
+    "source_file": "Intermediate/Homework 3/Answer (35_20261214_152535.jpg)"
+  }
+]

@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: Nihongo Dojo API
+  version: 1.0.0
+  description: |
+    Zero-stress Japanese learning platform API covering mastery progress tracking,
+    evolvable focus topics, custom vocabulary/notes, translation overrides, user preferences,
+    and the L1–L50 Syllabus-Aware AI Sensei chatbot.
+tags:
+  - name: system
+    description: Service health and syllabus index telemetry
+  - name: progress
+    description: Decay-free mastery bucket tracking across vocab, grammar, reading, listening, and casual drills
+  - name: focus
+    description: Dynamic evolvable focus topics and pinned focus drills
+  - name: custom
+    description: User-authored custom vocabulary words and grammar notes
+  - name: translations
+    description: In-app English and Simplified Chinese translation overrides
+  - name: prefs
+    description: Persistent UI preferences (theme, language, furigana mode, lesson range)
+  - name: chat
+    description: Syllabus-aware L1–L50 RAG and optional Gemini Free-Tier AI Sensei
+paths:
+  /api/health:
+    $ref: paths/api_health.yaml
+  /api/progress:
+    $ref: paths/api_progress.yaml
+  /api/focus-topics:
+    $ref: paths/api_focus-topics.yaml
+  /api/focus-topics/pin:
+    $ref: paths/api_focus-topics_pin.yaml
+  /api/custom-items:
+    $ref: paths/api_custom-items.yaml
+  /api/custom-items/{id}:
+    $ref: paths/api_custom-items_{id}.yaml
+  /api/translations:
+    $ref: paths/api_translations.yaml
+  /api/prefs:
+    $ref: paths/api_prefs.yaml
+  /api/chat:
+    $ref: paths/api_chat.yaml
