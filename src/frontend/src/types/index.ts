@@ -5,6 +5,10 @@ export type LangMode = 'en' | 'zh';
 export type FuriganaMode = 'on' | 'peek' | 'off';
 
 // Reuse canonical OpenAPI-generated models directly (single source of truth)
+export type AuthUser = components['schemas']['AuthUser'];
+export type AuthStatusResponse = components['schemas']['AuthStatusResponse'];
+export type MergeProgressRequest = components['schemas']['MergeProgressRequest'];
+export type PersonalMistake = components['schemas']['PersonalMistake'];
 export type ProgressItem = components['schemas']['ProgressItem'];
 export type FocusTopic = components['schemas']['FocusTopic'];
 export type CustomItem = components['schemas']['CustomItem'];
@@ -162,19 +166,6 @@ export interface CasualConversation {
     usage_tip_zh: string;
   }[];
   audio_path: string | null;
-}
-
-export interface PersonalMistake {
-  id: string;
-  lesson: number;
-  category: string;
-  prompt_or_context: string;
-  your_answer_or_note: string;
-  correct_answer: string;
-  explanation_en: string;
-  explanation_zh: string;
-  tags: string[];
-  source_file: string;
 }
 
 export interface TransitivityPair {

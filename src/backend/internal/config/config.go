@@ -14,11 +14,13 @@ const (
 )
 
 type Config struct {
-	Addr      string
-	DataDir   string
-	WebDir    string
-	DBPath    string
-	GeminiKey string
+	Addr          string
+	DataDir       string
+	WebDir        string
+	DBPath        string
+	GeminiKey     string
+	OwnerUsername string
+	OwnerPassword string
 }
 
 func Load() Config {
@@ -34,11 +36,13 @@ func Load() Config {
 	flag.Parse()
 
 	return Config{
-		Addr:      *addr,
-		DataDir:   *dataDir,
-		WebDir:    *webDir,
-		DBPath:    *dbPath,
-		GeminiKey: strings.TrimSpace(os.Getenv("GEMINI_API_KEY")),
+		Addr:          *addr,
+		DataDir:       *dataDir,
+		WebDir:        *webDir,
+		DBPath:        *dbPath,
+		GeminiKey:     strings.TrimSpace(os.Getenv("GEMINI_API_KEY")),
+		OwnerUsername: strings.TrimSpace(os.Getenv("OWNER_USERNAME")),
+		OwnerPassword: os.Getenv("OWNER_PASSWORD"),
 	}
 }
 

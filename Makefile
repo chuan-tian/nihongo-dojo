@@ -1,4 +1,4 @@
-.PHONY: openapi openapi-bundle openapi-go openapi-ts build-frontend build run dev-frontend test docker-up docker-down
+.PHONY: openapi openapi-bundle openapi-go openapi-ts build-frontend build run dev-frontend test docker-up docker-down cf-stage cf-publish cf-deploy
 
 openapi-bundle:
 	cd src/backend && redocly bundle internal/api/openapi/openapi.yaml -o internal/api/openapi/bundled.yaml
@@ -33,3 +33,11 @@ docker-up:
 
 docker-down:
 	docker compose down
+
+cf-stage:
+	bash ./scripts/prepare_cloudflare_pages.sh
+
+cf-publish:
+	npx --yes wrangler pages deploy dist-cf --project-name ct-nihongo-dojo --branch main
+
+cf-deploy: cf-stage cf-publish

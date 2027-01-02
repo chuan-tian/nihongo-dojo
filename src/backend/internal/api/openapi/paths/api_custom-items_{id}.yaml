@@ -17,6 +17,12 @@ delete:
         application/json:
           schema:
             $ref: ../components/dojo.yaml#/DeleteResponse
+    "401":
+      description: Authentication required
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
     "500":
       description: Database delete error
       content:

@@ -376,6 +376,9 @@ ChatRequest:
         - en
         - zh
       example: en
+    gemini_api_key:
+      type: string
+      description: Optional visitor-supplied Google AI Studio API key (used by Guests and Members without touching the owner's server key).
 
 ChatResponse:
   type: object
@@ -408,3 +411,142 @@ ChatResponse:
       type: array
       items:
         $ref: "#/VocabIndexItem"
+
+AuthUser:
+  type: object
+  required:
+    - id
+    - username
+    - role
+  properties:
+    id:
+      type: string
+      example: u-8f3c12a0
+    username:
+      type: string
+      example: ken_01
+    role:
+      type: string
+      enum:
+        - owner
+        - member
+
+AuthStatusResponse:
+  type: object
+  required:
+    - authenticated
+  properties:
+    authenticated:
+      type: boolean
+    user:
+      $ref: "#/AuthUser"
+
+CredentialsRequest:
+  type: object
+  required:
+    - username
+    - password
+  properties:
+    username:
+      type: string
+      minLength: 3
+      maxLength: 64
+      example: ken_01
+    password:
+      type: string
+      minLength: 6
+      maxLength: 128
+
+ChangePasswordRequest:
+  type: object
+  required:
+    - current_password
+    - new_password
+  properties:
+    current_password:
+      type: string
+    new_password:
+      type: string
+      minLength: 6
+      maxLength: 128
+
+ChangePasswordResponse:
+  type: object
+  required:
+    - updated
+  properties:
+    updated:
+      type: boolean
+
+LogoutResponse:
+  type: object
+  required:
+    - logged_out
+  properties:
+    logged_out:
+      type: boolean
+
+MergeProgressRequest:
+  type: object
+  properties:
+    progress:
+      type: array
+      items:
+        $ref: "#/ProgressItem"
+    custom_items:
+      type: array
+      items:
+        $ref: "#/UpsertCustomItemRequest"
+    translations:
+      $ref: "#/TranslationOverridesMap"
+    pinned_tags:
+      type: array
+      items:
+        type: string
+    prefs:
+      $ref: "#/PrefsMap"
+
+MergeProgressResponse:
+  type: object
+  required:
+    - merged
+  properties:
+    merged:
+      type: boolean
+
+PersonalMistake:
+  type: object
+  required:
+    - id
+    - lesson
+    - category
+    - prompt_or_context
+    - your_answer_or_note
+    - correct_answer
+    - explanation_en
+    - explanation_zh
+    - tags
+    - source_file
+  properties:
+    id:
+      type: string
+    lesson:
+      type: integer
+    category:
+      type: string
+    prompt_or_context:
+      type: string
+    your_answer_or_note:
+      type: string
+    correct_answer:
+      type: string
+    explanation_en:
+      type: string
+    explanation_zh:
+      type: string
+    tags:
+      type: array
+      items:
+        type: string
+    source_file:
+      type: string

@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Bot, Pencil, Search, Send, Volume2 } from 'lucide-react';
+import { Bot, KeyRound, Pencil, Search, Send, Volume2 } from 'lucide-react';
 import { FuriganaText } from '../components/FuriganaText';
 import { ModalShell } from '../components/SharedControls';
-import { api } from '../lib/api';
+import { api, getVisitorGeminiKey, setVisitorGeminiKey } from '../lib/api';
 import { createUnifiedSearchEngine } from '../lib/jpSearch';
 import { inLessonRange, playDataAudio, resolveTranslation } from '../lib/studyUtils';
 import type {
@@ -53,6 +53,8 @@ export const SearchAndChat: React.FC<Props> = ({
   const [lightboxSlide, setLightboxSlide] = useState<SlideIndexItem | null>(null);
   const [chatInput, setChatInput] = useState('');
   const [chatBusy, setChatBusy] = useState(false);
+  const [showKeyBox, setShowKeyBox] = useState(false);
+  const [visitorKey, setVisitorKey] = useState(() => getVisitorGeminiKey());
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'bot',
@@ -368,13 +370,73 @@ export const SearchAndChat: React.FC<Props> = ({
               <Bot size={18} style={{ color: 'var(--primary)' }} />
               <span>AI Sensei</span>
             </div>
-            <span
-              className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
-              style={{ background: 'var(--primary-soft)', color: 'var(--primary)' }}
+            <button
+              type="button"
+              onClick={() => setShowKeyBox((v) => !v)}
+              className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold cursor-pointer"
+              style={{
+                borderColor: visitorKey ? 'var(--primary)' : 'var(--border)',
+                background: visitorKey ? 'var(--primary-soft)' : 'var(--surface-soft)',
+                color: visitorKey ? 'var(--primary)' : 'var(--muted)',
+              }}
+              title={
+                lang === 'zh'
+                  ? '填入你自己的免费 Gemini API Key（仅保存在本地浏览器中）'
+                  : 'Enter your own free Gemini API Key (saved only in your browser)'
+              }
             >
-              $0 Syllabus RAG + Gemini Free
-            </span>
+              <KeyRound size={12} />
+              <span>
+                {visitorKey
+                  ? lang === 'zh'
+                    ? '已配置个人 Key'
+                    : 'My Gemini Key ✓'
+                  : lang === 'zh'
+                    ? '配置 Gemini Key'
+                    : 'Gemini Key'}
+              </span>
+            </button>
           </div>
+
+          {showKeyBox && (
+            <div
+              className="mb-3 rounded-xl border p-2.5 text-xs"
+              style={{ borderColor: 'var(--border)', background: 'var(--surface-soft)' }}
+            >
+              <div className="mb-1.5 font-bold">
+                🔑{' '}
+                {lang === 'zh'
+                  ? '使用你自己的免费 Google AI Studio API Key（仅保存在当前浏览器 localStorage）'
+                  : 'Bring Your Own Free Gemini API Key (stored strictly in this browser)'}
+              </div>
+              <div className="flex gap-1.5">
+                <input
+                  type="password"
+                  value={visitorKey}
+                  onChange={(e) => {
+                    setVisitorKey(e.target.value);
+                    setVisitorGeminiKey(e.target.value);
+                  }}
+                  placeholder="AIzaSy..."
+                  className="flex-1 rounded-lg border px-2.5 py-1 text-xs"
+                  style={{ borderColor: 'var(--border)', background: 'var(--surface)', color: 'var(--text)' }}
+                />
+                {visitorKey && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVisitorKey('');
+                      setVisitorGeminiKey('');
+                    }}
+                    className="rounded-lg border px-2 py-1 text-xs font-bold cursor-pointer"
+                    style={{ borderColor: 'var(--border)' }}
+                  >
+                    {lang === 'zh' ? '清除' : 'Clear'}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
 
           <div className="flex-1 space-y-3 overflow-y-auto pr-1">
             {messages.map((m, idx) => (

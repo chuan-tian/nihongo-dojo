@@ -1,0 +1,42 @@
+post:
+  tags:
+    - auth
+  summary: Register a new member account with unique username and password
+  operationId: register-user
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/dojo.yaml#/CredentialsRequest
+  responses:
+    "200":
+      description: Created member profile (sets HttpOnly dojo_session cookie)
+      content:
+        application/json:
+          schema:
+            $ref: ../components/dojo.yaml#/AuthUser
+    "400":
+      description: Invalid username or password format
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+    "409":
+      description: Username already taken
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+    "429":
+      description: Too many registration attempts
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+    "500":
+      description: Database error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse

@@ -10,6 +10,12 @@ get:
         application/json:
           schema:
             $ref: ../components/dojo.yaml#/PrefsMap
+    "401":
+      description: Authentication required
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
     "500":
       description: Database read error
       content:
@@ -37,6 +43,12 @@ post:
             $ref: ../components/dojo.yaml#/PrefsMap
     "400":
       description: Invalid preferences map
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+    "401":
+      description: Authentication required
       content:
         application/json:
           schema:

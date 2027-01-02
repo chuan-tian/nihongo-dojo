@@ -1,0 +1,14 @@
+get:
+  tags:
+    - mistakes
+  summary: List personal handwritten homework mistakes (visible to owner role only)
+  operationId: list-mistakes
+  responses:
+    "200":
+      description: Array of personal homework mistakes (empty array for guests and member accounts)
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: ../components/dojo.yaml#/PersonalMistake

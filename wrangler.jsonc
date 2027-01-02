@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ct-nihongo-dojo",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": "dist-cf",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nihongo-dojo-db",
+      "database_id": "d08cc3c3-a1a6-4d5e-b6bb-5af2a3cf7cc5"
+    }
+  ]
+}

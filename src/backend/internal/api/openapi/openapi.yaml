@@ -1,14 +1,17 @@
 openapi: 3.0.3
 info:
   title: Nihongo Dojo API
-  version: 1.0.0
+  version: 1.2.0
   description: |
-    Zero-stress Japanese learning platform API covering mastery progress tracking,
-    evolvable focus topics, custom vocabulary/notes, translation overrides, user preferences,
-    and the L1–L50 Syllabus-Aware AI Sensei chatbot.
+    Zero-stress Japanese learning platform API covering multi-user username/password authentication,
+    per-user mastery progress tracking, guest-to-account progress merge, evolvable focus topics,
+    custom vocabulary/notes, translation overrides, user preferences, owner-only homework mistakes,
+    and the L1–L50 Syllabus-Aware AI Sensei chatbot (with Guest/Member BYOK Gemini support).
 tags:
   - name: system
     description: Service health and syllabus index telemetry
+  - name: auth
+    description: Multi-user username/password session authentication and password management
   - name: progress
     description: Decay-free mastery bucket tracking across vocab, grammar, reading, listening, and casual drills
   - name: focus
@@ -18,14 +21,28 @@ tags:
   - name: translations
     description: In-app English and Simplified Chinese translation overrides
   - name: prefs
-    description: Persistent UI preferences (theme, language, furigana mode, lesson range)
+    description: Persistent UI preferences (theme, language, furigana mode, lesson range, audio volume)
+  - name: mistakes
+    description: Owner-only handwritten homework traps and mistake log
   - name: chat
     description: Syllabus-aware L1–L50 RAG and optional Gemini Free-Tier AI Sensei
 paths:
   /api/health:
     $ref: paths/api_health.yaml
+  /api/auth/me:
+    $ref: paths/api_auth_me.yaml
+  /api/auth/register:
+    $ref: paths/api_auth_register.yaml
+  /api/auth/login:
+    $ref: paths/api_auth_login.yaml
+  /api/auth/password:
+    $ref: paths/api_auth_password.yaml
+  /api/auth/logout:
+    $ref: paths/api_auth_logout.yaml
   /api/progress:
     $ref: paths/api_progress.yaml
+  /api/progress/merge:
+    $ref: paths/api_progress_merge.yaml
   /api/focus-topics:
     $ref: paths/api_focus-topics.yaml
   /api/focus-topics/pin:
@@ -38,5 +55,7 @@ paths:
     $ref: paths/api_translations.yaml
   /api/prefs:
     $ref: paths/api_prefs.yaml
+  /api/mistakes:
+    $ref: paths/api_mistakes.yaml
   /api/chat:
     $ref: paths/api_chat.yaml

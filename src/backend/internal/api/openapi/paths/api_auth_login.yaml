@@ -1,0 +1,42 @@
+post:
+  tags:
+    - auth
+  summary: Sign in with username and password (supports both owner and registered members)
+  operationId: login-user
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/dojo.yaml#/CredentialsRequest
+  responses:
+    "200":
+      description: Authenticated user profile (sets HttpOnly dojo_session cookie)
+      content:
+        application/json:
+          schema:
+            $ref: ../components/dojo.yaml#/AuthUser
+    "400":
+      description: Missing username or password
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+    "401":
+      description: Invalid username or password
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+    "429":
+      description: Too many login attempts
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+    "500":
+      description: Database error
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse

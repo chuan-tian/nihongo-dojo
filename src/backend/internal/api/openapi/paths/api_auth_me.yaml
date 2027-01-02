@@ -1,0 +1,12 @@
+get:
+  tags:
+    - auth
+  summary: Inspect current session authentication status and enabled login methods
+  operationId: get-auth-status
+  responses:
+    "200":
+      description: Current user profile (if signed in) and available authentication providers
+      content:
+        application/json:
+          schema:
+            $ref: ../components/dojo.yaml#/AuthStatusResponse

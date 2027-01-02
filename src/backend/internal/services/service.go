@@ -51,9 +51,18 @@ var (
 )
 
 type Service interface {
+	AuthenticateSession(ctx context.Context, rawToken string) *models.SessionUser
+	GetAuthStatus(ctx context.Context) generated.AuthStatusResponse
+	RegisterUser(ctx context.Context, req generated.CredentialsRequest) (generated.AuthUser, *models.ServiceError)
+	LoginUser(ctx context.Context, req generated.CredentialsRequest) (generated.AuthUser, *models.ServiceError)
+	ChangePassword(ctx context.Context, req generated.ChangePasswordRequest) (generated.ChangePasswordResponse, *models.ServiceError)
+	LogoutSession(ctx context.Context) generated.LogoutResponse
+
 	GetHealth(ctx context.Context) generated.HealthResponse
+	ListMistakes(ctx context.Context) []generated.PersonalMistake
 	ListProgress(ctx context.Context, itemType *string) ([]generated.ProgressItem, *models.ServiceError)
 	RecordProgress(ctx context.Context, req generated.RecordProgressRequest) (generated.ProgressItem, *models.ServiceError)
+	MergeGuestProgress(ctx context.Context, req generated.MergeProgressRequest) (generated.MergeProgressResponse, *models.ServiceError)
 	ListFocusTopics(ctx context.Context) ([]generated.FocusTopic, *models.ServiceError)
 	UpsertFocusTopic(ctx context.Context, req generated.UpsertFocusTopicRequest) (generated.FocusTopic, *models.ServiceError)
 	PinFocusTopic(ctx context.Context, req generated.PinFocusTopicRequest) ([]generated.FocusTopic, *models.ServiceError)
@@ -72,7 +81,9 @@ type service struct {
 	repo      repository.Repository
 	slides    []generated.SlideIndexItem
 	vocab     []generated.VocabIndexItem
+	mistakes  []generated.PersonalMistake
 	geminiKey string
+	limiter   *authRateLimiter
 }
 
 type scoredSlide struct {
@@ -105,7 +116,9 @@ func NewService(cfg config.Config, repo repository.Repository) Service {
 	s := &service{
 		cfg:       cfg,
 		repo:      repo,
+		mistakes:  make([]generated.PersonalMistake, 0),
 		geminiKey: strings.TrimSpace(cfg.GeminiKey),
+		limiter:   newAuthRateLimiter(),
 	}
 	s.loadSyllabusIndex()
 	return s
@@ -120,20 +133,38 @@ func (s *service) loadSyllabusIndex() {
 	if b, err := os.ReadFile(vocabPath); err == nil {
 		_ = json.Unmarshal(b, &s.vocab)
 	}
+	mistakesPath := filepath.Join(s.cfg.DataDir, "extracted", "personal_mistakes.json")
+	if b, err := os.ReadFile(mistakesPath); err == nil {
+		_ = json.Unmarshal(b, &s.mistakes)
+	}
 }
 
-func (s *service) GetHealth(_ context.Context) generated.HealthResponse {
+func (s *service) GetHealth(ctx context.Context) generated.HealthResponse {
+	ac := models.AuthContextFrom(ctx)
+	geminiActive := s.geminiKey != "" && ac.User != nil && ac.User.Role == models.RoleOwner
 	return generated.HealthResponse{
 		Ok:            true,
 		SlidesIndexed: len(s.slides),
 		VocabIndexed:  len(s.vocab),
-		GeminiEnabled: s.geminiKey != "",
+		GeminiEnabled: geminiActive,
 	}
 }
 
+func (s *service) ListMistakes(ctx context.Context) []generated.PersonalMistake {
+	ac := models.AuthContextFrom(ctx)
+	if ac.User != nil && ac.User.Role == models.RoleOwner {
+		return s.mistakes
+	}
+	return []generated.PersonalMistake{}
+}
+
 func (s *service) ListProgress(ctx context.Context, itemType *string) ([]generated.ProgressItem, *models.ServiceError) {
+	user, svcErr := s.requireUser(ctx)
+	if svcErr != nil {
+		return nil, svcErr
+	}
 	filter := strings.TrimSpace(derefOrDefault(itemType, ""))
-	items, err := s.repo.ListProgress(ctx, filter)
+	items, err := s.repo.ListProgress(ctx, user.ID, filter)
 	if err != nil {
 		return nil, models.NewServiceError(models.ErrorCodeInternal, err)
 	}
@@ -141,6 +172,10 @@ func (s *service) ListProgress(ctx context.Context, itemType *string) ([]generat
 }
 
 func (s *service) RecordProgress(ctx context.Context, req generated.RecordProgressRequest) (generated.ProgressItem, *models.ServiceError) {
+	user, svcErr := s.requireUser(ctx)
+	if svcErr != nil {
+		return generated.ProgressItem{}, svcErr
+	}
 	itemID := strings.TrimSpace(req.ItemId)
 	if itemID == "" {
 		return generated.ProgressItem{}, models.NewServiceError(models.ErrorCodeBadUserInput, errors.New("item_id is required"))
@@ -150,15 +185,30 @@ func (s *service) RecordProgress(ctx context.Context, req generated.RecordProgre
 		itemType = "vocab"
 	}
 	correct := req.Correct != nil && *req.Correct
-	item, err := s.repo.RecordAttempt(ctx, itemID, itemType, correct, req.Starred)
+	item, err := s.repo.RecordAttempt(ctx, user.ID, itemID, itemType, correct, req.Starred)
 	if err != nil {
 		return generated.ProgressItem{}, models.NewServiceError(models.ErrorCodeInternal, err)
 	}
 	return item, nil
 }
 
+func (s *service) MergeGuestProgress(ctx context.Context, req generated.MergeProgressRequest) (generated.MergeProgressResponse, *models.ServiceError) {
+	user, svcErr := s.requireUser(ctx)
+	if svcErr != nil {
+		return generated.MergeProgressResponse{}, svcErr
+	}
+	if err := s.repo.MergeGuestProgress(ctx, user.ID, req); err != nil {
+		return generated.MergeProgressResponse{}, models.NewServiceError(models.ErrorCodeInternal, err)
+	}
+	return generated.MergeProgressResponse{Merged: true}, nil
+}
+
 func (s *service) ListFocusTopics(ctx context.Context) ([]generated.FocusTopic, *models.ServiceError) {
-	topics, err := s.repo.ListFocusTopics(ctx)
+	user, svcErr := s.requireUser(ctx)
+	if svcErr != nil {
+		return nil, svcErr
+	}
+	topics, err := s.repo.ListFocusTopics(ctx, user.ID)
 	if err != nil {
 		return nil, models.NewServiceError(models.ErrorCodeInternal, err)
 	}
@@ -166,6 +216,10 @@ func (s *service) ListFocusTopics(ctx context.Context) ([]generated.FocusTopic, 
 }
 
 func (s *service) UpsertFocusTopic(ctx context.Context, req generated.UpsertFocusTopicRequest) (generated.FocusTopic, *models.ServiceError) {
+	user, svcErr := s.requireUser(ctx)
+	if svcErr != nil {
+		return generated.FocusTopic{}, svcErr
+	}
 	tag := strings.TrimSpace(req.Tag)
 	if tag == "" {
 		return generated.FocusTopic{}, models.NewServiceError(models.ErrorCodeBadUserInput, errors.New("tag is required"))
@@ -184,7 +238,7 @@ func (s *service) UpsertFocusTopic(ctx context.Context, req generated.UpsertFocu
 	if req.Priority != nil {
 		topic.Priority = *req.Priority
 	}
-	saved, err := s.repo.UpsertFocusTopic(ctx, topic)
+	saved, err := s.repo.UpsertFocusTopic(ctx, user.ID, topic)
 	if err != nil {
 		return generated.FocusTopic{}, models.NewServiceError(models.ErrorCodeInternal, err)
 	}
@@ -192,14 +246,18 @@ func (s *service) UpsertFocusTopic(ctx context.Context, req generated.UpsertFocu
 }
 
 func (s *service) PinFocusTopic(ctx context.Context, req generated.PinFocusTopicRequest) ([]generated.FocusTopic, *models.ServiceError) {
+	user, svcErr := s.requireUser(ctx)
+	if svcErr != nil {
+		return nil, svcErr
+	}
 	tag := strings.TrimSpace(req.Tag)
 	if tag == "" {
 		return nil, models.NewServiceError(models.ErrorCodeBadUserInput, errors.New("tag is required"))
 	}
-	if err := s.repo.PinFocusTopic(ctx, tag, req.Pinned); err != nil {
+	if err := s.repo.PinFocusTopic(ctx, user.ID, tag, req.Pinned); err != nil {
 		return nil, models.NewServiceError(models.ErrorCodeInternal, err)
 	}
-	topics, err := s.repo.ListFocusTopics(ctx)
+	topics, err := s.repo.ListFocusTopics(ctx, user.ID)
 	if err != nil {
 		return nil, models.NewServiceError(models.ErrorCodeInternal, err)
 	}
@@ -207,7 +265,11 @@ func (s *service) PinFocusTopic(ctx context.Context, req generated.PinFocusTopic
 }
 
 func (s *service) ListCustomItems(ctx context.Context) ([]generated.CustomItem, *models.ServiceError) {
-	items, err := s.repo.ListCustomItems(ctx)
+	user, svcErr := s.requireUser(ctx)
+	if svcErr != nil {
+		return nil, svcErr
+	}
+	items, err := s.repo.ListCustomItems(ctx, user.ID)
 	if err != nil {
 		return nil, models.NewServiceError(models.ErrorCodeInternal, err)
 	}
@@ -215,6 +277,10 @@ func (s *service) ListCustomItems(ctx context.Context) ([]generated.CustomItem, 
 }
 
 func (s *service) UpsertCustomItem(ctx context.Context, req generated.UpsertCustomItemRequest) (generated.CustomItem, *models.ServiceError) {
+	user, svcErr := s.requireUser(ctx)
+	if svcErr != nil {
+		return generated.CustomItem{}, svcErr
+	}
 	jp := strings.TrimSpace(req.Jp)
 	if jp == "" {
 		return generated.CustomItem{}, models.NewServiceError(models.ErrorCodeBadUserInput, errors.New("jp text is required"))
@@ -236,7 +302,7 @@ func (s *service) UpsertCustomItem(ctx context.Context, req generated.UpsertCust
 	if req.Tags != nil {
 		item.Tags = *req.Tags
 	}
-	saved, err := s.repo.UpsertCustomItem(ctx, item)
+	saved, err := s.repo.UpsertCustomItem(ctx, user.ID, item)
 	if err != nil {
 		return generated.CustomItem{}, models.NewServiceError(models.ErrorCodeInternal, err)
 	}
@@ -244,14 +310,22 @@ func (s *service) UpsertCustomItem(ctx context.Context, req generated.UpsertCust
 }
 
 func (s *service) DeleteCustomItem(ctx context.Context, id string) *models.ServiceError {
-	if err := s.repo.DeleteCustomItem(ctx, id); err != nil {
+	user, svcErr := s.requireUser(ctx)
+	if svcErr != nil {
+		return svcErr
+	}
+	if err := s.repo.DeleteCustomItem(ctx, user.ID, id); err != nil {
 		return models.NewServiceError(models.ErrorCodeInternal, err)
 	}
 	return nil
 }
 
 func (s *service) ListTranslations(ctx context.Context) (generated.TranslationOverridesMap, *models.ServiceError) {
-	ovs, err := s.repo.ListTranslationOverrides(ctx)
+	user, svcErr := s.requireUser(ctx)
+	if svcErr != nil {
+		return nil, svcErr
+	}
+	ovs, err := s.repo.ListTranslationOverrides(ctx, user.ID)
 	if err != nil {
 		return nil, models.NewServiceError(models.ErrorCodeInternal, err)
 	}
@@ -259,6 +333,10 @@ func (s *service) ListTranslations(ctx context.Context) (generated.TranslationOv
 }
 
 func (s *service) UpsertTranslation(ctx context.Context, req generated.UpsertTranslationRequest) (generated.TranslationOverride, *models.ServiceError) {
+	user, svcErr := s.requireUser(ctx)
+	if svcErr != nil {
+		return generated.TranslationOverride{}, svcErr
+	}
 	targetKey := strings.TrimSpace(req.TargetKey)
 	if targetKey == "" {
 		return generated.TranslationOverride{}, models.NewServiceError(models.ErrorCodeBadUserInput, errors.New("target_key is required"))
@@ -268,7 +346,7 @@ func (s *service) UpsertTranslation(ctx context.Context, req generated.UpsertTra
 		En:        derefOrDefault(req.En, ""),
 		Zh:        derefOrDefault(req.Zh, ""),
 	}
-	saved, err := s.repo.UpsertTranslationOverride(ctx, ov)
+	saved, err := s.repo.UpsertTranslationOverride(ctx, user.ID, ov)
 	if err != nil {
 		return generated.TranslationOverride{}, models.NewServiceError(models.ErrorCodeInternal, err)
 	}
@@ -276,7 +354,11 @@ func (s *service) UpsertTranslation(ctx context.Context, req generated.UpsertTra
 }
 
 func (s *service) GetPrefs(ctx context.Context) (generated.PrefsMap, *models.ServiceError) {
-	prefs, err := s.repo.GetPrefs(ctx)
+	user, svcErr := s.requireUser(ctx)
+	if svcErr != nil {
+		return nil, svcErr
+	}
+	prefs, err := s.repo.GetPrefs(ctx, user.ID)
 	if err != nil {
 		return nil, models.NewServiceError(models.ErrorCodeInternal, err)
 	}
@@ -284,17 +366,33 @@ func (s *service) GetPrefs(ctx context.Context) (generated.PrefsMap, *models.Ser
 }
 
 func (s *service) SetPrefs(ctx context.Context, prefs generated.PrefsMap) (generated.PrefsMap, *models.ServiceError) {
+	user, svcErr := s.requireUser(ctx)
+	if svcErr != nil {
+		return nil, svcErr
+	}
 	if prefs == nil {
 		return nil, models.NewServiceError(models.ErrorCodeBadUserInput, errors.New("prefs payload is required"))
 	}
-	if err := s.repo.SetPrefs(ctx, prefs); err != nil {
+	if err := s.repo.SetPrefs(ctx, user.ID, prefs); err != nil {
 		return nil, models.NewServiceError(models.ErrorCodeInternal, err)
 	}
-	all, err := s.repo.GetPrefs(ctx)
+	all, err := s.repo.GetPrefs(ctx, user.ID)
 	if err != nil {
 		return nil, models.NewServiceError(models.ErrorCodeInternal, err)
 	}
 	return all, nil
+}
+
+func (s *service) resolveEffectiveGeminiKey(ctx context.Context, reqKey *string) string {
+	visitorKey := strings.TrimSpace(derefOrDefault(reqKey, ""))
+	if visitorKey != "" {
+		return visitorKey
+	}
+	ac := models.AuthContextFrom(ctx)
+	if ac.User != nil && ac.User.Role == models.RoleOwner {
+		return s.geminiKey
+	}
+	return ""
 }
 
 func (s *service) AskSenseiChat(ctx context.Context, req generated.ChatRequest) (generated.ChatResponse, *models.ServiceError) {
@@ -326,8 +424,9 @@ func (s *service) AskSenseiChat(ctx context.Context, req generated.ChatRequest) 
 	sort.Ints(lessons)
 	found := len(slides) > 0 || len(vocab) > 0
 
-	if s.geminiKey != "" {
-		if aiText, err := s.callGeminiFreeTier(ctx, question, lang, found, lessons, slides, vocab); err == nil && aiText != "" {
+	effectiveKey := s.resolveEffectiveGeminiKey(ctx, req.GeminiApiKey)
+	if effectiveKey != "" {
+		if aiText, err := s.callGeminiFreeTier(ctx, effectiveKey, question, lang, found, lessons, slides, vocab); err == nil && aiText != "" {
 			return generated.ChatResponse{
 				FoundInSyllabus: found,
 				Lessons:         lessons,
@@ -352,9 +451,9 @@ func (s *service) AskSenseiChat(ctx context.Context, req generated.ChatRequest) 
 func formatLocalSyllabusAnswer(lang string, found bool, slides []generated.SlideIndexItem, vocab []generated.VocabIndexItem) string {
 	if !found {
 		if lang == "zh" {
-			return "你目前在 L1–L50 课堂资料中还没有学过这个语法或词汇。（如需免费 AI 讲解未学过的内容，可在 `.env` 中配置免费的 Google AI Studio `GEMINI_API_KEY`——不绑卡 100% 免费。）"
+			return "你目前在 L1–L50 课堂资料中还没有学过这个语法或词汇。（如需免费 AI 讲解未学过的内容，可点击右上角「🔑 Gemini Key」填入你自己的免费 Google AI Studio API Key，仅保存在你的本地浏览器中。）"
 		}
-		return "You haven't learnt this in your L1–L50 class materials yet. (To have the mini-chatbot teach unlearnt grammar for $0, add a free Google AI Studio `GEMINI_API_KEY` with no billing attached in `.env`.)"
+		return "You haven't learnt this in your L1–L50 class materials yet. (To have AI Sensei teach unlearnt grammar for $0, click \"🔑 Gemini Key\" above to enter your own free Google AI Studio API key — stored strictly in your browser.)"
 	}
 
 	var sb strings.Builder
@@ -483,7 +582,7 @@ func (s *service) searchSyllabus(query string) ([]generated.SlideIndexItem, []ge
 
 func (s *service) callGeminiFreeTier(
 	ctx context.Context,
-	question, lang string,
+	apiKey, question, lang string,
 	found bool,
 	lessons []int,
 	slides []generated.SlideIndexItem,
@@ -516,7 +615,7 @@ func (s *service) callGeminiFreeTier(
 	}
 	bodyBytes, _ := json.Marshal(payload)
 
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, geminiGenerateEndpoint+s.geminiKey, bytes.NewReader(bodyBytes))
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, geminiGenerateEndpoint+apiKey, bytes.NewReader(bodyBytes))
 	if err != nil {
 		return "", err
 	}

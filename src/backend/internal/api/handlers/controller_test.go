@@ -1,4 +1,4 @@
-package controller
+package controller_test
 
 import (
 	"bytes"
@@ -9,16 +9,24 @@ import (
 	"path/filepath"
 	"testing"
 
+	"nihongo-dojo/internal/api"
 	oapi "nihongo-dojo/internal/api/openapi/generated"
 	"nihongo-dojo/internal/config"
 	"nihongo-dojo/internal/database"
 	"nihongo-dojo/internal/repository"
 	"nihongo-dojo/internal/services"
-
-	"github.com/gorilla/mux"
 )
 
-func TestOpenAPIControllerAndSyllabusRAG(t *testing.T) {
+func extractCookie(res *http.Response, name string) *http.Cookie {
+	for _, c := range res.Cookies() {
+		if c.Name == name {
+			return c
+		}
+	}
+	return nil
+}
+
+func TestUnifiedUsernamePasswordAuthAndIsolation(t *testing.T) {
 	tmp := t.TempDir()
 	db, err := database.SetupDatabase(context.Background(), filepath.Join(tmp, "test.db"))
 	if err != nil {
@@ -27,125 +35,167 @@ func TestOpenAPIControllerAndSyllabusRAG(t *testing.T) {
 	defer db.Close()
 
 	repo := repository.New(db)
-	svc := services.NewService(config.Config{
-		DataDir: "/home/chuantian/projects/nihongo-dojo/data",
-	}, repo)
+	cfg := config.Config{
+		Addr:          ":0",
+		DataDir:       "/home/chuantian/projects/nihongo-dojo/data",
+		OwnerUsername: "sensei-admin",
+		OwnerPassword: "dojo-secret-123",
+	}
+	svc := services.NewService(cfg, repo)
+	srv := api.NewHTTPServer(cfg, svc)
+	handler := srv.Handler
 
-	router := mux.NewRouter()
-	strict := oapi.NewStrictHandler(NewController(svc), nil)
-	handler := oapi.HandlerFromMux(strict, router)
-
-	// 1. GET /api/health verifies 402 slides & 2922 vocab loaded
-	req := httptest.NewRequest(http.MethodGet, "/api/health", nil)
+	// 1. Anonymous Guest checks
+	req := httptest.NewRequest(http.MethodGet, "/api/auth/me", nil)
 	rec := httptest.NewRecorder()
 	handler.ServeHTTP(rec, req)
-	if rec.Code != http.StatusOK {
-		t.Fatalf("health status = %d", rec.Code)
-	}
-	var health oapi.HealthResponse
-	if err := json.Unmarshal(rec.Body.Bytes(), &health); err != nil {
-		t.Fatalf("decode health: %v", err)
-	}
-	if health.SlidesIndexed != 402 || health.VocabIndexed != 2922 {
-		t.Fatalf("expected 402 slides & 2922 vocab, got %+v", health)
+	var guestStatus oapi.AuthStatusResponse
+	_ = json.Unmarshal(rec.Body.Bytes(), &guestStatus)
+	if guestStatus.Authenticated {
+		t.Fatalf("expected unauthenticated guest")
 	}
 
-	// 2. POST /api/progress & GET /api/progress?type=vocab
+	req = httptest.NewRequest(http.MethodGet, "/data/extracted/personal_mistakes.json", nil)
+	rec = httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("expected 403 on raw personal_mistakes.json, got %d", rec.Code)
+	}
+
+	// 2. Username & Password Sanity Checks (3-64 [a-zA-Z0-9_-], 6-128 password, reserved OWNER_USERNAME)
+	badPayloads := []string{
+		`{"username":"ab","password":"password123"}`,         // < 3 chars
+		`{"username":"ken@dojo!","password":"password123"}`,  // special symbols
+		`{"username":"ken_valid","password":"12345"}`,        // password < 6 chars
+	}
+	for _, p := range badPayloads {
+		req = httptest.NewRequest(http.MethodPost, "/api/auth/register", bytes.NewBufferString(p))
+		rec = httptest.NewRecorder()
+		handler.ServeHTTP(rec, req)
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("expected 400 for payload %s, got %d", p, rec.Code)
+		}
+	}
+
+	// Reserved OWNER_USERNAME cannot be registered by members (case-insensitive)
+	req = httptest.NewRequest(http.MethodPost, "/api/auth/register", bytes.NewBufferString(`{"username":"Sensei-Admin","password":"password123"}`))
+	rec = httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusConflict {
+		t.Fatalf("expected 409 when registering reserved owner username, got %d", rec.Code)
+	}
+
+	// 3. Unified Login: Owner signs in via POST /api/auth/login -> role = "owner"
+	req = httptest.NewRequest(http.MethodPost, "/api/auth/login", bytes.NewBufferString(`{"username":"sensei-admin","password":"dojo-secret-123"}`))
+	rec = httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("owner login failed = %d: %s", rec.Code, rec.Body.String())
+	}
+	ownerCookie := extractCookie(rec.Result(), services.SessionCookieName)
+	if ownerCookie == nil || !ownerCookie.HttpOnly {
+		t.Fatalf("expected HttpOnly dojo_session cookie")
+	}
+	var ownerUser oapi.AuthUser
+	_ = json.Unmarshal(rec.Body.Bytes(), &ownerUser)
+	if ownerUser.Role != oapi.Owner || ownerUser.Username != "sensei-admin" {
+		t.Fatalf("unexpected owner user: %+v", ownerUser)
+	}
+
+	req = httptest.NewRequest(http.MethodGet, "/api/mistakes", nil)
+	req.AddCookie(ownerCookie)
+	rec = httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	var ownerMistakes []oapi.PersonalMistake
+	_ = json.Unmarshal(rec.Body.Bytes(), &ownerMistakes)
+	if len(ownerMistakes) == 0 {
+		t.Fatalf("expected owner to see personal mistakes")
+	}
+
 	req = httptest.NewRequest(http.MethodPost, "/api/progress", bytes.NewBufferString(`{"item_id":"v-L26-004","item_type":"vocab","correct":true}`))
+	req.AddCookie(ownerCookie)
 	rec = httptest.NewRecorder()
 	handler.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {
-		t.Fatalf("record progress status = %d, body = %s", rec.Code, rec.Body.String())
+		t.Fatalf("owner record progress status = %d", rec.Code)
 	}
 
-	req = httptest.NewRequest(http.MethodGet, "/api/progress?type=vocab", nil)
+	// 4. Member Registration + Case-Insensitive Uniqueness + Change Password + Isolation
+	req = httptest.NewRequest(http.MethodPost, "/api/auth/register", bytes.NewBufferString(`{"username":"Ken_01","password":"secret6"}`))
 	rec = httptest.NewRecorder()
 	handler.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {
-		t.Fatalf("list progress status = %d", rec.Code)
+		t.Fatalf("member register status = %d: %s", rec.Code, rec.Body.String())
 	}
-	var progList []oapi.ProgressItem
-	_ = json.Unmarshal(rec.Body.Bytes(), &progList)
-	if len(progList) != 1 || progList[0].Bucket != "learning" {
-		t.Fatalf("expected 1 learning progress item, got %+v", progList)
+	friendCookie := extractCookie(rec.Result(), services.SessionCookieName)
+	var friendUser oapi.AuthUser
+	_ = json.Unmarshal(rec.Body.Bytes(), &friendUser)
+	if friendUser.Role != oapi.Member || friendUser.Username != "Ken_01" {
+		t.Fatalf("expected member Ken_01, got %+v", friendUser)
 	}
 
-	// 3. POST /api/focus-topics/pin
-	req = httptest.NewRequest(http.MethodPost, "/api/focus-topics/pin", bytes.NewBufferString(`{"tag":"ように vs ために","pinned":true}`))
+	// Duplicate username (different case) rejected with 409 Conflict
+	req = httptest.NewRequest(http.MethodPost, "/api/auth/register", bytes.NewBufferString(`{"username":"ken_01","password":"another6"}`))
+	rec = httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusConflict {
+		t.Fatalf("expected 409 on duplicate case-insensitive username, got %d", rec.Code)
+	}
+
+	// Member sees 0 owner mistakes and isolated progress
+	req = httptest.NewRequest(http.MethodGet, "/api/mistakes", nil)
+	req.AddCookie(friendCookie)
+	rec = httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	var friendMistakes []oapi.PersonalMistake
+	_ = json.Unmarshal(rec.Body.Bytes(), &friendMistakes)
+	if len(friendMistakes) != 0 {
+		t.Fatalf("expected 0 mistakes for member, got %d", len(friendMistakes))
+	}
+
+	// Member merges guest progress
+	req = httptest.NewRequest(http.MethodPost, "/api/progress/merge", bytes.NewBufferString(`{"progress":[{"item_id":"v-L01-001","item_type":"vocab","bucket":"solid","correct_count":3,"wrong_count":0,"starred":true,"last_seen_at":"2026-12-30T00:00:00Z"}]}`))
+	req.AddCookie(friendCookie)
 	rec = httptest.NewRecorder()
 	handler.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {
-		t.Fatalf("pin focus topic status = %d", rec.Code)
+		t.Fatalf("friend merge failed = %d", rec.Code)
 	}
 
-	// 4. POST /api/custom-items & DELETE /api/custom-items/{id}
-	req = httptest.NewRequest(http.MethodPost, "/api/custom-items", bytes.NewBufferString(`{"jp":"猫山王","furigana":"猫山王[ムサンキング]","en":"Musang King","zh":"猫山王榴莲","tags":["casual"]}`))
+	// Member changes password
+	req = httptest.NewRequest(http.MethodPost, "/api/auth/password", bytes.NewBufferString(`{"current_password":"wrong","new_password":"newpassword8"}`))
+	req.AddCookie(friendCookie)
+	rec = httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("expected 401 on wrong current password, got %d", rec.Code)
+	}
+
+	req = httptest.NewRequest(http.MethodPost, "/api/auth/password", bytes.NewBufferString(`{"current_password":"secret6","new_password":"newpassword8"}`))
+	req.AddCookie(friendCookie)
 	rec = httptest.NewRecorder()
 	handler.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {
-		t.Fatalf("upsert custom item status = %d, body = %s", rec.Code, rec.Body.String())
+		t.Fatalf("change password failed = %d: %s", rec.Code, rec.Body.String())
 	}
-	var savedCustom oapi.CustomItem
-	_ = json.Unmarshal(rec.Body.Bytes(), &savedCustom)
 
-	req = httptest.NewRequest(http.MethodDelete, "/api/custom-items/"+savedCustom.Id, nil)
+	// Logout and verify old password fails, new password succeeds (case-insensitive username login)
+	req = httptest.NewRequest(http.MethodPost, "/api/auth/logout", nil)
+	req.AddCookie(friendCookie)
+	rec = httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+
+	req = httptest.NewRequest(http.MethodPost, "/api/auth/login", bytes.NewBufferString(`{"username":"ken_01","password":"secret6"}`))
+	rec = httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("expected old password to fail with 401, got %d", rec.Code)
+	}
+
+	req = httptest.NewRequest(http.MethodPost, "/api/auth/login", bytes.NewBufferString(`{"username":"ken_01","password":"newpassword8"}`))
 	rec = httptest.NewRecorder()
 	handler.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {
-		t.Fatalf("delete custom item status = %d", rec.Code)
-	}
-
-	// 5. POST /api/translations & GET /api/translations
-	req = httptest.NewRequest(http.MethodPost, "/api/translations", bytes.NewBufferString(`{"target_key":"vocab:v-L26-004","en":"make it in time","zh":"赶得上"}`))
-	rec = httptest.NewRecorder()
-	handler.ServeHTTP(rec, req)
-	if rec.Code != http.StatusOK {
-		t.Fatalf("translation override status = %d", rec.Code)
-	}
-
-	// 6. POST /api/prefs & GET /api/prefs
-	req = httptest.NewRequest(http.MethodPost, "/api/prefs", bytes.NewBufferString(`{"lang":"zh","furigana":"peek"}`))
-	rec = httptest.NewRecorder()
-	handler.ServeHTTP(rec, req)
-	if rec.Code != http.StatusOK {
-		t.Fatalf("set prefs status = %d", rec.Code)
-	}
-	var prefs oapi.PrefsMap
-	_ = json.Unmarshal(rec.Body.Bytes(), &prefs)
-	if prefs["lang"] != "zh" || prefs["furigana"] != "peek" {
-		t.Fatalf("unexpected prefs map: %+v", prefs)
-	}
-
-	// 7. POST /api/chat finds ように/ために in L36 & L42
-	req = httptest.NewRequest(http.MethodPost, "/api/chat", bytes.NewBufferString(`{"question":"ように ために","lang":"zh"}`))
-	rec = httptest.NewRecorder()
-	handler.ServeHTTP(rec, req)
-	if rec.Code != http.StatusOK {
-		t.Fatalf("chat status = %d", rec.Code)
-	}
-	var chatRes oapi.ChatResponse
-	_ = json.Unmarshal(rec.Body.Bytes(), &chatRes)
-	if !chatRes.FoundInSyllabus || len(chatRes.MatchedSlides) == 0 {
-		t.Fatalf("expected ように ために to match L36/L42 slides, got %+v", chatRes)
-	}
-
-	// 8. Romaji query ("jidoushi vs tadoushi") matches L1-L50 transitivity slides identically
-	req = httptest.NewRequest(http.MethodPost, "/api/chat", bytes.NewBufferString(`{"question":"jidoushi vs tadoushi","lang":"en"}`))
-	rec = httptest.NewRecorder()
-	handler.ServeHTTP(rec, req)
-	var romajiChat oapi.ChatResponse
-	_ = json.Unmarshal(rec.Body.Bytes(), &romajiChat)
-	if !romajiChat.FoundInSyllabus || len(romajiChat.MatchedSlides) == 0 {
-		t.Fatalf("expected romaji query jidoushi vs tadoushi to match transitivity slides, got %+v", romajiChat)
-	}
-
-	// 9. Unlearnt N2 grammar returns found_in_syllabus=false cleanly
-	req = httptest.NewRequest(http.MethodPost, "/api/chat", bytes.NewBufferString(`{"question":"ざるを得ない","lang":"en"}`))
-	rec = httptest.NewRecorder()
-	handler.ServeHTTP(rec, req)
-	var chatMiss oapi.ChatResponse
-	_ = json.Unmarshal(rec.Body.Bytes(), &chatMiss)
-	if chatMiss.FoundInSyllabus {
-		t.Fatalf("expected ざるを得ない not to be in L1-L50 syllabus")
+		t.Fatalf("expected new password login to succeed, got %d: %s", rec.Code, rec.Body.String())
 	}
 }

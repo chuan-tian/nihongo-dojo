@@ -12,6 +12,12 @@ get:
             type: array
             items:
               $ref: ../components/dojo.yaml#/FocusTopic
+    "401":
+      description: Authentication required
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
     "500":
       description: Database read error
       content:
@@ -39,6 +45,12 @@ post:
             $ref: ../components/dojo.yaml#/FocusTopic
     "400":
       description: Invalid focus topic payload
+      content:
+        application/json:
+          schema:
+            $ref: ../components/commons.yaml#/ErrorResponse
+    "401":
+      description: Authentication required
       content:
         application/json:
           schema:

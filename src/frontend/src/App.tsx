@@ -1,8 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
   Headphones,
   Home,
+  KeyRound,
+  LogIn,
+  LogOut,
   MessageCircle,
   Moon,
   Pin,
@@ -13,8 +16,10 @@ import {
   Trash2,
   Zap,
 } from 'lucide-react';
+import { AuthModal, ChangePasswordModal } from './components/AuthModal';
 import { EditTranslationModal } from './components/EditTranslationModal';
 import { FuriganaText } from './components/FuriganaText';
+import { KanaChartCard } from './components/KanaChartCard';
 import { QuickAddModal } from './components/QuickAddModal';
 import { api } from './lib/api';
 import {
@@ -29,6 +34,7 @@ import { ReadingDojo } from './modules/ReadingDojo';
 import { SearchAndChat } from './modules/SearchAndChat';
 import { VocabTrainer } from './modules/VocabTrainer';
 import type {
+  AuthUser,
   CasualConversation,
   CustomItem,
   FocusTopic,
@@ -83,6 +89,10 @@ export function App() {
   const [furigana, setFurigana] = useState<FuriganaMode>('on');
   const [lessonRange, setLessonRange] = useState<[number, number]>([1, 50]);
 
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
+
   const [loading, setLoading] = useState(true);
   const [vocab, setVocab] = useState<VocabItem[]>([]);
   const [grammar, setGrammar] = useState<GrammarQuestion[]>([]);
@@ -116,45 +126,67 @@ export function App() {
     return () => registerAudioVolumeRemoteSync(null);
   }, []);
 
+  const hydrateUserState = useCallback(async () => {
+    const [prefs, topics, prog, customs, ovs, ownerMistakes] = await Promise.all([
+      api.getPrefs(),
+      api.getFocusTopics(),
+      api.getProgress(),
+      api.getCustomItems(),
+      api.getTranslations(),
+      api.getMistakes(),
+    ]);
+    setFocusTopics(topics);
+    setProgress(prog);
+    setCustomItems(customs);
+    setOverrides(ovs);
+    setMistakes(ownerMistakes);
+
+    if (prefs.theme === 'dark' || prefs.theme === 'matcha') setTheme(prefs.theme);
+    if (prefs.lang === 'en' || prefs.lang === 'zh') setLang(prefs.lang);
+    if (prefs.furigana === 'on' || prefs.furigana === 'peek' || prefs.furigana === 'off') setFurigana(prefs.furigana);
+    if (prefs.lesson_min && prefs.lesson_max) {
+      setLessonRange([Number(prefs.lesson_min) || 1, Number(prefs.lesson_max) || 50]);
+    }
+    if (prefs.audio_volume !== undefined) {
+      setAudioVolumeState(Number(prefs.audio_volume), prefs.audio_muted === 'true', false);
+    }
+  }, []);
+
   useEffect(() => {
     (async () => {
       try {
-        const [data, prefs, topics, prog, customs, ovs] = await Promise.all([
-          api.loadDatasets(),
-          api.getPrefs(),
-          api.getFocusTopics(),
-          api.getProgress(),
-          api.getCustomItems(),
-          api.getTranslations(),
-        ]);
+        const [data, auth] = await Promise.all([api.loadDatasets(), api.getAuthStatus()]);
         setVocab(data.vocab);
         setGrammar(data.grammar);
         setSlides(data.slides);
         setListening(data.listening);
         setReadings(data.readings);
         setCasual(data.casual);
-        setMistakes(data.mistakes);
         setTransitivity(data.transitivity);
         setKanjiReadings(data.kanjiReadings);
-        setFocusTopics(topics);
-        setProgress(prog);
-        setCustomItems(customs);
-        setOverrides(ovs);
 
-        if (prefs.theme === 'dark' || prefs.theme === 'matcha') setTheme(prefs.theme);
-        if (prefs.lang === 'en' || prefs.lang === 'zh') setLang(prefs.lang);
-        if (prefs.furigana === 'on' || prefs.furigana === 'peek' || prefs.furigana === 'off') setFurigana(prefs.furigana);
-        if (prefs.lesson_min && prefs.lesson_max) {
-          setLessonRange([Number(prefs.lesson_min) || 1, Number(prefs.lesson_max) || 50]);
+        setAuthUser(auth.user || null);
+
+        if (auth.authenticated && auth.user) {
+          await api.mergeGuestToAccountIfPresent();
         }
-        if (prefs.audio_volume !== undefined) {
-          setAudioVolumeState(Number(prefs.audio_volume), prefs.audio_muted === 'true', false);
-        }
+        await hydrateUserState();
       } finally {
         setLoading(false);
       }
     })();
-  }, []);
+  }, [hydrateUserState]);
+
+  const handleSignedIn = async (user: AuthUser) => {
+    setAuthUser(user);
+    await hydrateUserState();
+  };
+
+  const handleLogout = async () => {
+    await api.logout();
+    setAuthUser(null);
+    await hydrateUserState();
+  };
 
   const updatePref = (patch: Record<string, string>) => {
     void api.setPrefs(patch);
@@ -228,6 +260,15 @@ export function App() {
     setEditTrans({ key, jp, en, zh });
   };
 
+  const headerTitle = authUser
+    ? lang === 'zh'
+      ? `${authUser.username} の日本語道場`
+      : `${authUser.username}'s Nihongo Dojo`
+    : 'Nihongo Dojo';
+
+  const heroTitle = authUser ? `おかえり、${authUser.username}さん！` : 'Nihongo Dojo — 日本語道場';
+  const isOwner = authUser?.role === 'owner';
+
   return (
     <div className={`min-h-screen furi-${furigana}`}>
       <header
@@ -242,7 +283,7 @@ export function App() {
             >
               日
             </span>
-            <span>Nihongo Dojo</span>
+            <span>{headerTitle}</span>
           </button>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -322,6 +363,42 @@ export function App() {
             >
               <Plus size={14} /> {lang === 'en' ? 'Add' : '添加'}
             </button>
+
+            {authUser ? (
+              <div
+                className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold"
+                style={{ borderColor: 'var(--border)', background: 'var(--surface-soft)' }}
+              >
+                <span>
+                  {isOwner ? '👑' : '👤'} {authUser.username}
+                </span>
+                {!isOwner && (
+                  <button
+                    onClick={() => setShowPasswordModal(true)}
+                    className="opacity-65 hover:opacity-100 cursor-pointer"
+                    title={lang === 'zh' ? '修改密码' : 'Change password'}
+                  >
+                    <KeyRound size={13} />
+                  </button>
+                )}
+                <button
+                  onClick={() => void handleLogout()}
+                  className="opacity-65 hover:opacity-100 cursor-pointer"
+                  title={lang === 'zh' ? '退出登录' : 'Sign out'}
+                >
+                  <LogOut size={13} />
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => setShowAuthModal(true)}
+                className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-bold cursor-pointer"
+                style={{ borderColor: 'var(--primary)', background: 'var(--primary-soft)', color: 'var(--primary)' }}
+              >
+                <LogIn size={13} />
+                <span>{lang === 'zh' ? '访客 · 登录' : 'Guest · Sign In'}</span>
+              </button>
+            )}
           </div>
         </div>
       </header>
@@ -358,10 +435,10 @@ export function App() {
                 >
                   🌱{' '}
                   {lang === 'en'
-                    ? `No-Guilt Learning · L${lessonRange[0]}–L${lessonRange[1]} Active`
-                    : `无压力学习 · 当前范围 L${lessonRange[0]}–L${lessonRange[1]}`}
+                    ? `${authUser ? 'Synced Profile' : 'Guest Mode (Local Browser)'} · L${lessonRange[0]}–L${lessonRange[1]} Active`
+                    : `${authUser ? '账号已同步' : '访客模式（保存在本地浏览器）'} · 当前范围 L${lessonRange[0]}–L${lessonRange[1]}`}
                 </span>
-                <h1 className="m-0 text-2xl font-extrabold">Nihongo Dojo — 日本語道場</h1>
+                <h1 className="m-0 text-2xl font-extrabold">{heroTitle}</h1>
                 <p className="mt-1.5 text-sm" style={{ color: 'var(--muted)' }}>
                   {lang === 'en'
                     ? `Zero overdue piles, zero streak guilt. ${solidCount} items marked solid so far · ${Object.keys(overrides).length} custom translation tweaks saved.`
@@ -513,7 +590,9 @@ export function App() {
               ))}
             </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <KanaChartCard lang={lang} />
+
+            <div className={`grid grid-cols-1 gap-4 ${isOwner ? 'md:grid-cols-2' : ''}`}>
               <div className="dojo-card p-4">
                 <div className="mb-2 flex items-center justify-between">
                   <h3 className="m-0 text-sm font-extrabold">
@@ -533,8 +612,12 @@ export function App() {
                 {filteredCustomItems.length === 0 ? (
                   <p className="text-xs" style={{ color: 'var(--muted)' }}>
                     {lang === 'en'
-                      ? 'Click "+ Add" anytime to jot down a new word or grammar note from class — synced via SQLite!'
-                      : '随时点击右上角「+ 添加」记录课堂新词或语法笔记，自动同步保存！'}
+                      ? authUser
+                        ? 'Click "+ Add" anytime to jot down a new word or grammar note — synced to your account!'
+                        : 'Click "+ Add" anytime to jot down a word or note in this browser — sign in anytime to sync across devices!'
+                      : authUser
+                        ? '随时点击右上角「+ 添加」记录课堂新词或语法笔记，自动同步至你的个人账号！'
+                        : '随时点击右上角「+ 添加」在本地浏览器记录新词或笔记，登录后自动同步至个人账号！'}
                   </p>
                 ) : (
                   <div className="space-y-2">
@@ -558,26 +641,28 @@ export function App() {
                 )}
               </div>
 
-              <div className="dojo-card p-4">
-                <h3 className="m-0 mb-2 text-sm font-extrabold">
-                  ⭐{' '}
-                  {lang === 'en'
-                    ? `Class Traps & Mistakes (${filteredMistakes.length} from homework)`
-                    : `课堂易错本（来自手写作业 ${filteredMistakes.length} 条）`}
-                </h3>
-                <div className="space-y-2">
-                  {filteredMistakes.slice(0, 3).map((m) => (
-                    <div key={m.id} className="rounded-xl p-2.5 text-xs" style={{ background: 'var(--surface-soft)' }}>
-                      <div className="font-bold">
-                        L{m.lesson} · {m.correct_answer}
+              {isOwner && (
+                <div className="dojo-card p-4">
+                  <h3 className="m-0 mb-2 text-sm font-extrabold">
+                    ⭐{' '}
+                    {lang === 'en'
+                      ? `Class Traps & Mistakes (${filteredMistakes.length} from homework)`
+                      : `课堂易错本（来自手写作业 ${filteredMistakes.length} 条）`}
+                  </h3>
+                  <div className="space-y-2">
+                    {filteredMistakes.slice(0, 3).map((m) => (
+                      <div key={m.id} className="rounded-xl p-2.5 text-xs" style={{ background: 'var(--surface-soft)' }}>
+                        <div className="font-bold">
+                          L{m.lesson} · {m.correct_answer}
+                        </div>
+                        <div className="mt-0.5" style={{ color: 'var(--muted)' }}>
+                          {lang === 'en' ? m.explanation_en : m.explanation_zh}
+                        </div>
                       </div>
-                      <div className="mt-0.5" style={{ color: 'var(--muted)' }}>
-                        {lang === 'en' ? m.explanation_en : m.explanation_zh}
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         ) : tab === 'vocab' ? (
@@ -628,6 +713,7 @@ export function App() {
             lang={lang}
             overrides={overrides}
             onEditTranslation={openEditModal}
+            userName={authUser?.username}
           />
         ) : (
           <SearchAndChat
@@ -643,6 +729,20 @@ export function App() {
         )}
       </main>
 
+      {showAuthModal && (
+        <AuthModal
+          lang={lang}
+          onClose={() => setShowAuthModal(false)}
+          onSignedIn={handleSignedIn}
+        />
+      )}
+      {showPasswordModal && authUser && !isOwner && (
+        <ChangePasswordModal
+          lang={lang}
+          username={authUser.username}
+          onClose={() => setShowPasswordModal(false)}
+        />
+      )}
       {showAddModal && <QuickAddModal onClose={() => setShowAddModal(false)} onSave={handleSaveCustom} />}
       {editTrans && (
         <EditTranslationModal

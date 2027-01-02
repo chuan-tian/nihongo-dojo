@@ -1,0 +1,12 @@
+post:
+  tags:
+    - auth
+  summary: Revoke current session and clear session cookie
+  operationId: logout-session
+  responses:
+    "200":
+      description: Logged out cleanly
+      content:
+        application/json:
+          schema:
+            $ref: ../components/dojo.yaml#/LogoutResponse

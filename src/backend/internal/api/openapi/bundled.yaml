@@ -1,14 +1,17 @@
 openapi: 3.0.3
 info:
   title: Nihongo Dojo API
-  version: 1.0.0
+  version: 1.2.0
   description: |
-    Zero-stress Japanese learning platform API covering mastery progress tracking,
-    evolvable focus topics, custom vocabulary/notes, translation overrides, user preferences,
-    and the L1–L50 Syllabus-Aware AI Sensei chatbot.
+    Zero-stress Japanese learning platform API covering multi-user username/password authentication,
+    per-user mastery progress tracking, guest-to-account progress merge, evolvable focus topics,
+    custom vocabulary/notes, translation overrides, user preferences, owner-only homework mistakes,
+    and the L1–L50 Syllabus-Aware AI Sensei chatbot (with Guest/Member BYOK Gemini support).
 tags:
   - name: system
     description: Service health and syllabus index telemetry
+  - name: auth
+    description: Multi-user username/password session authentication and password management
   - name: progress
     description: Decay-free mastery bucket tracking across vocab, grammar, reading, listening, and casual drills
   - name: focus
@@ -18,7 +21,9 @@ tags:
   - name: translations
     description: In-app English and Simplified Chinese translation overrides
   - name: prefs
-    description: Persistent UI preferences (theme, language, furigana mode, lesson range)
+    description: Persistent UI preferences (theme, language, furigana mode, lesson range, audio volume)
+  - name: mistakes
+    description: Owner-only handwritten homework traps and mistake log
   - name: chat
     description: Syllabus-aware L1–L50 RAG and optional Gemini Free-Tier AI Sensei
 paths:
@@ -35,6 +40,161 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HealthResponse'
+  /api/auth/me:
+    get:
+      tags:
+        - auth
+      summary: Inspect current session authentication status and enabled login methods
+      operationId: get-auth-status
+      responses:
+        '200':
+          description: Current user profile (if signed in) and available authentication providers
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthStatusResponse'
+  /api/auth/register:
+    post:
+      tags:
+        - auth
+      summary: Register a new member account with unique username and password
+      operationId: register-user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CredentialsRequest'
+      responses:
+        '200':
+          description: Created member profile (sets HttpOnly dojo_session cookie)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthUser'
+        '400':
+          description: Invalid username or password format
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Username already taken
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Too many registration attempts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/auth/login:
+    post:
+      tags:
+        - auth
+      summary: Sign in with username and password (supports both owner and registered members)
+      operationId: login-user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CredentialsRequest'
+      responses:
+        '200':
+          description: Authenticated user profile (sets HttpOnly dojo_session cookie)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthUser'
+        '400':
+          description: Missing username or password
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Invalid username or password
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Too many login attempts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/auth/password:
+    post:
+      tags:
+        - auth
+      summary: Change password for the currently signed-in member account
+      operationId: change-password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+      responses:
+        '200':
+          description: Password updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangePasswordResponse'
+        '400':
+          description: Invalid password format
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Not signed in or current password incorrect
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Owner password is managed via .env OWNER_PASSWORD
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Database error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/auth/logout:
+    post:
+      tags:
+        - auth
+      summary: Revoke current session and clear session cookie
+      operationId: logout-session
+      responses:
+        '200':
+          description: Logged out cleanly
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogoutResponse'
   /api/progress:
     get:
       tags:
@@ -57,6 +217,12 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/ProgressItem'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: Database read error
           content:
@@ -87,8 +253,51 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: Database write error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/progress/merge:
+    post:
+      tags:
+        - progress
+      summary: Merge anonymous browser guest progress into the signed-in user profile
+      operationId: merge-guest-progress
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MergeProgressRequest'
+      responses:
+        '200':
+          description: Guest progress merged into signed-in user account
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MergeProgressResponse'
+        '400':
+          description: Invalid merge payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Database error
           content:
             application/json:
               schema:
@@ -108,6 +317,12 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/FocusTopic'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: Database read error
           content:
@@ -134,6 +349,12 @@ paths:
                 $ref: '#/components/schemas/FocusTopic'
         '400':
           description: Invalid focus topic payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication required
           content:
             application/json:
               schema:
@@ -171,6 +392,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: Database write error
           content:
@@ -192,6 +419,12 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/CustomItem'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: Database read error
           content:
@@ -222,6 +455,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: Database write error
           content:
@@ -248,6 +487,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeleteResponse'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: Database delete error
           content:
@@ -267,6 +512,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TranslationOverridesMap'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: Database read error
           content:
@@ -297,6 +548,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: Database write error
           content:
@@ -316,6 +573,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PrefsMap'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: Database read error
           content:
@@ -346,12 +609,33 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: Database write error
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+  /api/mistakes:
+    get:
+      tags:
+        - mistakes
+      summary: List personal handwritten homework mistakes (visible to owner role only)
+      operationId: list-mistakes
+      responses:
+        '200':
+          description: Array of personal homework mistakes (empty array for guests and member accounts)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PersonalMistake'
   /api/chat:
     post:
       tags:
@@ -403,40 +687,48 @@ components:
         gemini_enabled:
           type: boolean
           example: false
-    ProgressItem:
+    AuthUser:
       type: object
       required:
-        - item_id
-        - item_type
-        - bucket
-        - correct_count
-        - wrong_count
-        - starred
-        - last_seen_at
+        - id
+        - username
+        - role
       properties:
-        item_id:
+        id:
           type: string
-          example: v-L26-004
-        item_type:
+          example: u-8f3c12a0
+        username:
           type: string
-          description: Learning module category (vocab, grammar, listening, reading, casual).
-          example: vocab
-        bucket:
+          example: ken_01
+        role:
           type: string
-          description: Decay-free mastery bucket (new, learning, shaky, solid).
-          example: learning
-        correct_count:
-          type: integer
-          example: 2
-        wrong_count:
-          type: integer
-          example: 0
-        starred:
+          enum:
+            - owner
+            - member
+    AuthStatusResponse:
+      type: object
+      required:
+        - authenticated
+      properties:
+        authenticated:
           type: boolean
-          example: false
-        last_seen_at:
+        user:
+          $ref: '#/components/schemas/AuthUser'
+    CredentialsRequest:
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
           type: string
-          example: '2026-12-23T08:00:00Z'
+          minLength: 3
+          maxLength: 64
+          example: ken_01
+        password:
+          type: string
+          minLength: 6
+          maxLength: 128
     HTTPStatusEnum:
       type: integer
       enum:
@@ -445,6 +737,7 @@ components:
         - 401
         - 403
         - 404
+        - 409
         - 429
         - 500
         - 502
@@ -479,6 +772,66 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ErrorMessage'
+    ChangePasswordRequest:
+      type: object
+      required:
+        - current_password
+        - new_password
+      properties:
+        current_password:
+          type: string
+        new_password:
+          type: string
+          minLength: 6
+          maxLength: 128
+    ChangePasswordResponse:
+      type: object
+      required:
+        - updated
+      properties:
+        updated:
+          type: boolean
+    LogoutResponse:
+      type: object
+      required:
+        - logged_out
+      properties:
+        logged_out:
+          type: boolean
+    ProgressItem:
+      type: object
+      required:
+        - item_id
+        - item_type
+        - bucket
+        - correct_count
+        - wrong_count
+        - starred
+        - last_seen_at
+      properties:
+        item_id:
+          type: string
+          example: v-L26-004
+        item_type:
+          type: string
+          description: Learning module category (vocab, grammar, listening, reading, casual).
+          example: vocab
+        bucket:
+          type: string
+          description: Decay-free mastery bucket (new, learning, shaky, solid).
+          example: learning
+        correct_count:
+          type: integer
+          example: 2
+        wrong_count:
+          type: integer
+          example: 0
+        starred:
+          type: boolean
+          example: false
+        last_seen_at:
+          type: string
+          example: '2026-12-23T08:00:00Z'
     RecordProgressRequest:
       type: object
       required:
@@ -496,6 +849,88 @@ components:
         starred:
           type: boolean
           description: Optional bookmark star override; when set, toggles star without incrementing attempt counters.
+    UpsertCustomItemRequest:
+      type: object
+      required:
+        - jp
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+        lesson:
+          type: integer
+        jp:
+          type: string
+        furigana:
+          type: string
+        romaji:
+          type: string
+        en:
+          type: string
+        zh:
+          type: string
+        notes:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        created_at:
+          type: string
+    TranslationOverride:
+      type: object
+      required:
+        - target_key
+        - en
+        - zh
+        - updated_at
+      properties:
+        target_key:
+          type: string
+          example: vocab:v-L26-004
+        en:
+          type: string
+          example: make it in time
+        zh:
+          type: string
+          example: 赶得上
+        updated_at:
+          type: string
+    TranslationOverridesMap:
+      type: object
+      additionalProperties:
+        $ref: '#/components/schemas/TranslationOverride'
+    PrefsMap:
+      type: object
+      additionalProperties:
+        type: string
+    MergeProgressRequest:
+      type: object
+      properties:
+        progress:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProgressItem'
+        custom_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/UpsertCustomItemRequest'
+        translations:
+          $ref: '#/components/schemas/TranslationOverridesMap'
+        pinned_tags:
+          type: array
+          items:
+            type: string
+        prefs:
+          $ref: '#/components/schemas/PrefsMap'
+    MergeProgressResponse:
+      type: object
+      required:
+        - merged
+      properties:
+        merged:
+          type: boolean
     FocusTopic:
       type: object
       required:
@@ -608,35 +1043,6 @@ components:
             type: string
         created_at:
           type: string
-    UpsertCustomItemRequest:
-      type: object
-      required:
-        - jp
-      properties:
-        id:
-          type: string
-        kind:
-          type: string
-        lesson:
-          type: integer
-        jp:
-          type: string
-        furigana:
-          type: string
-        romaji:
-          type: string
-        en:
-          type: string
-        zh:
-          type: string
-        notes:
-          type: string
-        tags:
-          type: array
-          items:
-            type: string
-        created_at:
-          type: string
     DeleteResponse:
       type: object
       required:
@@ -645,29 +1051,6 @@ components:
         deleted:
           type: boolean
           example: true
-    TranslationOverride:
-      type: object
-      required:
-        - target_key
-        - en
-        - zh
-        - updated_at
-      properties:
-        target_key:
-          type: string
-          example: vocab:v-L26-004
-        en:
-          type: string
-          example: make it in time
-        zh:
-          type: string
-          example: 赶得上
-        updated_at:
-          type: string
-    TranslationOverridesMap:
-      type: object
-      additionalProperties:
-        $ref: '#/components/schemas/TranslationOverride'
     UpsertTranslationRequest:
       type: object
       required:
@@ -679,10 +1062,42 @@ components:
           type: string
         zh:
           type: string
-    PrefsMap:
+    PersonalMistake:
       type: object
-      additionalProperties:
-        type: string
+      required:
+        - id
+        - lesson
+        - category
+        - prompt_or_context
+        - your_answer_or_note
+        - correct_answer
+        - explanation_en
+        - explanation_zh
+        - tags
+        - source_file
+      properties:
+        id:
+          type: string
+        lesson:
+          type: integer
+        category:
+          type: string
+        prompt_or_context:
+          type: string
+        your_answer_or_note:
+          type: string
+        correct_answer:
+          type: string
+        explanation_en:
+          type: string
+        explanation_zh:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        source_file:
+          type: string
     ChatRequest:
       type: object
       required:
@@ -697,6 +1112,9 @@ components:
             - en
             - zh
           example: en
+        gemini_api_key:
+          type: string
+          description: Optional visitor-supplied Google AI Studio API key (used by Guests and Members without touching the owner's server key).
     SlideIndexItem:
       type: object
       required:

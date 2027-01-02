@@ -21,6 +21,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Inspect current session authentication status and enabled login methods */
+        get: operations["get-auth-status"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Register a new member account with unique username and password */
+        post: operations["register-user"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign in with username and password (supports both owner and registered members) */
+        post: operations["login-user"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Change password for the currently signed-in member account */
+        post: operations["change-password"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Revoke current session and clear session cookie */
+        post: operations["logout-session"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/progress": {
         parameters: {
             query?: never;
@@ -33,6 +118,23 @@ export interface paths {
         put?: never;
         /** Record a quiz attempt or toggle item bookmark star */
         post: operations["record-progress"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/progress/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Merge anonymous browser guest progress into the signed-in user profile */
+        post: operations["merge-guest-progress"];
         delete?: never;
         options?: never;
         head?: never;
@@ -145,6 +247,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/mistakes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List personal handwritten homework mistakes (visible to owner role only) */
+        get: operations["list-mistakes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/chat": {
         parameters: {
             query?: never;
@@ -181,6 +300,51 @@ export interface components {
             /** @example false */
             gemini_enabled: boolean;
         };
+        AuthUser: {
+            /** @example u-8f3c12a0 */
+            id: string;
+            /** @example ken_01 */
+            username: string;
+            /** @enum {string} */
+            role: "owner" | "member";
+        };
+        AuthStatusResponse: {
+            authenticated: boolean;
+            user?: components["schemas"]["AuthUser"];
+        };
+        CredentialsRequest: {
+            /** @example ken_01 */
+            username: string;
+            password: string;
+        };
+        /** @enum {integer} */
+        HTTPStatusEnum: 200 | 400 | 401 | 403 | 404 | 409 | 429 | 500 | 502 | 503;
+        ErrorMessage: {
+            /** @description Machine-readable error code. */
+            code: string;
+            /** @description Human-readable error details. */
+            message: string;
+            /**
+             * Format: date-time
+             * @description UTC timestamp when the error occurred.
+             */
+            timestamp: string;
+        };
+        /** @description Standard error payload returned for non-2xx JSON responses. */
+        ErrorResponse: {
+            http_status_code: components["schemas"]["HTTPStatusEnum"];
+            messages: components["schemas"]["ErrorMessage"][];
+        };
+        ChangePasswordRequest: {
+            current_password: string;
+            new_password: string;
+        };
+        ChangePasswordResponse: {
+            updated: boolean;
+        };
+        LogoutResponse: {
+            logged_out: boolean;
+        };
         ProgressItem: {
             /** @example v-L26-004 */
             item_id: string;
@@ -203,24 +367,6 @@ export interface components {
             /** @example 2026-12-23T08:00:00Z */
             last_seen_at: string;
         };
-        /** @enum {integer} */
-        HTTPStatusEnum: 200 | 400 | 401 | 403 | 404 | 429 | 500 | 502 | 503;
-        ErrorMessage: {
-            /** @description Machine-readable error code. */
-            code: string;
-            /** @description Human-readable error details. */
-            message: string;
-            /**
-             * Format: date-time
-             * @description UTC timestamp when the error occurred.
-             */
-            timestamp: string;
-        };
-        /** @description Standard error payload returned for non-2xx JSON responses. */
-        ErrorResponse: {
-            http_status_code: components["schemas"]["HTTPStatusEnum"];
-            messages: components["schemas"]["ErrorMessage"][];
-        };
         RecordProgressRequest: {
             /** @example v-L26-004 */
             item_id: string;
@@ -230,6 +376,44 @@ export interface components {
             correct?: boolean;
             /** @description Optional bookmark star override; when set, toggles star without incrementing attempt counters. */
             starred?: boolean;
+        };
+        UpsertCustomItemRequest: {
+            id?: string;
+            kind?: string;
+            lesson?: number;
+            jp: string;
+            furigana?: string;
+            romaji?: string;
+            en?: string;
+            zh?: string;
+            notes?: string;
+            tags?: string[];
+            created_at?: string;
+        };
+        TranslationOverride: {
+            /** @example vocab:v-L26-004 */
+            target_key: string;
+            /** @example make it in time */
+            en: string;
+            /** @example 赶得上 */
+            zh: string;
+            updated_at: string;
+        };
+        TranslationOverridesMap: {
+            [key: string]: components["schemas"]["TranslationOverride"];
+        };
+        PrefsMap: {
+            [key: string]: string;
+        };
+        MergeProgressRequest: {
+            progress?: components["schemas"]["ProgressItem"][];
+            custom_items?: components["schemas"]["UpsertCustomItemRequest"][];
+            translations?: components["schemas"]["TranslationOverridesMap"];
+            pinned_tags?: string[];
+            prefs?: components["schemas"]["PrefsMap"];
+        };
+        MergeProgressResponse: {
+            merged: boolean;
         };
         FocusTopic: {
             /** @example 自動詞 vs 他動詞 */
@@ -285,42 +469,26 @@ export interface components {
             tags: string[];
             created_at: string;
         };
-        UpsertCustomItemRequest: {
-            id?: string;
-            kind?: string;
-            lesson?: number;
-            jp: string;
-            furigana?: string;
-            romaji?: string;
-            en?: string;
-            zh?: string;
-            notes?: string;
-            tags?: string[];
-            created_at?: string;
-        };
         DeleteResponse: {
             /** @example true */
             deleted: boolean;
-        };
-        TranslationOverride: {
-            /** @example vocab:v-L26-004 */
-            target_key: string;
-            /** @example make it in time */
-            en: string;
-            /** @example 赶得上 */
-            zh: string;
-            updated_at: string;
-        };
-        TranslationOverridesMap: {
-            [key: string]: components["schemas"]["TranslationOverride"];
         };
         UpsertTranslationRequest: {
             target_key: string;
             en?: string;
             zh?: string;
         };
-        PrefsMap: {
-            [key: string]: string;
+        PersonalMistake: {
+            id: string;
+            lesson: number;
+            category: string;
+            prompt_or_context: string;
+            your_answer_or_note: string;
+            correct_answer: string;
+            explanation_en: string;
+            explanation_zh: string;
+            tags: string[];
+            source_file: string;
         };
         ChatRequest: {
             /** @example ように ために */
@@ -330,6 +498,8 @@ export interface components {
              * @enum {string}
              */
             lang?: "en" | "zh";
+            /** @description Optional visitor-supplied Google AI Studio API key (used by Guests and Members without touching the owner's server key). */
+            gemini_api_key?: string;
         };
         SlideIndexItem: {
             id: string;
@@ -400,6 +570,226 @@ export interface operations {
             };
         };
     };
+    "get-auth-status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Current user profile (if signed in) and available authentication providers */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthStatusResponse"];
+                };
+            };
+        };
+    };
+    "register-user": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CredentialsRequest"];
+            };
+        };
+        responses: {
+            /** @description Created member profile (sets HttpOnly dojo_session cookie) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthUser"];
+                };
+            };
+            /** @description Invalid username or password format */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Username already taken */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too many registration attempts */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Database error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "login-user": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CredentialsRequest"];
+            };
+        };
+        responses: {
+            /** @description Authenticated user profile (sets HttpOnly dojo_session cookie) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthUser"];
+                };
+            };
+            /** @description Missing username or password */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid username or password */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too many login attempts */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Database error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "change-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangePasswordRequest"];
+            };
+        };
+        responses: {
+            /** @description Password updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChangePasswordResponse"];
+                };
+            };
+            /** @description Invalid password format */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not signed in or current password incorrect */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Owner password is managed via .env OWNER_PASSWORD */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Database error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "logout-session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Logged out cleanly */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LogoutResponse"];
+                };
+            };
+        };
+    };
     "list-progress": {
         parameters: {
             query?: {
@@ -419,6 +809,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProgressItem"][];
+                };
+            };
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
             /** @description Database read error */
@@ -463,7 +862,67 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description Database write error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "merge-guest-progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MergeProgressRequest"];
+            };
+        };
+        responses: {
+            /** @description Guest progress merged into signed-in user account */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MergeProgressResponse"];
+                };
+            };
+            /** @description Invalid merge payload */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Database error */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -490,6 +949,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FocusTopic"][];
+                };
+            };
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
             /** @description Database read error */
@@ -527,6 +995,15 @@ export interface operations {
             };
             /** @description Invalid focus topic payload */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Authentication required */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -576,6 +1053,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description Database write error */
             500: {
                 headers: {
@@ -603,6 +1089,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CustomItem"][];
+                };
+            };
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
             /** @description Database read error */
@@ -647,6 +1142,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description Database write error */
             500: {
                 headers: {
@@ -679,6 +1183,15 @@ export interface operations {
                     "application/json": components["schemas"]["DeleteResponse"];
                 };
             };
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description Database delete error */
             500: {
                 headers: {
@@ -706,6 +1219,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TranslationOverridesMap"];
+                };
+            };
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
             /** @description Database read error */
@@ -750,6 +1272,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description Database write error */
             500: {
                 headers: {
@@ -777,6 +1308,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PrefsMap"];
+                };
+            };
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
             /** @description Database read error */
@@ -821,6 +1361,15 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description Database write error */
             500: {
                 headers: {
@@ -828,6 +1377,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    "list-mistakes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of personal homework mistakes (empty array for guests and member accounts) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonalMistake"][];
                 };
             };
         };

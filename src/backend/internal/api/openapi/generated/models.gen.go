@@ -7,6 +7,24 @@ import (
 	"time"
 )
 
+// Defines values for AuthUserRole.
+const (
+	Member AuthUserRole = "member"
+	Owner  AuthUserRole = "owner"
+)
+
+// Valid indicates whether the value is a known member of the AuthUserRole enum.
+func (e AuthUserRole) Valid() bool {
+	switch e {
+	case Member:
+		return true
+	case Owner:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ChatRequestLang.
 const (
 	En ChatRequestLang = "en"
@@ -50,6 +68,7 @@ const (
 	N401 HTTPStatusEnum = 401
 	N403 HTTPStatusEnum = 403
 	N404 HTTPStatusEnum = 404
+	N409 HTTPStatusEnum = 409
 	N429 HTTPStatusEnum = 429
 	N500 HTTPStatusEnum = 500
 	N502 HTTPStatusEnum = 502
@@ -69,6 +88,8 @@ func (e HTTPStatusEnum) Valid() bool {
 		return true
 	case N404:
 		return true
+	case N409:
+		return true
 	case N429:
 		return true
 	case N500:
@@ -82,10 +103,39 @@ func (e HTTPStatusEnum) Valid() bool {
 	}
 }
 
+// AuthStatusResponse defines model for AuthStatusResponse.
+type AuthStatusResponse struct {
+	Authenticated bool      `json:"authenticated"`
+	User          *AuthUser `json:"user,omitempty"`
+}
+
+// AuthUser defines model for AuthUser.
+type AuthUser struct {
+	Id       string       `json:"id"`
+	Role     AuthUserRole `json:"role"`
+	Username string       `json:"username"`
+}
+
+// AuthUserRole defines model for AuthUser.Role.
+type AuthUserRole string
+
+// ChangePasswordRequest defines model for ChangePasswordRequest.
+type ChangePasswordRequest struct {
+	CurrentPassword string `json:"current_password"`
+	NewPassword     string `json:"new_password"`
+}
+
+// ChangePasswordResponse defines model for ChangePasswordResponse.
+type ChangePasswordResponse struct {
+	Updated bool `json:"updated"`
+}
+
 // ChatRequest defines model for ChatRequest.
 type ChatRequest struct {
-	Lang     *ChatRequestLang `json:"lang,omitempty"`
-	Question string           `json:"question"`
+	// GeminiApiKey Optional visitor-supplied Google AI Studio API key (used by Guests and Members without touching the owner's server key).
+	GeminiApiKey *string          `json:"gemini_api_key,omitempty"`
+	Lang         *ChatRequestLang `json:"lang,omitempty"`
+	Question     string           `json:"question"`
 }
 
 // ChatRequestLang defines model for ChatRequest.Lang.
@@ -103,6 +153,12 @@ type ChatResponse struct {
 
 // ChatResponseSource defines model for ChatResponse.Source.
 type ChatResponseSource string
+
+// CredentialsRequest defines model for CredentialsRequest.
+type CredentialsRequest struct {
+	Password string `json:"password"`
+	Username string `json:"username"`
+}
 
 // CustomItem defines model for CustomItem.
 type CustomItem struct {
@@ -165,6 +221,39 @@ type HealthResponse struct {
 	Ok            bool `json:"ok"`
 	SlidesIndexed int  `json:"slides_indexed"`
 	VocabIndexed  int  `json:"vocab_indexed"`
+}
+
+// LogoutResponse defines model for LogoutResponse.
+type LogoutResponse struct {
+	LoggedOut bool `json:"logged_out"`
+}
+
+// MergeProgressRequest defines model for MergeProgressRequest.
+type MergeProgressRequest struct {
+	CustomItems  *[]UpsertCustomItemRequest `json:"custom_items,omitempty"`
+	PinnedTags   *[]string                  `json:"pinned_tags,omitempty"`
+	Prefs        *PrefsMap                  `json:"prefs,omitempty"`
+	Progress     *[]ProgressItem            `json:"progress,omitempty"`
+	Translations *TranslationOverridesMap   `json:"translations,omitempty"`
+}
+
+// MergeProgressResponse defines model for MergeProgressResponse.
+type MergeProgressResponse struct {
+	Merged bool `json:"merged"`
+}
+
+// PersonalMistake defines model for PersonalMistake.
+type PersonalMistake struct {
+	Category         string   `json:"category"`
+	CorrectAnswer    string   `json:"correct_answer"`
+	ExplanationEn    string   `json:"explanation_en"`
+	ExplanationZh    string   `json:"explanation_zh"`
+	Id               string   `json:"id"`
+	Lesson           int      `json:"lesson"`
+	PromptOrContext  string   `json:"prompt_or_context"`
+	SourceFile       string   `json:"source_file"`
+	Tags             []string `json:"tags"`
+	YourAnswerOrNote string   `json:"your_answer_or_note"`
 }
 
 // PinFocusTopicRequest defines model for PinFocusTopicRequest.
@@ -285,6 +374,15 @@ type ListProgressParams struct {
 	Type *string `form:"type,omitempty" json:"type,omitempty"`
 }
 
+// LoginUserJSONRequestBody defines body for LoginUser for application/json ContentType.
+type LoginUserJSONRequestBody = CredentialsRequest
+
+// ChangePasswordJSONRequestBody defines body for ChangePassword for application/json ContentType.
+type ChangePasswordJSONRequestBody = ChangePasswordRequest
+
+// RegisterUserJSONRequestBody defines body for RegisterUser for application/json ContentType.
+type RegisterUserJSONRequestBody = CredentialsRequest
+
 // AskSenseiChatJSONRequestBody defines body for AskSenseiChat for application/json ContentType.
 type AskSenseiChatJSONRequestBody = ChatRequest
 
@@ -302,6 +400,9 @@ type SetPrefsJSONRequestBody = PrefsMap
 
 // RecordProgressJSONRequestBody defines body for RecordProgress for application/json ContentType.
 type RecordProgressJSONRequestBody = RecordProgressRequest
+
+// MergeGuestProgressJSONRequestBody defines body for MergeGuestProgress for application/json ContentType.
+type MergeGuestProgressJSONRequestBody = MergeProgressRequest
 
 // UpsertTranslationJSONRequestBody defines body for UpsertTranslation for application/json ContentType.
 type UpsertTranslationJSONRequestBody = UpsertTranslationRequest

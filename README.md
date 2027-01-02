@@ -118,41 +118,25 @@ If you have a domain on a free Cloudflare account (e.g. `yourdomain.com`), you g
 
 ---
 
-### Option B: Private Cloudflare Pages + Cloudflare D1 + Zero Trust Access (24/7 Cloud, \$0, No Domain Needed)
+### Option B (Live Cloud Deployment): Cloudflare Pages + Cloudflare D1 (`https://ct-nihongo-dojo.pages.dev`)
 
-If you want Nihongo Dojo **online 24/7 even when your laptop is completely shut down**, deploy it to **Cloudflare Pages + D1**.
-- **100% \$0 & No Custom Domain Needed**: Cloudflare Pages provides a free `https://nihongo-dojo-xxx.pages.dev` URL with built-in **Zero Trust Access** email-OTP locking!
-- **Full Feature Parity**: [`functions/api/[[route]].ts`](./functions/api/[[route]].ts) implements 100% of the OpenAPI endpoints on Cloudflare D1.
-- **Database Note**: Because your laptop is off, Option B stores cloud progress in **Cloudflare D1** rather than your local WSL2 `data/nihongo.db` (see Step 5 below if you want to copy your existing WSL2 `nihongo.db` progress up to D1).
+Nihongo Dojo is deployed 24/7 for **\$0/month** on **Cloudflare Pages + Cloudflare D1** (`nihongo-dojo-db`, APAC region), configured via [`wrangler.jsonc`](./wrangler.jsonc) and [`functions/api/[[route]].ts`](./functions/api/[[route]].ts).
 
-#### Step-by-Step Deployment from WSL2
-1. **Stage the production static bundle (`dist-cf/`)**:
-   ```bash
-   cd /home/chuantian/projects/nihongo-dojo
-   bash ./scripts/prepare_cloudflare_pages.sh
-   ```
-2. **Log in to Wrangler & create your free Cloudflare D1 SQLite database (once)**:
-   ```bash
-   npx wrangler login
-   npx wrangler d1 create nihongo-dojo-db
-   npx wrangler d1 execute nihongo-dojo-db --remote --file=./src/backend/internal/database/schema.sql
-   ```
-3. **Deploy Static Assets + Pages Functions (`functions/api/[[route]].ts`)**:
-   ```bash
-   npx wrangler pages deploy dist-cf --project-name nihongo-dojo
-   ```
-4. **Bind D1 & Lock Privately to ONLY Your Email**:
-   - In **Cloudflare Dashboard → Workers & Pages → `nihongo-dojo` → Settings**:
-     1. **Bindings → Add → D1 database**: Variable name = **`DB`**, Database = **`nihongo-dojo-db`**.
-     2. *(Optional)* **Variables and Secrets**: Add `GEMINI_API_KEY` if you want free-tier Gemini answers for unlearnt grammar.
-     3. **General → Access Policy → Enable**: Click **Manage Access policy** and set the **Allow** rule strictly to **Emails = `your-email@example.com`**.
-   - Re-run `npx wrangler pages deploy dist-cf --project-name nihongo-dojo` once after adding the `DB` binding.
-5. *(Optional)* **Copy Your WSL2 `data/nihongo.db` Progress into Cloudflare D1**:
-   ```bash
-   sqlite3 ./data/nihongo.db ".dump item_progress focus_topics custom_items translation_overrides user_prefs" \
-     | grep "^INSERT" > /tmp/dojo_sync.sql
-   npx wrangler d1 execute nihongo-dojo-db --remote --file=/tmp/dojo_sync.sql
-   ```
+#### Setting or Updating Your Owner Credentials on Cloudflare Pages
+Run these commands in WSL2 (prompts interactively so secrets never appear in shell history or Git):
+```bash
+cd /home/chuantian/projects/nihongo-dojo
+npx wrangler pages secret put OWNER_USERNAME --project-name ct-nihongo-dojo
+npx wrangler pages secret put OWNER_PASSWORD --project-name ct-nihongo-dojo
+# Optional: Owner-only Google AI Studio Free-Tier key
+npx wrangler pages secret put GEMINI_API_KEY --project-name ct-nihongo-dojo
+```
+
+#### Redeploying After Code or Lesson (`L51+`) Updates
+```bash
+cd /home/chuantian/projects/nihongo-dojo
+make cf-deploy
+```
 
 ---
 
@@ -177,17 +161,16 @@ Antigravity runs delta-only extraction (`scan_delta.py`), 3-layer validation, ha
 
 ---
 
-## 5. Future Vision: Multi-User Architecture for Sharing With Friends
+## 5. Multi-User Authentication & Sharing With Friends
 
-Right now, Nihongo Dojo is intentionally kept **zero-login and single-user** so your personal daily study has zero friction. When you decide to share Nihongo Dojo with classmates or friends in the future without anyone overwriting your SQLite progress, the planned **3-layer industry-standard architecture** works as follows:
+Nihongo Dojo includes built-in multi-user authentication and per-user SQLite/D1 partitioning so you can share a public link (via Cloudflare Tunnel or Cloudflare Pages + D1) without anyone overwriting your progress — **no Cloudflare Zero Trust Access gate required**:
 
-1. **Passwordless Authentication ("Zero Passwords to Remember or Store")**:
-   - **1-Click "Continue with Google" (Google OAuth2)** or **6-Digit Email One-Time Code (Email OTP / Cloudflare Access)**, issuing an `HttpOnly` session cookie (with optional Passkey / FaceID support).
-2. **Multi-Tenant `user_id` Partitioning + Owner/Member Roles**:
-   - Shared class curriculum (`slides`, `vocabulary`, `readings`, `casual`, `audio`) stays read-only and shared across everyone.
-   - All personal progress tables (`item_progress`, `focus_topics`, `custom_items`, `translation_overrides`, `user_prefs`) add `user_id` (`PRIMARY KEY (user_id, ...)`).
-   - Role-based isolation (`owner` vs. `member`) keeps personal exam traps (`personal_mistakes.json`) visible **only** to `owner`, while friends get their own clean progress & custom word lists.
-   - **Dynamic Per-User Naming**: The app defaults to neutral **`Nihongo Dojo`** when unauthenticated, and dynamically personalizes the header & greeting with the logged-in user's display name (`<User>'s Nihongo Dojo` / `<User>さんの日本語道場`) once signed in.
-3. **Local-First Anonymous Guest Mode ("Try Instantly, Sign In to Sync")**:
-   - Friends who open your shared link without signing in practice immediately in **Anonymous Guest Mode**, saving progress in their own browser `localStorage` / `IndexedDB` (all server database writes blocked).
-   - Whenever a guest chooses **"Sign in to Sync"** (via Google or 6-digit email OTP), a one-time `POST /api/progress/merge` imports their browser progress seamlessly into their new `user_id` profile.
+1. **Unified Username & Password Login (`HttpOnly` 90-Day Session Cookie, Zero Third-Party Auth Services)**:
+   - **Self-Service Member Registration (`POST /api/auth/register`)**: Friends create their own unique username (`3–64` characters: letters, numbers, `_`, `-`, case-insensitively unique) and password (`6–128` characters, salted & hashed via `PBKDF2-HMAC-SHA256`), with in-app **Change Password** (`POST /api/auth/password`).
+   - **Reserved Owner Login (`OWNER_USERNAME` + `OWNER_PASSWORD` in `.env`)**: Signing into the same unified Sign-In form with your `.env` owner credentials grants the `owner` role (`user_id = 'owner'`), unlocking your personal homework mistakes (`GET /api/mistakes`) and the server's `.env` `GEMINI_API_KEY`.
+2. **Multi-Tenant `user_id` Isolation & Dynamic Branding**:
+   - All personal tables (`item_progress`, `focus_topics`, `custom_items`, `translation_overrides`, `user_prefs`) are partitioned by `user_id`.
+   - Unauthenticated visitors see neutral **`Nihongo Dojo`**, while signed-in users get dynamic personalization (`<Name>'s Nihongo Dojo` / `おかえり、<Name>さん！` and `客（<Name>）` dialogue badges).
+3. **Anonymous Guest Mode + BYOK Gemini Key**:
+   - Visitors who haven't signed in practice immediately in **Anonymous Guest Mode** (`localStorage` only, zero server DB writes), and any guest progress automatically merges into their account (`POST /api/progress/merge`) when they sign in.
+   - Guests and `member` accounts can click **🔑 Gemini Key** in **Search & AI** to enter their own free Google AI Studio key (stored solely in their browser `localStorage`).

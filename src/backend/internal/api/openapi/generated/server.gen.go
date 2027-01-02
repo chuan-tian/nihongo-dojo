@@ -23,6 +23,21 @@ import (
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
+	// Sign in with username and password (supports both owner and registered members)
+	// (POST /api/auth/login)
+	LoginUser(w http.ResponseWriter, r *http.Request)
+	// Revoke current session and clear session cookie
+	// (POST /api/auth/logout)
+	LogoutSession(w http.ResponseWriter, r *http.Request)
+	// Inspect current session authentication status and enabled login methods
+	// (GET /api/auth/me)
+	GetAuthStatus(w http.ResponseWriter, r *http.Request)
+	// Change password for the currently signed-in member account
+	// (POST /api/auth/password)
+	ChangePassword(w http.ResponseWriter, r *http.Request)
+	// Register a new member account with unique username and password
+	// (POST /api/auth/register)
+	RegisterUser(w http.ResponseWriter, r *http.Request)
 	// Ask the Syllabus-Aware L1–L50 AI Sensei chatbot
 	// (POST /api/chat)
 	AskSenseiChat(w http.ResponseWriter, r *http.Request)
@@ -47,6 +62,9 @@ type ServerInterface interface {
 	// Service health and indexed syllabus count
 	// (GET /api/health)
 	GetHealth(w http.ResponseWriter, r *http.Request)
+	// List personal handwritten homework mistakes (visible to owner role only)
+	// (GET /api/mistakes)
+	ListMistakes(w http.ResponseWriter, r *http.Request)
 	// Get persistent UI preferences
 	// (GET /api/prefs)
 	GetPrefs(w http.ResponseWriter, r *http.Request)
@@ -59,6 +77,9 @@ type ServerInterface interface {
 	// Record a quiz attempt or toggle item bookmark star
 	// (POST /api/progress)
 	RecordProgress(w http.ResponseWriter, r *http.Request)
+	// Merge anonymous browser guest progress into the signed-in user profile
+	// (POST /api/progress/merge)
+	MergeGuestProgress(w http.ResponseWriter, r *http.Request)
 	// List all user translation overrides keyed by target_key
 	// (GET /api/translations)
 	ListTranslations(w http.ResponseWriter, r *http.Request)
@@ -75,6 +96,76 @@ type ServerInterfaceWrapper struct {
 }
 
 type MiddlewareFunc func(http.Handler) http.Handler
+
+// LoginUser operation middleware
+func (siw *ServerInterfaceWrapper) LoginUser(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.LoginUser(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// LogoutSession operation middleware
+func (siw *ServerInterfaceWrapper) LogoutSession(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.LogoutSession(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetAuthStatus operation middleware
+func (siw *ServerInterfaceWrapper) GetAuthStatus(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetAuthStatus(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ChangePassword operation middleware
+func (siw *ServerInterfaceWrapper) ChangePassword(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ChangePassword(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RegisterUser operation middleware
+func (siw *ServerInterfaceWrapper) RegisterUser(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RegisterUser(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
 
 // AskSenseiChat operation middleware
 func (siw *ServerInterfaceWrapper) AskSenseiChat(w http.ResponseWriter, r *http.Request) {
@@ -200,6 +291,20 @@ func (siw *ServerInterfaceWrapper) GetHealth(w http.ResponseWriter, r *http.Requ
 	handler.ServeHTTP(w, r)
 }
 
+// ListMistakes operation middleware
+func (siw *ServerInterfaceWrapper) ListMistakes(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListMistakes(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetPrefs operation middleware
 func (siw *ServerInterfaceWrapper) GetPrefs(w http.ResponseWriter, r *http.Request) {
 
@@ -266,6 +371,20 @@ func (siw *ServerInterfaceWrapper) RecordProgress(w http.ResponseWriter, r *http
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.RecordProgress(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// MergeGuestProgress operation middleware
+func (siw *ServerInterfaceWrapper) MergeGuestProgress(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.MergeGuestProgress(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -416,6 +535,16 @@ func HandlerWithOptions(si ServerInterface, options GorillaServerOptions) http.H
 		ErrorHandlerFunc:   options.ErrorHandlerFunc,
 	}
 
+	r.HandleFunc(options.BaseURL+"/api/auth/login", wrapper.LoginUser).Methods(http.MethodPost)
+
+	r.HandleFunc(options.BaseURL+"/api/auth/logout", wrapper.LogoutSession).Methods(http.MethodPost)
+
+	r.HandleFunc(options.BaseURL+"/api/auth/me", wrapper.GetAuthStatus).Methods(http.MethodGet)
+
+	r.HandleFunc(options.BaseURL+"/api/auth/password", wrapper.ChangePassword).Methods(http.MethodPost)
+
+	r.HandleFunc(options.BaseURL+"/api/auth/register", wrapper.RegisterUser).Methods(http.MethodPost)
+
 	r.HandleFunc(options.BaseURL+"/api/chat", wrapper.AskSenseiChat).Methods(http.MethodPost)
 
 	r.HandleFunc(options.BaseURL+"/api/custom-items", wrapper.ListCustomItems).Methods(http.MethodGet)
@@ -432,6 +561,8 @@ func HandlerWithOptions(si ServerInterface, options GorillaServerOptions) http.H
 
 	r.HandleFunc(options.BaseURL+"/api/health", wrapper.GetHealth).Methods(http.MethodGet)
 
+	r.HandleFunc(options.BaseURL+"/api/mistakes", wrapper.ListMistakes).Methods(http.MethodGet)
+
 	r.HandleFunc(options.BaseURL+"/api/prefs", wrapper.GetPrefs).Methods(http.MethodGet)
 
 	r.HandleFunc(options.BaseURL+"/api/prefs", wrapper.SetPrefs).Methods(http.MethodPost)
@@ -440,11 +571,289 @@ func HandlerWithOptions(si ServerInterface, options GorillaServerOptions) http.H
 
 	r.HandleFunc(options.BaseURL+"/api/progress", wrapper.RecordProgress).Methods(http.MethodPost)
 
+	r.HandleFunc(options.BaseURL+"/api/progress/merge", wrapper.MergeGuestProgress).Methods(http.MethodPost)
+
 	r.HandleFunc(options.BaseURL+"/api/translations", wrapper.ListTranslations).Methods(http.MethodGet)
 
 	r.HandleFunc(options.BaseURL+"/api/translations", wrapper.UpsertTranslation).Methods(http.MethodPost)
 
 	return r
+}
+
+type LoginUserRequestObject struct {
+	Body *LoginUserJSONRequestBody
+}
+
+type LoginUserResponseObject interface {
+	VisitLoginUserResponse(w http.ResponseWriter) error
+}
+
+type LoginUser200JSONResponse AuthUser
+
+func (response LoginUser200JSONResponse) VisitLoginUserResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type LoginUser400JSONResponse ErrorResponse
+
+func (response LoginUser400JSONResponse) VisitLoginUserResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type LoginUser401JSONResponse ErrorResponse
+
+func (response LoginUser401JSONResponse) VisitLoginUserResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type LoginUser429JSONResponse ErrorResponse
+
+func (response LoginUser429JSONResponse) VisitLoginUserResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type LoginUser500JSONResponse ErrorResponse
+
+func (response LoginUser500JSONResponse) VisitLoginUserResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type LogoutSessionRequestObject struct {
+}
+
+type LogoutSessionResponseObject interface {
+	VisitLogoutSessionResponse(w http.ResponseWriter) error
+}
+
+type LogoutSession200JSONResponse LogoutResponse
+
+func (response LogoutSession200JSONResponse) VisitLogoutSessionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAuthStatusRequestObject struct {
+}
+
+type GetAuthStatusResponseObject interface {
+	VisitGetAuthStatusResponse(w http.ResponseWriter) error
+}
+
+type GetAuthStatus200JSONResponse AuthStatusResponse
+
+func (response GetAuthStatus200JSONResponse) VisitGetAuthStatusResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ChangePasswordRequestObject struct {
+	Body *ChangePasswordJSONRequestBody
+}
+
+type ChangePasswordResponseObject interface {
+	VisitChangePasswordResponse(w http.ResponseWriter) error
+}
+
+type ChangePassword200JSONResponse ChangePasswordResponse
+
+func (response ChangePassword200JSONResponse) VisitChangePasswordResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ChangePassword400JSONResponse ErrorResponse
+
+func (response ChangePassword400JSONResponse) VisitChangePasswordResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ChangePassword401JSONResponse ErrorResponse
+
+func (response ChangePassword401JSONResponse) VisitChangePasswordResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ChangePassword403JSONResponse ErrorResponse
+
+func (response ChangePassword403JSONResponse) VisitChangePasswordResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ChangePassword500JSONResponse ErrorResponse
+
+func (response ChangePassword500JSONResponse) VisitChangePasswordResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RegisterUserRequestObject struct {
+	Body *RegisterUserJSONRequestBody
+}
+
+type RegisterUserResponseObject interface {
+	VisitRegisterUserResponse(w http.ResponseWriter) error
+}
+
+type RegisterUser200JSONResponse AuthUser
+
+func (response RegisterUser200JSONResponse) VisitRegisterUserResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RegisterUser400JSONResponse ErrorResponse
+
+func (response RegisterUser400JSONResponse) VisitRegisterUserResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RegisterUser409JSONResponse ErrorResponse
+
+func (response RegisterUser409JSONResponse) VisitRegisterUserResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RegisterUser429JSONResponse ErrorResponse
+
+func (response RegisterUser429JSONResponse) VisitRegisterUserResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RegisterUser500JSONResponse ErrorResponse
+
+func (response RegisterUser500JSONResponse) VisitRegisterUserResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
 }
 
 type AskSenseiChatRequestObject struct {
@@ -504,6 +913,20 @@ func (response ListCustomItems200JSONResponse) VisitListCustomItemsResponse(w ht
 	return err
 }
 
+type ListCustomItems401JSONResponse ErrorResponse
+
+func (response ListCustomItems401JSONResponse) VisitListCustomItemsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListCustomItems500JSONResponse ErrorResponse
 
 func (response ListCustomItems500JSONResponse) VisitListCustomItemsResponse(w http.ResponseWriter) error {
@@ -554,6 +977,20 @@ func (response UpsertCustomItem400JSONResponse) VisitUpsertCustomItemResponse(w 
 	return err
 }
 
+type UpsertCustomItem401JSONResponse ErrorResponse
+
+func (response UpsertCustomItem401JSONResponse) VisitUpsertCustomItemResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type UpsertCustomItem500JSONResponse ErrorResponse
 
 func (response UpsertCustomItem500JSONResponse) VisitUpsertCustomItemResponse(w http.ResponseWriter) error {
@@ -590,6 +1027,20 @@ func (response DeleteCustomItem200JSONResponse) VisitDeleteCustomItemResponse(w 
 	return err
 }
 
+type DeleteCustomItem401JSONResponse ErrorResponse
+
+func (response DeleteCustomItem401JSONResponse) VisitDeleteCustomItemResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type DeleteCustomItem500JSONResponse ErrorResponse
 
 func (response DeleteCustomItem500JSONResponse) VisitDeleteCustomItemResponse(w http.ResponseWriter) error {
@@ -621,6 +1072,20 @@ func (response ListFocusTopics200JSONResponse) VisitListFocusTopicsResponse(w ht
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListFocusTopics401JSONResponse ErrorResponse
+
+func (response ListFocusTopics401JSONResponse) VisitListFocusTopicsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -675,6 +1140,20 @@ func (response UpsertFocusTopic400JSONResponse) VisitUpsertFocusTopicResponse(w 
 	return err
 }
 
+type UpsertFocusTopic401JSONResponse ErrorResponse
+
+func (response UpsertFocusTopic401JSONResponse) VisitUpsertFocusTopicResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type UpsertFocusTopic500JSONResponse ErrorResponse
 
 func (response UpsertFocusTopic500JSONResponse) VisitUpsertFocusTopicResponse(w http.ResponseWriter) error {
@@ -725,6 +1204,20 @@ func (response PinFocusTopic400JSONResponse) VisitPinFocusTopicResponse(w http.R
 	return err
 }
 
+type PinFocusTopic401JSONResponse ErrorResponse
+
+func (response PinFocusTopic401JSONResponse) VisitPinFocusTopicResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type PinFocusTopic500JSONResponse ErrorResponse
 
 func (response PinFocusTopic500JSONResponse) VisitPinFocusTopicResponse(w http.ResponseWriter) error {
@@ -760,6 +1253,27 @@ func (response GetHealth200JSONResponse) VisitGetHealthResponse(w http.ResponseW
 	return err
 }
 
+type ListMistakesRequestObject struct {
+}
+
+type ListMistakesResponseObject interface {
+	VisitListMistakesResponse(w http.ResponseWriter) error
+}
+
+type ListMistakes200JSONResponse []PersonalMistake
+
+func (response ListMistakes200JSONResponse) VisitListMistakesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetPrefsRequestObject struct {
 }
 
@@ -777,6 +1291,20 @@ func (response GetPrefs200JSONResponse) VisitGetPrefsResponse(w http.ResponseWri
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetPrefs401JSONResponse ErrorResponse
+
+func (response GetPrefs401JSONResponse) VisitGetPrefsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -831,6 +1359,20 @@ func (response SetPrefs400JSONResponse) VisitSetPrefsResponse(w http.ResponseWri
 	return err
 }
 
+type SetPrefs401JSONResponse ErrorResponse
+
+func (response SetPrefs401JSONResponse) VisitSetPrefsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type SetPrefs500JSONResponse ErrorResponse
 
 func (response SetPrefs500JSONResponse) VisitSetPrefsResponse(w http.ResponseWriter) error {
@@ -863,6 +1405,20 @@ func (response ListProgress200JSONResponse) VisitListProgressResponse(w http.Res
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProgress401JSONResponse ErrorResponse
+
+func (response ListProgress401JSONResponse) VisitListProgressResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -917,9 +1473,87 @@ func (response RecordProgress400JSONResponse) VisitRecordProgressResponse(w http
 	return err
 }
 
+type RecordProgress401JSONResponse ErrorResponse
+
+func (response RecordProgress401JSONResponse) VisitRecordProgressResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type RecordProgress500JSONResponse ErrorResponse
 
 func (response RecordProgress500JSONResponse) VisitRecordProgressResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeGuestProgressRequestObject struct {
+	Body *MergeGuestProgressJSONRequestBody
+}
+
+type MergeGuestProgressResponseObject interface {
+	VisitMergeGuestProgressResponse(w http.ResponseWriter) error
+}
+
+type MergeGuestProgress200JSONResponse MergeProgressResponse
+
+func (response MergeGuestProgress200JSONResponse) VisitMergeGuestProgressResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeGuestProgress400JSONResponse ErrorResponse
+
+func (response MergeGuestProgress400JSONResponse) VisitMergeGuestProgressResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeGuestProgress401JSONResponse ErrorResponse
+
+func (response MergeGuestProgress401JSONResponse) VisitMergeGuestProgressResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type MergeGuestProgress500JSONResponse ErrorResponse
+
+func (response MergeGuestProgress500JSONResponse) VisitMergeGuestProgressResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -948,6 +1582,20 @@ func (response ListTranslations200JSONResponse) VisitListTranslationsResponse(w 
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListTranslations401JSONResponse ErrorResponse
+
+func (response ListTranslations401JSONResponse) VisitListTranslationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -1002,6 +1650,20 @@ func (response UpsertTranslation400JSONResponse) VisitUpsertTranslationResponse(
 	return err
 }
 
+type UpsertTranslation401JSONResponse ErrorResponse
+
+func (response UpsertTranslation401JSONResponse) VisitUpsertTranslationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type UpsertTranslation500JSONResponse ErrorResponse
 
 func (response UpsertTranslation500JSONResponse) VisitUpsertTranslationResponse(w http.ResponseWriter) error {
@@ -1018,6 +1680,21 @@ func (response UpsertTranslation500JSONResponse) VisitUpsertTranslationResponse(
 
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
+	// Sign in with username and password (supports both owner and registered members)
+	// (POST /api/auth/login)
+	LoginUser(ctx context.Context, request LoginUserRequestObject) (LoginUserResponseObject, error)
+	// Revoke current session and clear session cookie
+	// (POST /api/auth/logout)
+	LogoutSession(ctx context.Context, request LogoutSessionRequestObject) (LogoutSessionResponseObject, error)
+	// Inspect current session authentication status and enabled login methods
+	// (GET /api/auth/me)
+	GetAuthStatus(ctx context.Context, request GetAuthStatusRequestObject) (GetAuthStatusResponseObject, error)
+	// Change password for the currently signed-in member account
+	// (POST /api/auth/password)
+	ChangePassword(ctx context.Context, request ChangePasswordRequestObject) (ChangePasswordResponseObject, error)
+	// Register a new member account with unique username and password
+	// (POST /api/auth/register)
+	RegisterUser(ctx context.Context, request RegisterUserRequestObject) (RegisterUserResponseObject, error)
 	// Ask the Syllabus-Aware L1–L50 AI Sensei chatbot
 	// (POST /api/chat)
 	AskSenseiChat(ctx context.Context, request AskSenseiChatRequestObject) (AskSenseiChatResponseObject, error)
@@ -1042,6 +1719,9 @@ type StrictServerInterface interface {
 	// Service health and indexed syllabus count
 	// (GET /api/health)
 	GetHealth(ctx context.Context, request GetHealthRequestObject) (GetHealthResponseObject, error)
+	// List personal handwritten homework mistakes (visible to owner role only)
+	// (GET /api/mistakes)
+	ListMistakes(ctx context.Context, request ListMistakesRequestObject) (ListMistakesResponseObject, error)
 	// Get persistent UI preferences
 	// (GET /api/prefs)
 	GetPrefs(ctx context.Context, request GetPrefsRequestObject) (GetPrefsResponseObject, error)
@@ -1054,6 +1734,9 @@ type StrictServerInterface interface {
 	// Record a quiz attempt or toggle item bookmark star
 	// (POST /api/progress)
 	RecordProgress(ctx context.Context, request RecordProgressRequestObject) (RecordProgressResponseObject, error)
+	// Merge anonymous browser guest progress into the signed-in user profile
+	// (POST /api/progress/merge)
+	MergeGuestProgress(ctx context.Context, request MergeGuestProgressRequestObject) (MergeGuestProgressResponseObject, error)
 	// List all user translation overrides keyed by target_key
 	// (GET /api/translations)
 	ListTranslations(ctx context.Context, request ListTranslationsRequestObject) (ListTranslationsResponseObject, error)
@@ -1089,6 +1772,147 @@ type strictHandler struct {
 	ssi         StrictServerInterface
 	middlewares []StrictMiddlewareFunc
 	options     StrictHTTPServerOptions
+}
+
+// LoginUser operation middleware
+func (sh *strictHandler) LoginUser(w http.ResponseWriter, r *http.Request) {
+	var request LoginUserRequestObject
+
+	var body LoginUserJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.LoginUser(ctx, request.(LoginUserRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "LoginUser")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(LoginUserResponseObject); ok {
+		if err := validResponse.VisitLoginUserResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// LogoutSession operation middleware
+func (sh *strictHandler) LogoutSession(w http.ResponseWriter, r *http.Request) {
+	var request LogoutSessionRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.LogoutSession(ctx, request.(LogoutSessionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "LogoutSession")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(LogoutSessionResponseObject); ok {
+		if err := validResponse.VisitLogoutSessionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetAuthStatus operation middleware
+func (sh *strictHandler) GetAuthStatus(w http.ResponseWriter, r *http.Request) {
+	var request GetAuthStatusRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetAuthStatus(ctx, request.(GetAuthStatusRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetAuthStatus")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetAuthStatusResponseObject); ok {
+		if err := validResponse.VisitGetAuthStatusResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ChangePassword operation middleware
+func (sh *strictHandler) ChangePassword(w http.ResponseWriter, r *http.Request) {
+	var request ChangePasswordRequestObject
+
+	var body ChangePasswordJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ChangePassword(ctx, request.(ChangePasswordRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ChangePassword")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ChangePasswordResponseObject); ok {
+		if err := validResponse.VisitChangePasswordResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RegisterUser operation middleware
+func (sh *strictHandler) RegisterUser(w http.ResponseWriter, r *http.Request) {
+	var request RegisterUserRequestObject
+
+	var body RegisterUserJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.RegisterUser(ctx, request.(RegisterUserRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RegisterUser")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RegisterUserResponseObject); ok {
+		if err := validResponse.VisitRegisterUserResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
 }
 
 // AskSenseiChat operation middleware
@@ -1313,6 +2137,30 @@ func (sh *strictHandler) GetHealth(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// ListMistakes operation middleware
+func (sh *strictHandler) ListMistakes(w http.ResponseWriter, r *http.Request) {
+	var request ListMistakesRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListMistakes(ctx, request.(ListMistakesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListMistakes")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListMistakesResponseObject); ok {
+		if err := validResponse.VisitListMistakesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // GetPrefs operation middleware
 func (sh *strictHandler) GetPrefs(w http.ResponseWriter, r *http.Request) {
 	var request GetPrefsRequestObject
@@ -1425,6 +2273,37 @@ func (sh *strictHandler) RecordProgress(w http.ResponseWriter, r *http.Request) 
 	}
 }
 
+// MergeGuestProgress operation middleware
+func (sh *strictHandler) MergeGuestProgress(w http.ResponseWriter, r *http.Request) {
+	var request MergeGuestProgressRequestObject
+
+	var body MergeGuestProgressJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.MergeGuestProgress(ctx, request.(MergeGuestProgressRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "MergeGuestProgress")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(MergeGuestProgressResponseObject); ok {
+		if err := validResponse.VisitMergeGuestProgressResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListTranslations operation middleware
 func (sh *strictHandler) ListTranslations(w http.ResponseWriter, r *http.Request) {
 	var request ListTranslationsRequestObject
@@ -1485,60 +2364,81 @@ func (sh *strictHandler) UpsertTranslation(w http.ResponseWriter, r *http.Reques
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
-	"2v7qaKyI4K3hjJ4ezig76ZbMVAP99PD0vwMA",
+	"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",
+	"8iRRpZN7aDq5i7bbCm2mVA/Oj8//bwA=",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,
