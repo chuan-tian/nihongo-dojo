@@ -478,6 +478,7 @@ export const onRequest = async ({ request, env }: { request: Request; env: Env }
   const json = (data: unknown, status = 200, extraHeaders?: HeadersInit) => {
     const headers = new Headers(extraHeaders);
     headers.set('Content-Type', 'application/json; charset=utf-8');
+    headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
     return new Response(JSON.stringify(data), { status, headers });
   };
 
